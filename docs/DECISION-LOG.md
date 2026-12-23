@@ -6,7 +6,7 @@ Decisions are recorded here so implementation does not silently turn assumptions
 **Status: accepted direction.** Little Worlds is a community creation experience: players contribute small actions to shared creative projects, see the world change, and enjoy the result. It is not a clone of another Roblox game.
 
 ## D-002 — First playable scope
-**Status: accepted direction.** Prove one compact island, one shared project, a few short activities, visible milestones, and persistent progress before expanding to multiple districts or project types. The exact project theme remains open.
+**Status: accepted direction.** Prove one compact island, one shared project, a few short activities, visible milestones, and persistent progress before expanding to multiple districts or project types. The exact project theme remains open until approved.
 
 ## D-003 — Child-centred engagement
 **Status: accepted.** No punitive streaks, progress decay, artificial scarcity, forced session length, pay-to-win, gambling-like paid rewards, public wealth rankings, or promised financial returns for player contributions.
@@ -25,3 +25,12 @@ Decisions are recorded here so implementation does not silently turn assumptions
 
 ## D-008 — Automated test harness timing
 **Status: accepted.** Do not add TestEZ or another runtime test dependency before there are meaningful gameplay modules to test. Select and configure the harness with WP-003, and make tests part of that work package's acceptance criteria.
+
+## D-009 — First community project: The Floating Island Garden
+**Status: approved by project owner on 2026-12-23.** The first playable theme is a compact floating island garden. The initial activities are Plant a Flower (create), Find Hidden Seeds (discover), and Water a Flower (help). The first functional contribution path is planting a flower.
+
+## D-010 — WP-003 milestone thresholds and persistence boundary
+**Status: implementation proposal.** Prototype milestones are 4, 10, and 18 accepted contributions, revealing a flower border, a garden tree, and a pond. Contributions are unique per predefined world action within a running server. Progress is in-memory only; persistence and cross-server coordination remain WP-004.
+
+## D-011 — WP-003 test harness
+**Status: implementation proposal.** Use TestEZ 0.4.1 as a development-only Roblox BDD test framework, installed by Wally 0.3.2. Keep TestEZ and tests out of the default runtime place by using a separate test.project.json mapping into ServerStorage. Confirm package installation and Studio test execution during validation.
