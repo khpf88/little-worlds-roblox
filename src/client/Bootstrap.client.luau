@@ -1,0 +1,2 @@
+-- Client bootstrap placeholder.
+-- Keep client code presentation/input focused; authoritative rules belong on the server.
