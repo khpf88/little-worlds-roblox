@@ -38,19 +38,22 @@ Milestones are based on total accepted contributions in the current server insta
 
 The thresholds are prototype tuning values, not a permanent economy or a promise of persistent progress. Durable shared progress is WP-004 scope.
 
+## Recognition
+After their first accepted contribution, a player receives the non-financial **Garden Helper** title. The progress panel shows the title and the player's server-owned contribution count. This is lightweight participation recognition, not a public ranking or competitive score. The count and title are in-memory for WP-003 and will reset with the server; persistence is WP-004 scope.
+
+## Rewards
+WP-003 includes only the Garden Helper title as basic recognition. No reward currency, Robux, transferable asset, paid progression, or monetisation system is included. A broader curated cosmetic/badge reward set remains WP-005 scope and requires a separate design review.
+
 ## Contribution design
 Contribution categories are **create**, **discover**, and **help**. The experience does not rank players or compare contribution totals publicly. A contribution is cooperative, not a contest of time online, clicks per minute, spending, or raw volume.
 
 ## Feedback and interface
 - ProximityPrompts communicate the available action at each curated object.
-- A compact top-centre panel shows total contributions, garden stage, next milestone progress, and a short feedback message.
+- A compact top-centre panel shows total contributions, garden stage, next milestone progress, a short feedback message, and the player's Garden Helper recognition.
 - The panel must remain readable on mobile and desktop; final device review remains a Studio acceptance activity.
 
-## Rewards
-No reward currency, Robux, transferable asset, or monetisation system is included in WP-003. Recognition and reward design remains WP-005 scope.
-
 ## Persistence and multiplayer boundary
-WP-003 progress is server-authoritative but held in memory within each Roblox server. Multiple players in the same server contribute to the same state. Progress does not yet persist across reconnects or synchronize across server instances; those are explicit WP-004 acceptance requirements.
+WP-003 progress is server-authoritative but held in memory within each Roblox server. Multiple players in the same server contribute to the same state. Personal contribution counts and shared project progress do not yet persist across reconnects or synchronize across server instances; those are explicit WP-004 acceptance requirements.
 
 ## First-slice acceptance criteria
 1. A player can spawn on a recognisable compact island.
@@ -62,14 +65,15 @@ WP-003 progress is server-authoritative but held in memory within each Roblox se
 7. Contributions advance shared progress within the server.
 8. Milestones visibly change the environment.
 9. Multiple players in one server can contribute to the same project.
-10. ProjectProgress has focused automated TestEZ specifications.
-11. The runtime and test place build with the pinned Rojo toolchain.
-12. Formatting, linting, repository validation, and CI pass.
-13. Multiple local Studio clients, mobile layout, and interaction usability are reviewed before WP-003 acceptance.
+10. The first accepted contribution grants basic Garden Helper recognition.
+11. ProjectProgress has focused automated TestEZ specifications.
+12. The runtime and test place build with the pinned Rojo toolchain.
+13. Formatting, linting, repository validation, and CI pass.
+14. Multiple local Studio clients, mobile layout, and interaction usability are reviewed before WP-003 acceptance.
 
 ## Explicitly out of scope
 - Cross-server shared state and persistence across sessions (WP-004).
-- Player rewards and personal contribution records (WP-005).
+- Expanded cosmetic/badge rewards and personal spaces (WP-005).
 - Multiple districts and a large open world.
 - Arbitrary player-built structures or unrestricted public text.
 - Custom chat, DMs, external accounts, or social networking.
