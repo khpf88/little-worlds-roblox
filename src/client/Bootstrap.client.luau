@@ -11,7 +11,7 @@ local panel = Instance.new("Frame")
 panel.Name = "ProgressPanel"
 panel.AnchorPoint = Vector2.new(0.5, 0)
 panel.Position = UDim2.new(0.5, 0, 0, 14)
-panel.Size = UDim2.new(0.86, 0, 0, 112)
+panel.Size = UDim2.new(0.86, 0, 0, 136)
 panel.BackgroundColor3 = Color3.fromRGB(39, 66, 53)
 panel.BackgroundTransparency = 0.08
 panel.BorderSizePixel = 0
@@ -54,6 +54,9 @@ barCorner.CornerRadius = UDim.new(1, 0)
 barCorner.Parent = bar
 local message = makeLabel("Message", UDim2.fromOffset(14, 78), UDim2.new(1, -28, 0, 25), "Join in: plant, discover, or help.", 12, false)
 message.TextWrapped = true
+local recognition = makeLabel("Recognition", UDim2.fromOffset(14, 106),
+    UDim2.new(1, -28, 0, 20), "Make a contribution to earn the Garden Helper title.", 11, false)
+recognition.TextColor3 = Color3.fromRGB(174, 220, 160)
 
 remote.OnClientEvent:Connect(function(state)
     if type(state) ~= "table" then return end
@@ -65,4 +68,10 @@ remote.OnClientEvent:Connect(function(state)
     progressLabel.Text = string.format("Contributions: %d  |  Garden stage: %d / 3", total, stage)
     bar.Size = UDim2.fromScale(fraction, 1)
     message.Text = tostring(state.message or "Every little contribution helps.")
+    local personalContributions = math.max(0, tonumber(state.personalContributions) or 0)
+    if personalContributions > 0 then
+        recognition.Text = string.format("Garden Helper  |  Your contributions: %d", personalContributions)
+    else
+        recognition.Text = "Make a contribution to earn the Garden Helper title."
+    end
 end)
