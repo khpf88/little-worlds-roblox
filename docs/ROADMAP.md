@@ -27,7 +27,7 @@ Status reflects repository planning and verified implementation evidence, not a 
 - [x] Implement planting, seed discovery, and watering with server-side proximity/state validation.
 - [x] Add client progress, feedback, and Garden Helper recognition.
 - [x] Add focused ProjectProgress TestEZ specifications and a separate test-place mapping.
-- [x] Verify repository validation, Wally dependency installation, StyLua, Selene, runtime Rojo build, and Studio test-place Rojo build in [CI run #10](https://github.com/khpf88/little-worlds-roblox/actions/runs/51415531179).
+- [x] Verify repository validation, Wally dependency installation, StyLua, Selene, runtime Rojo build, and Studio test-place Rojo build in [CI run #14](https://github.com/khpf88/little-worlds-roblox/actions/runs/51415924910).
 - [ ] Run TestEZ in Roblox Studio.
 - [ ] Run multiplayer play-tests with multiple local clients.
 - [ ] Review mobile layout and interaction usability in Studio.
