@@ -33,8 +33,7 @@ return function()
             local state = ProjectProgress.newState()
             local result
             for index = 1, 4 do
-                result = ProjectProgress.recordContribution(state, 100 + index,
-                    "action-" .. index, "create")
+                result = ProjectProgress.recordContribution(state, 100 + index, "action-" .. index, "create")
             end
             expect(result.milestoneReached).to.equal(true)
             expect(state.stage).to.equal(1)
