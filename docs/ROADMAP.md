@@ -27,9 +27,11 @@ Status reflects repository planning and verified implementation evidence, not a 
 - [x] Implement planting, seed discovery, and watering with server-side proximity/state validation.
 - [x] Add client progress and feedback UI.
 - [x] Add focused ProjectProgress TestEZ specifications and a separate test-place mapping.
-- [ ] Verify CI on the exact PR head.
-- [ ] Run TestEZ and multiplayer play-tests with multiple local clients in Roblox Studio.
+- [x] Verify repository validation, Wally dependency installation, StyLua, Selene, runtime Rojo build, and Studio test-place Rojo build in [CI run #9](https://github.com/khpf88/little-worlds-roblox/actions/runs/51415336381).
+- [ ] Run TestEZ in Roblox Studio.
+- [ ] Run multiplayer play-tests with multiple local clients.
 - [ ] Review mobile layout and interaction usability in Studio.
+- [ ] Complete first-playable acceptance review and owner approval.
 
 ## WP-004 — Persistence and multiplayer correctness
 - Persist player progress and shared project state.
