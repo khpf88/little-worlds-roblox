@@ -23,7 +23,7 @@ See [the roadmap](docs/ROADMAP.md) and [game vision](docs/GAME-VISION.md). Toolc
 
 ## Getting started
 
-The local setup guide will be added in the repository foundation pull request. Roblox Studio and a Roblox account are required to run the experience. Never commit credentials, API keys, session cookies, or private account data.
+See [Local Development Setup](docs/LOCAL-DEVELOPMENT.md) for the intended workflow. Tool versions and exact installation commands are being pinned in WP-002. Roblox Studio and a Roblox account are required to run the experience. Never commit credentials, API keys, session cookies, or private account data.
 
 ## Contributing
 
