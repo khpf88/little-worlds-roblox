@@ -36,4 +36,4 @@ Decisions are recorded here so implementation does not silently turn assumptions
 **Status: selected; execution verification pending.** Use TestEZ 0.4.1 as a development-only Roblox BDD test framework, installed by Wally 0.3.2. Keep TestEZ and tests out of the default runtime place by using a separate test.project.json mapping into ServerStorage. CI confirms dependency installation and both Rojo builds; run the suite in Roblox Studio before WP-003 acceptance.
 
 ## D-012 — WP-003 basic recognition
-**Status: implementation proposal.** Grant the non-financial Garden Helper title after a player's first accepted contribution and display the server-derived personal contribution count. This is session-scoped until WP-004 persistence; no public ranking, reward currency, or monetisation is introduced.
+**Status: implemented; Studio verification pending.** Grant the non-financial Garden Helper title after a player's first accepted contribution and display the server-derived personal contribution count. This is session-scoped until WP-004 persistence; no public ranking, reward currency, or monetisation is introduced.
