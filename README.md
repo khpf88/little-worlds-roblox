@@ -8,7 +8,7 @@ A community-driven Roblox experience where players collaborate to create, explor
 
 WP-001 repository foundation and WP-002 toolchain/local Studio workflow are complete. WP-003 is implementing the first playable greybox: **The Floating Island Garden**.
 
-Players can plant flowers, discover hidden seeds, and water planted flowers. Shared progress and milestone changes are server-authoritative within each running server. Durable persistence and cross-server consistency are planned for WP-004.
+Players can plant flowers, discover hidden seeds, and water planted flowers. A first contribution earns the non-financial Garden Helper title. Shared progress and recognition are server-authoritative within each running server. Durable persistence and cross-server consistency are planned for WP-004.
 
 ## Product principles
 
