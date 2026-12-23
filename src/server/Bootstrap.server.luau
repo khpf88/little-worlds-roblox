@@ -216,7 +216,7 @@ local function handleAction(player, actionId, action)
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local target = action.prompt.Parent
-	if not root or not humanoid or humanoid.Health <= 0 or not target then return end
+	if not action.prompt.Enabled or not root or not humanoid or humanoid.Health <= 0 or not target then return end
 	if (root.Position - target.Position).Magnitude > 16 then return end
 	local now = os.clock()
 	if now - (cooldowns[player.UserId] or 0) < 0.8 then return end
