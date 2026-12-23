@@ -23,6 +23,10 @@ Players can plant flowers, discover hidden seeds, and water planted flowers. Sha
 
 See [Local Development Setup](docs/LOCAL-DEVELOPMENT.md) for pinned tool installation, TestEZ setup, formatting, linting, Rojo builds, Studio sync, and tests. Roblox Studio and a Roblox account are required to run the experience. Never commit credentials, API keys, session cookies, or private account data.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the reviewable development workflow.
+
 ## Project documentation
 
 - [Game vision](docs/GAME-VISION.md)
