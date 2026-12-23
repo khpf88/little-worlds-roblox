@@ -34,7 +34,7 @@ The initial vertical slice uses six planting plots, three hidden seeds, and wate
 Milestones are based on total accepted contributions in the current server instance:
 - **Stage 1 — 4 contributions:** a ring of decorative flowers appears around the garden.
 - **Stage 2 — 10 contributions:** a central garden tree appears.
-- **Stage 3 — 18 contributions:** a small pond appears.
+- **Stage 3 — 15 contributions:** a small pond appears.
 
 The thresholds are prototype tuning values, not a permanent economy or a promise of persistent progress. Durable shared progress is WP-004 scope.
 
