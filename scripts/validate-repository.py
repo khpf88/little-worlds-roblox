@@ -25,6 +25,7 @@ REQUIRED_FILES = (
     "wally.toml",
     "test.project.json",
     "tests/ProjectProgress.spec.luau",
+    "testez.yml",
 )
 
 
