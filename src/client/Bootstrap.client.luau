@@ -54,8 +54,7 @@ barCorner.CornerRadius = UDim.new(1, 0)
 barCorner.Parent = bar
 local message = makeLabel("Message", UDim2.fromOffset(14, 78), UDim2.new(1, -28, 0, 25), "Join in: plant, discover, or help.", 12, false)
 message.TextWrapped = true
-local recognition = makeLabel("Recognition", UDim2.fromOffset(14, 106),
-    UDim2.new(1, -28, 0, 20), "Make a contribution to earn the Garden Helper title.", 11, false)
+local recognition = makeLabel("Recognition", UDim2.fromOffset(14, 106), UDim2.new(1, -28, 0, 20), "Make a contribution to earn the Garden Helper title.", 11, false)
 recognition.TextColor3 = Color3.fromRGB(174, 220, 160)
 
 remote.OnClientEvent:Connect(function(state)
