@@ -21,24 +21,24 @@ corner.CornerRadius = UDim.new(0, 14)
 corner.Parent = panel
 
 local function makeLabel(name, position, size, text, textSize, bold)
-	local label = Instance.new("TextLabel")
-	label.Name = name
-	label.Position = position
-	label.Size = size
-	label.BackgroundTransparency = 1
-	label.Font = bold and Enum.Font.GothamBold or Enum.Font.Gotham
-	label.Text = text
-	label.TextColor3 = Color3.fromRGB(255, 247, 218)
-	label.TextSize = textSize
-	label.TextXAlignment = Enum.TextXAlignment.Left
-	label.Parent = panel
-	return label
+    local label = Instance.new("TextLabel")
+    label.Name = name
+    label.Position = position
+    label.Size = size
+    label.BackgroundTransparency = 1
+    label.Font = bold and Enum.Font.GothamBold or Enum.Font.Gotham
+    label.Text = text
+    label.TextColor3 = Color3.fromRGB(255, 247, 218)
+    label.TextSize = textSize
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.Parent = panel
+    return label
 end
 
 makeLabel("Title", UDim2.fromOffset(14, 8), UDim2.new(1, -28, 0, 24),
-	"THE FLOATING ISLAND GARDEN", 16, true)
+    "THE FLOATING ISLAND GARDEN", 16, true)
 local progressLabel = makeLabel("Progress", UDim2.fromOffset(14, 35),
-	UDim2.new(1, -28, 0, 22), "Community contributions: 0", 14, false)
+    UDim2.new(1, -28, 0, 22), "Community contributions: 0", 14, false)
 local barBack = Instance.new("Frame")
 barBack.Position = UDim2.fromOffset(14, 62)
 barBack.Size = UDim2.new(1, -28, 0, 10)
@@ -55,18 +55,18 @@ local barCorner = Instance.new("UICorner")
 barCorner.CornerRadius = UDim.new(1, 0)
 barCorner.Parent = bar
 local message = makeLabel("Message", UDim2.fromOffset(14, 78),
-	UDim2.new(1, -28, 0, 25), "Join in: plant, discover, or help.", 12, false)
+    UDim2.new(1, -28, 0, 25), "Join in: plant, discover, or help.", 12, false)
 message.TextWrapped = true
 
 remote.OnClientEvent:Connect(function(state)
-	if type(state) ~= "table" then return end
-	local total = math.max(0, tonumber(state.total) or 0)
-	local stage = math.clamp(math.floor(tonumber(state.stage) or 0), 0, 3)
-	local nextThreshold = math.max(total, tonumber(state.nextThreshold) or total)
-	local previousThreshold = ({ 0, 4, 10 })[stage + 1] or 0
-	local fraction = if stage >= 3 then 1 else math.clamp((total - previousThreshold) /
-		math.max(1, nextThreshold - previousThreshold), 0, 1)
-	progressLabel.Text = string.format("Contributions: %d  |  Garden stage: %d / 3", total, stage)
-	bar.Size = UDim2.fromScale(fraction, 1)
-	message.Text = tostring(state.message or "Every little contribution helps.")
+    if type(state) ~= "table" then return end
+    local total = math.max(0, tonumber(state.total) or 0)
+    local stage = math.clamp(math.floor(tonumber(state.stage) or 0), 0, 3)
+    local nextThreshold = math.max(total, tonumber(state.nextThreshold) or total)
+    local previousThreshold = ({ 0, 4, 10 })[stage + 1] or 0
+    local fraction = if stage >= 3 then 1 else math.clamp((total - previousThreshold) /
+        math.max(1, nextThreshold - previousThreshold), 0, 1)
+    progressLabel.Text = string.format("Contributions: %d  |  Garden stage: %d / 3", total, stage)
+    bar.Size = UDim2.fromScale(fraction, 1)
+    message.Text = tostring(state.message or "Every little contribution helps.")
 end)
