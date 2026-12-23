@@ -1,0 +1,2 @@
+-- Server bootstrap placeholder.
+-- Validate all client requests and own gameplay state, rewards, and persistence here.
