@@ -25,9 +25,9 @@ Status reflects repository planning and verified implementation evidence, not a 
 - [x] Implement server-owned contribution accounting, cooldowns, action replay protection, and milestone thresholds.
 - [x] Generate the compact island, spawn hub, garden plots, hidden seeds, and milestone decorations in Luau.
 - [x] Implement planting, seed discovery, and watering with server-side proximity/state validation.
-- [x] Add client progress and feedback UI.
+- [x] Add client progress, feedback, and Garden Helper recognition.
 - [x] Add focused ProjectProgress TestEZ specifications and a separate test-place mapping.
-- [x] Verify repository validation, Wally dependency installation, StyLua, Selene, runtime Rojo build, and Studio test-place Rojo build in [CI run #9](https://github.com/khpf88/little-worlds-roblox/actions/runs/51415336381).
+- [x] Verify repository validation, Wally dependency installation, StyLua, Selene, runtime Rojo build, and Studio test-place Rojo build in [CI run #10](https://github.com/khpf88/little-worlds-roblox/actions/runs/51415531179).
 - [ ] Run TestEZ in Roblox Studio.
 - [ ] Run multiplayer play-tests with multiple local clients.
 - [ ] Review mobile layout and interaction usability in Studio.
@@ -39,8 +39,8 @@ Status reflects repository planning and verified implementation evidence, not a 
 - Add durable idempotency, bounded retries, schema versioning, and failure handling.
 - Verify reconnect and missed-notification recovery.
 
-## WP-005 — Rewards, usability, and safety
-- Add a small non-financial reward set.
+## WP-005 — Expanded rewards, usability, and safety
+- Expand the non-financial reward set with curated cosmetics/badges if justified.
 - Validate mobile and desktop usability.
 - Review Roblox age-appropriate communication, content, moderation, privacy, and parental controls.
 - Conduct performance and abuse-case testing.
