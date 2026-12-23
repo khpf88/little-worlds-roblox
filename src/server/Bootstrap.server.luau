@@ -7,7 +7,9 @@ local progress = ProjectProgress.newState()
 local cooldowns = {}
 local actions = {}
 local world = Workspace:FindFirstChild("LittleWorlds")
-if world then world:Destroy() end
+if world then
+    world:Destroy()
+end
 world = Instance.new("Folder")
 world.Name = "LittleWorlds"
 world.Parent = Workspace
@@ -29,7 +31,9 @@ local function part(parent, name, size, cframe, color, material, shape)
     item.Material = material
     item.TopSurface = Enum.SurfaceType.Smooth
     item.BottomSurface = Enum.SurfaceType.Smooth
-    if shape then item.Shape = shape end
+    if shape then
+        item.Shape = shape
+    end
     item.Parent = parent
     return item
 end
@@ -175,7 +179,9 @@ local function buildWorld()
                     part(world, "WaterSparkle", Vector3.new(1.2, 1.2, 1.2), CFrame.new(position + Vector3.new(0, 4, 0)), Color3.fromRGB(112, 213, 255), Enum.Material.Neon, Enum.PartType.Ball)
                 sparkle.CanCollide = false
                 task.delay(2, function()
-                    if sparkle.Parent then sparkle:Destroy() end
+                    if sparkle.Parent then
+                        sparkle:Destroy()
+                    end
                 end)
             end,
         }
