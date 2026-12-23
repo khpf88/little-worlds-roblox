@@ -35,10 +35,8 @@ local function makeLabel(name, position, size, text, textSize, bold)
     return label
 end
 
-makeLabel("Title", UDim2.fromOffset(14, 8), UDim2.new(1, -28, 0, 24),
-    "THE FLOATING ISLAND GARDEN", 16, true)
-local progressLabel = makeLabel("Progress", UDim2.fromOffset(14, 35),
-    UDim2.new(1, -28, 0, 22), "Community contributions: 0", 14, false)
+makeLabel("Title", UDim2.fromOffset(14, 8), UDim2.new(1, -28, 0, 24), "THE FLOATING ISLAND GARDEN", 16, true)
+local progressLabel = makeLabel("Progress", UDim2.fromOffset(14, 35), UDim2.new(1, -28, 0, 22), "Community contributions: 0", 14, false)
 local barBack = Instance.new("Frame")
 barBack.Position = UDim2.fromOffset(14, 62)
 barBack.Size = UDim2.new(1, -28, 0, 10)
@@ -54,8 +52,7 @@ bar.Parent = barBack
 local barCorner = Instance.new("UICorner")
 barCorner.CornerRadius = UDim.new(1, 0)
 barCorner.Parent = bar
-local message = makeLabel("Message", UDim2.fromOffset(14, 78),
-    UDim2.new(1, -28, 0, 25), "Join in: plant, discover, or help.", 12, false)
+local message = makeLabel("Message", UDim2.fromOffset(14, 78), UDim2.new(1, -28, 0, 25), "Join in: plant, discover, or help.", 12, false)
 message.TextWrapped = true
 
 remote.OnClientEvent:Connect(function(state)
@@ -64,8 +61,7 @@ remote.OnClientEvent:Connect(function(state)
     local stage = math.clamp(math.floor(tonumber(state.stage) or 0), 0, 3)
     local nextThreshold = math.max(total, tonumber(state.nextThreshold) or total)
     local previousThreshold = ({ 0, 4, 10 })[stage + 1] or 0
-    local fraction = if stage >= 3 then 1 else math.clamp((total - previousThreshold) /
-        math.max(1, nextThreshold - previousThreshold), 0, 1)
+    local fraction = if stage >= 3 then 1 else math.clamp((total - previousThreshold) / math.max(1, nextThreshold - previousThreshold), 0, 1)
     progressLabel.Text = string.format("Contributions: %d  |  Garden stage: %d / 3", total, stage)
     bar.Size = UDim2.fromScale(fraction, 1)
     message.Text = tostring(state.message or "Every little contribution helps.")
