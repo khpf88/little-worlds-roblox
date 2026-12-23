@@ -1,0 +1,2 @@
+# Selene generates/refreshes the Roblox standard library when needed.
+std = "roblox"

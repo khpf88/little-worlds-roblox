@@ -16,9 +16,12 @@ REQUIRED_FILES = (
     "docs/GAME-DESIGN.md",
     "docs/TECHNICAL-ARCHITECTURE.md",
     "docs/ROADMAP.md",
+    "docs/LOCAL-DEVELOPMENT.md",
     "docs/DECISION-LOG.md",
     "default.project.json",
     "stylua.toml",
+    "rokit.toml",
+    "selene.toml",
 )
 
 

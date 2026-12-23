@@ -1,0 +1,7 @@
+# Project-pinned development tools. Upgrade deliberately and verify in CI.
+# See https://github.com/rojo-rbx/rokit for Rokit installation and usage.
+
+[tools]
+rojo = "rojo-rbx/rojo@7.8.1"
+stylua = "JohnnyMorganz/StyLua@2.7.0"
+selene = "Kampfkarren/selene@0.33.0"

@@ -1,0 +1,9 @@
+# Generated Roblox place/model builds
+/build/
+
+# Rojo local state
+.rojo/
+
+# Operating system noise
+.DS_Store
+Thumbs.db
