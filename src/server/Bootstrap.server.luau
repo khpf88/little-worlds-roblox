@@ -68,6 +68,7 @@ local function publish(player, message)
     remote:FireClient(player, {
         total = progress.total,
         stage = progress.stage,
+        personalContributions = progress.contributors[tostring(player.UserId)] or 0,
         nextThreshold = nextGoal or progress.total,
         message = message or "Every little contribution helps the garden grow.",
     })
