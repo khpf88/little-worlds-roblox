@@ -3,7 +3,7 @@
 Status reflects repository planning, not a claim that a Roblox experience has been implemented or tested.
 
 ## WP-001 — Repository and development foundation
-**In progress.**
+**Complete.**
 - Establish repository guidance and product documentation.
 - Define initial Luau/Rojo layout and formatting baseline.
 - Add low-risk repository validation in GitHub Actions.
@@ -11,17 +11,20 @@ Status reflects repository planning, not a claim that a Roblox experience has be
 - Leave uncertain tool manifests and publishing automation for verified follow-up work.
 
 ## WP-002 — Toolchain and local Studio workflow
+**In progress.**
 - Verify current official Rojo and Rokit installation/configuration.
-- Pin tools and formatting rules.
-- Configure Luau language tooling and a test harness.
-- Document reproducible local setup and Studio sync.
-- Add a minimal Rojo build and automated Luau validation where supported.
+- Pin Rojo, StyLua, and Selene in the project Rokit manifest.
+- Configure Roblox-aware linting and formatting.
+- Document reproducible local setup, Rojo plugin installation, build, and Studio sync.
+- Extend CI to install the pinned toolchain, validate, format-check, lint, and build a place file.
+- Select a Roblox-compatible test harness when the first testable gameplay modules exist; no placeholder test framework is added before then.
 
 ## WP-003 — First playable greybox
 - Decide the first community project theme and activity set.
 - Create the compact island and interaction flow.
 - Implement one server-validated contribution path.
 - Demonstrate immediate feedback and one visible milestone.
+- Add focused automated tests with the selected Roblox-compatible test harness.
 - Test with multiple local players in Studio.
 
 ## WP-004 — Persistence and multiplayer correctness

@@ -17,8 +17,11 @@ Decisions are recorded here so implementation does not silently turn assumptions
 ## D-005 — Server authority
 **Status: accepted.** The server is authoritative for contributions, rewards, inventory, project milestones, and persistent mutations. Client requests are untrusted input.
 
-## D-006 — Toolchain manifest
-**Status: deferred.** Rojo and Rokit are the intended direction. Add exact manifests and pinned versions only after checking current official documentation and validating the setup.
+## D-006 — Project toolchain
+**Status: accepted.** Use Rokit with project-pinned tools: Rojo 7.8.1, StyLua 2.7.0, and Selene 0.33.0. Upgrade versions deliberately through review and CI validation. Roblox Studio remains a separately installed application; its Rojo plugin must remain compatible with the pinned Rojo 7 CLI.
 
 ## D-007 — Publishing
 **Status: accepted.** Local Studio testing precedes development/staging automation. Production publishing is not authorised without explicit project-owner approval.
+
+## D-008 — Automated test harness timing
+**Status: accepted.** Do not add TestEZ or another runtime test dependency before there are meaningful gameplay modules to test. Select and configure the harness with WP-003, and make tests part of that work package's acceptance criteria.
