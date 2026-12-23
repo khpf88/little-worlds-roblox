@@ -1,5 +1,5 @@
 local ProjectProgress = {}
-ProjectProgress.MILESTONE_THRESHOLDS = { 4, 10, 18 }
+ProjectProgress.MILESTONE_THRESHOLDS = { 4, 10, 15 }
 
 local validCategories = { create = true, discover = true, help = true }
 
