@@ -243,8 +243,10 @@ for actionId, action in actions do
 	end)
 end
 Players.PlayerAdded:Connect(function(player)
-	task.defer(function()
-		publish(player, "Welcome! Plant, discover, or help the garden grow.")
+	task.delay(2, function()
+		if player.Parent == Players then
+			publish(player, "Welcome! Plant, discover, or help the garden grow.")
+		end
 	end)
 end)
 Players.PlayerRemoving:Connect(function(player)
