@@ -25,13 +25,19 @@ jobs:
       - name: Validate repository structure
         run: python3 scripts/validate-repository.py
 
+      - name: Install pinned test dependency
+        run: wally install
+
       - name: Check Luau formatting
-        run: stylua --check src
+        run: stylua --check src tests
 
       - name: Lint Luau
-        run: selene src
+        run: selene src tests
 
-      - name: Build Roblox place
+      - name: Build runtime place
         run: |
           mkdir -p build
           rojo build -o build/LittleWorlds.rbxlx
+
+      - name: Build Studio test place
+        run: rojo build test.project.json -o build/LittleWorldsTests.rbxlx

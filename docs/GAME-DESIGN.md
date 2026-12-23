@@ -1,66 +1,82 @@
 # First Playable — Game Design
 
 ## Working title
-**Little Worlds: The First Masterpiece**
+**Little Worlds: The Floating Island Garden**
 
-The first playable is a deliberately small vertical slice used to validate the core loop. The exact theme and project landmark remain open; the giant magical tree is an example, not an approved requirement.
+The first playable is a deliberately small vertical slice. Players help transform a quiet floating island into a welcoming shared garden through short, curated contributions.
 
 ## Experience footprint
-- One compact floating island.
-- One shared community project with a small number of visible stages.
-- One simple personal garden or display space, only if it does not delay the shared loop.
-- A small set of curated activities and rewards.
-- Multiplayer presence across Roblox server instances, with shared persistent project state.
+- One compact floating island with a clear spawn hub.
+- One shared community garden project.
+- Six predefined flower plots.
+- Three discoverable seed objects.
+- Watering interactions that become available after a plot is planted.
+- Three visible community milestones.
+- No personal garden, unrestricted placement, or arbitrary player-created assets in this slice.
 
 ## Core loop
-1. Spawn at a clear, welcoming hub.
-2. See the current community project and a few available activities.
-3. Select a short activity such as planting, gathering a resource, or discovering a hidden object.
-4. Server validates the action and records an eligible contribution.
-5. Show immediate feedback: animation, sound, progress response, or a small visual change.
-6. At defined milestones, reveal a curated world-state change.
-7. Let players explore and enjoy the result.
+1. Spawn at the welcoming garden hub.
+2. Identify a nearby activity from its ProximityPrompt.
+3. Plant a flower, discover a hidden seed, or water a planted flower.
+4. The server validates the interaction and records one eligible contribution.
+5. The player receives immediate feedback and the shared progress panel updates.
+6. At milestones, curated environmental decorations appear.
+7. Players can explore and enjoy the garden without being required to continue contributing.
 
-## Contribution design
-Use a small number of distinct contribution categories so players with different preferences can participate. Candidate categories are **create**, **discover**, and **help**. Final actions and balancing are to be defined during gameplay prototyping.
+## Approved contribution activities
+- **Create — Plant a Flower:** use a ProximityPrompt at an empty predefined plot. A successful contribution creates a curated flower model.
+- **Discover — Find a Hidden Seed:** find one of the predefined seed objects and activate its prompt. The seed contributes to the shared project; no inventory or trading system is implied.
+- **Help — Water a Flower:** after a plot has been planted, activate its watering prompt. The interaction provides a brief visual water effect and contributes to the shared project.
 
-Contribution must not be a contest of time online, clicks per minute, spending, or raw volume. Avoid a public leaderboard. Recognition should communicate participation and variety rather than rank children against one another.
+The initial vertical slice uses six planting plots, three hidden seeds, and watering prompts on planted plots. Each world action can contribute only once per running server.
+
+## Community milestones
+Milestones are based on total accepted contributions in the current server instance:
+- **Stage 1 — 4 contributions:** a ring of decorative flowers appears around the garden.
+- **Stage 2 — 10 contributions:** a central garden tree appears.
+- **Stage 3 — 15 contributions:** a small pond appears.
+
+The thresholds are prototype tuning values, not a permanent economy or a promise of persistent progress. Durable shared progress is WP-004 scope.
+
+## Recognition
+After their first accepted contribution, a player receives the non-financial **Garden Helper** title. The progress panel shows the title and the player's server-owned contribution count. This is lightweight participation recognition, not a public ranking or competitive score. The count and title are in-memory for WP-003 and will reset with the server; persistence is WP-004 scope.
 
 ## Rewards
-Potential first-slice rewards: contribution points for in-game unlocks, a small cosmetic collection, badges, titles, and a personal contribution record. Rewards must be granted by the server and be idempotent.
+WP-003 includes only the Garden Helper title as basic recognition. No reward currency, Robux, transferable asset, paid progression, or monetisation system is included. A broader curated cosmetic/badge reward set remains WP-005 scope and requires a separate design review.
 
-Do not promise Robux, cash, transferable assets, marketplace royalties, or financial returns to players. Any future creator collaboration or marketplace activity requires separate policy, eligibility, moderation, and commercial review.
+## Contribution design
+Contribution categories are **create**, **discover**, and **help**. The experience does not rank players or compare contribution totals publicly. A contribution is cooperative, not a contest of time online, clicks per minute, spending, or raw volume.
 
-## Project lifecycle
-A project has explicit states such as planned, active, completed, and archived. Milestones map to curated world changes. The server owns the state transition. The client displays it.
+## Feedback and interface
+- ProximityPrompts communicate the available action at each curated object.
+- A compact top-centre panel shows total contributions, garden stage, next milestone progress, a short feedback message, and the player's Garden Helper recognition.
+- The panel must remain readable on mobile and desktop; final device review remains a Studio acceptance activity.
 
-For the first slice, keep the project bounded and avoid unlimited placement. Later projects may use permanent landmarks, rotating exhibitions, or personal spaces, but those systems are not required now.
-
-## Persistence expectations
-- Player progress and earned rewards survive reconnects.
-- Shared project progress is consistent across server instances.
-- A player may return after days away without losing progress.
-- Duplicate or retried requests must not award duplicate contributions or rewards.
-- Persistence failures must fail safely and communicate a recoverable state; never show an unconfirmed write as durable.
+## Persistence and multiplayer boundary
+WP-003 progress is server-authoritative but held in memory within each Roblox server. Multiple players in the same server contribute to the same state. Personal contribution counts and shared project progress do not yet persist across reconnects or synchronize across server instances; those are explicit WP-004 acceptance requirements.
 
 ## First-slice acceptance criteria
-1. A new player can identify an activity without lengthy instructions.
-2. A meaningful contribution can be made within approximately five minutes.
-3. The action produces clear feedback.
-4. Multiple players can contribute to the same project.
-5. A milestone visibly changes the environment.
-6. Player and shared progress persist across sessions and server instances.
-7. Repeated or manipulated client requests cannot duplicate rewards or corrupt progress.
-8. The experience is usable on mobile and desktop.
-9. Leaving for days does not cause progress decay or punishment.
-10. Players can enjoy the result without being required to keep contributing.
-
-These are product acceptance targets, not claims about every child's attention span or behaviour.
+1. A player can spawn on a recognisable compact island.
+2. Activities are understandable from their prompts.
+3. A player can make a meaningful contribution in a short session.
+4. The server derives player identity from the Roblox Player instance.
+5. The client cannot submit contribution totals, rewards, or milestone state.
+6. Valid contributions receive immediate feedback.
+7. Contributions advance shared progress within the server.
+8. Milestones visibly change the environment.
+9. Multiple players in one server can contribute to the same project.
+10. The first accepted contribution grants basic Garden Helper recognition.
+11. ProjectProgress has focused automated TestEZ specifications.
+12. The runtime and test place build with the pinned Rojo toolchain.
+13. Formatting, linting, repository validation, and CI pass.
+14. Multiple local Studio clients, mobile layout, and interaction usability are reviewed before WP-003 acceptance.
 
 ## Explicitly out of scope
+- Cross-server shared state and persistence across sessions (WP-004).
+- Expanded cosmetic/badge rewards and personal spaces (WP-005).
 - Multiple districts and a large open world.
 - Arbitrary player-built structures or unrestricted public text.
 - Custom chat, DMs, external accounts, or social networking.
 - Marketplace items, monetisation, Robux payouts, or revenue sharing.
 - Complex trading, pets, crafting economies, or competitive rankings.
-- Public production launch before safety, performance, and persistence review.
+- Public production launch before safety, persistence, moderation, performance, and platform review.
