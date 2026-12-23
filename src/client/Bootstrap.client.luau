@@ -64,7 +64,7 @@ remote.OnClientEvent:Connect(function(state)
 	local stage = math.clamp(math.floor(tonumber(state.stage) or 0), 0, 3)
 	local nextThreshold = math.max(total, tonumber(state.nextThreshold) or total)
 	local previousThreshold = ({ 0, 4, 10 })[stage + 1] or 0
-	local fraction = math.clamp((total - previousThreshold) /
+	local fraction = if stage >= 3 then 1 else math.clamp((total - previousThreshold) /
 		math.max(1, nextThreshold - previousThreshold), 0, 1)
 	progressLabel.Text = string.format("Contributions: %d  |  Garden stage: %d / 3", total, stage)
 	bar.Size = UDim2.fromScale(fraction, 1)
