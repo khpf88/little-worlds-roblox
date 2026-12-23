@@ -6,7 +6,9 @@ A community-driven Roblox experience where players collaborate to create, explor
 
 ## Project status
 
-This repository is in the foundation stage. The initial objective is to establish a safe, maintainable development workflow and a small, testable first playable experience before expanding the world.
+WP-001 repository foundation and WP-002 toolchain/local Studio workflow are complete. WP-003 is implementing the first playable greybox: **The Floating Island Garden**.
+
+Players can plant flowers, discover hidden seeds, and water planted flowers. Shared progress and milestone changes are server-authoritative within each running server. Durable persistence and cross-server consistency are planned for WP-004.
 
 ## Product principles
 
@@ -17,14 +19,14 @@ This repository is in the foundation stage. The initial objective is to establis
 - Server-side systems own authoritative progress, rewards, and persistent mutations.
 - Child safety, moderation, accessibility, performance, and mobile usability are design constraints from the start.
 
-## Development status
-
-See [the roadmap](docs/ROADMAP.md) and [game vision](docs/GAME-VISION.md). Toolchain and deployment details will be documented and pinned as the foundation work is verified.
-
 ## Getting started
 
-See [Local Development Setup](docs/LOCAL-DEVELOPMENT.md) for pinned tool installation, formatting, linting, Rojo builds, and Studio sync. Roblox Studio and a Roblox account are required to run the experience. Never commit credentials, API keys, session cookies, or private account data.
+See [Local Development Setup](docs/LOCAL-DEVELOPMENT.md) for pinned tool installation, TestEZ setup, formatting, linting, Rojo builds, Studio sync, and tests. Roblox Studio and a Roblox account are required to run the experience. Never commit credentials, API keys, session cookies, or private account data.
 
-## Contributing
+## Project documentation
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the proposed workflow. This is currently a solo-developer project; the guidance is intended to keep changes reviewable and reproducible.
+- [Game vision](docs/GAME-VISION.md)
+- [First playable design](docs/GAME-DESIGN.md)
+- [Technical architecture](docs/TECHNICAL-ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Decision log](docs/DECISION-LOG.md)
