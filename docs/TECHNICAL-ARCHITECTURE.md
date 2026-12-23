@@ -19,16 +19,16 @@ The default Rojo project maps runtime code only. The separate test.project.json 
 ## WP-003 gameplay modules
 - **ProjectProgress:** owns in-memory shared project state, validates contribution identity/action/category, prevents replay of consumed world action IDs, tracks category/contributor counts, and advances milestone stages.
 - **World bootstrap:** creates the compact island, curated garden plots and seed objects, server-owned ProximityPrompts, action validation, flower placement, and milestone decorations.
-- **Client bootstrap:** renders the progress panel and displays server-originated feedback. It does not submit contribution totals or project state.
+- **Client bootstrap:** renders the progress panel and displays server-originated feedback and the player's Garden Helper title/count. It does not submit contribution totals or project state.
 - **TestEZ specifications:** cover contribution validation, replay protection, invalid categories/actions, contributor accounting, and milestone transitions.
 
-The server receives the Player instance directly from ProximityPrompt.Triggered, derives UserId from that instance, checks living character and interaction distance, applies a per-player cooldown, and records a server-defined action identifier. There is no client-to-server RemoteEvent for contribution mutations. ProjectUpdate is server-to-client only.
+The server receives the Player instance directly from ProximityPrompt.Triggered, derives UserId from that instance, checks living character and interaction distance, applies a per-player cooldown, and records a server-defined action identifier. There is no client-to-server RemoteEvent for contribution mutations. ProjectUpdate is server-to-client only. The server derives personal contribution counts from its own contributor map before sending them to the relevant client.
 
 ## Trust boundaries
 Clients may render replicated state. They may not authoritatively set contribution totals, rewards, milestone state, inventory, identity, or persistence records. Every interaction is checked on the server for character state, proximity, action eligibility, cooldown, and replay/duplicate behaviour.
 
 ## Persistence strategy
-WP-003 deliberately keeps shared project state in server memory to prove the playable loop without prematurely implementing persistence. State resets when a server shuts down and is independent across server instances.
+WP-003 deliberately keeps shared project state and personal contribution counts in server memory to prove the playable loop without prematurely implementing persistence. State resets when a server shuts down and is independent across server instances.
 
 WP-004 will use Roblox DataStoreService for durable player and shared project state. Use MemoryStoreService only when a future design demonstrates a need for short-lived coordination. MessagingService may later notify other server instances that shared state changed; messages are hints to refresh, not the durable source of truth.
 
