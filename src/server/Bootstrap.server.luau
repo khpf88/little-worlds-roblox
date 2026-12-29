@@ -613,7 +613,7 @@ local function buildWorld()
     buildPath(waterfall, {
         Vector3.new(satelliteLandings.BridgeToWaterfall.X, 16.85, satelliteLandings.BridgeToWaterfall.Z),
         Vector3.new(185, 17.05, -128),
-        Vector3.new(190, 16.85, -120),
+        Vector3.new(196, 16.85, -120),
     }, 7)
     local waterfallBushes = {
         Vector3.new(170, 17, -145),
@@ -639,7 +639,7 @@ local function buildWorld()
         Vector3.new(-166, 10.05, 151),
         Vector3.new(-174, 10.05, 163),
         Vector3.new(-185, 10.05, 171),
-        Vector3.new(-195, 9.85, 180),
+        Vector3.new(-195, 9.85, 177),
     }, 7)
     buildHut(cottage, Vector3.new(-195, 0, 145), 10)
     makeSign(cottage, "CottageSign", Vector3.new(-195, 22, 190), Vector3.new(20, 7, 1), "GARDEN COTTAGE")
