@@ -511,9 +511,9 @@ local function buildWorld()
 
     for index = 1, 12 do
         local angle = math.pi * 2 * index / 12
-        local position = Vector3.new(math.cos(angle) * 88, 5.5, math.sin(angle) * 88)
+        local position = Vector3.new(math.cos(angle) * 72, 5.5, math.sin(angle) * 72)
         tree(main, position, 0.9 + (index % 3) * 0.12, Color3.fromRGB(83 + index % 3 * 8, 151 + index % 3 * 7, 91))
-        bush(main, position + Vector3.new(8, 0, 5), 0.8, Color3.fromRGB(75, 143, 82))
+        bush(main, position + Vector3.new(4, 0, 3), 0.8, Color3.fromRGB(75, 143, 82))
     end
 
     buildPath(main, {
@@ -582,7 +582,7 @@ local function buildWorld()
 
     local waterfallCliff = rock(waterfall, Vector3.new(220, 25, -145), Vector3.new(38, 34, 32), Color3.fromRGB(104, 104, 99))
     waterfallCliff.Name = "WaterfallCliff"
-    local waterSheet = part(waterfall, "Waterfall", Vector3.new(16, 16, 1.2), CFrame.new(220, 25, -133), Color3.fromRGB(104, 197, 224), Enum.Material.Glass)
+    local waterSheet = part(waterfall, "Waterfall", Vector3.new(16, 16, 1.2), CFrame.new(220, 25, -128), Color3.fromRGB(104, 197, 224), Enum.Material.Glass)
     waterSheet.Transparency = 0.28
     waterSheet.CanCollide = false
     local pool = part(waterfall, "WaterfallPool", Vector3.new(42, 1, 27), CFrame.new(220, 16.5, -120), Color3.fromRGB(91, 190, 220), Enum.Material.Glass)
@@ -593,20 +593,23 @@ local function buildWorld()
         Vector3.new(185, 17.05, -128),
         Vector3.new(190, 16.85, -120),
     }, 7)
-    for index = 1, 7 do
-        local angle = math.pi * 2 * index / 7
-        bush(waterfall, Vector3.new(195 + math.cos(angle) * 45, 17, -145 + math.sin(angle) * 45), 0.72, Color3.fromRGB(75, 139, 88))
+    for index = 1, 6 do
+        local angle = math.pi * 2 * (index - 0.5) / 6
+        bush(waterfall, Vector3.new(195 + math.cos(angle) * 35, 17, -145 + math.sin(angle) * 35), 0.72, Color3.fromRGB(75, 139, 88))
     end
     makeSign(waterfall, "WaterfallSign", Vector3.new(195, 27, -190), Vector3.new(22, 7, 1), "WATERFALL LOOKOUT")
-    for index = 1, 7 do
-        local angle = math.pi * 2 * index / 7
-        tree(waterfall, Vector3.new(195 + math.cos(angle) * 43, 17, -145 + math.sin(angle) * 43), 0.78, Color3.fromRGB(83, 154, 99))
+    for index = 1, 6 do
+        local angle = math.pi * 2 * (index - 0.5) / 6
+        tree(waterfall, Vector3.new(195 + math.cos(angle) * 46, 17, -145 + math.sin(angle) * 46), 0.78, Color3.fromRGB(83, 154, 99))
     end
 
     buildPath(cottage, {
         Vector3.new(satelliteLandings.BridgeToCottage.X, 9.85, satelliteLandings.BridgeToCottage.Z),
-        Vector3.new(-176, 10.05, 127),
-        Vector3.new(-195, 9.85, 174),
+        Vector3.new(-162, 10.05, 132),
+        Vector3.new(-166, 10.05, 151),
+        Vector3.new(-174, 10.05, 163),
+        Vector3.new(-185, 10.05, 171),
+        Vector3.new(-195, 9.85, 180),
     }, 7)
     buildHut(cottage, Vector3.new(-195, 0, 145), 10)
     makeSign(cottage, "CottageSign", Vector3.new(-195, 22, 190), Vector3.new(20, 7, 1), "GARDEN COTTAGE")
@@ -623,7 +626,7 @@ local function buildWorld()
     buildPath(gathering, {
         Vector3.new(satelliteLandings.BridgeToGathering.X, 14.025, satelliteLandings.BridgeToGathering.Z),
         Vector3.new(176, 14.025, 126),
-        Vector3.new(195, 14.025, 145),
+        Vector3.new(195, 14.025, 115),
     }, 7)
     local plaza = part(
         gathering,
@@ -660,9 +663,9 @@ local function buildWorld()
     seeds.Name = "HiddenSeeds"
     seeds.Parent = world
     local seedPositions = {
-        { Vector3.new(-178, 14.5, -145), discovery },
-        { Vector3.new(240, 18.5, -112), waterfall },
-        { Vector3.new(-170, 11.5, 163), cottage },
+        { Vector3.new(-205, 13.675, -170), discovery },
+        { Vector3.new(242, 17.675, -135), waterfall },
+        { Vector3.new(-170, 10.675, 163), cottage },
     }
     for index, entry in seedPositions do
         local position = entry[1]
