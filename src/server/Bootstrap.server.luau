@@ -202,7 +202,7 @@ local function buildPath(parent, points, width)
             pavingStone(
                 parent,
                 position,
-                Vector3.new(width or 7, 0.7, 5.8),
+                Vector3.new(width or 7, 0.35, 5.8),
                 direction
             )
         end
@@ -529,40 +529,40 @@ local function buildWorld()
     end
 
     buildPath(main, {
-        Vector3.new(0, 5.55, 72),
-        Vector3.new(0, 5.55, 54),
-        Vector3.new(-7, 5.55, 38),
-        Vector3.new(-5, 5.55, 22),
-        Vector3.new(0, 5.55, 8),
-        Vector3.new(0, 5.55, -5),
+        Vector3.new(0, 5.35, 72),
+        Vector3.new(0, 5.35, 54),
+        Vector3.new(-7, 5.35, 38),
+        Vector3.new(-5, 5.35, 22),
+        Vector3.new(0, 5.35, 8),
+        Vector3.new(0, 5.35, -5),
     }, 8)
     buildPath(main, {
-        Vector3.new(0, 5.55, 8),
-        Vector3.new(-18, 5.55, 17),
-        Vector3.new(-38, 5.55, 20),
-        Vector3.new(-58, 5.55, 10),
-        Vector3.new(mainLandings.BridgeToDiscovery.X, 5.55, mainLandings.BridgeToDiscovery.Z),
+        Vector3.new(0, 5.35, 8),
+        Vector3.new(-18, 5.35, 17),
+        Vector3.new(-38, 5.35, 20),
+        Vector3.new(-58, 5.35, 10),
+        Vector3.new(mainLandings.BridgeToDiscovery.X, 5.35, mainLandings.BridgeToDiscovery.Z),
     }, 7)
     buildPath(main, {
-        Vector3.new(0, 5.55, 8),
-        Vector3.new(18, 5.55, 17),
-        Vector3.new(38, 5.55, 20),
-        Vector3.new(58, 5.55, 10),
-        Vector3.new(mainLandings.BridgeToWaterfall.X, 5.55, mainLandings.BridgeToWaterfall.Z),
+        Vector3.new(0, 5.35, 8),
+        Vector3.new(18, 5.35, 17),
+        Vector3.new(38, 5.35, 20),
+        Vector3.new(58, 5.35, 10),
+        Vector3.new(mainLandings.BridgeToWaterfall.X, 5.35, mainLandings.BridgeToWaterfall.Z),
     }, 7)
     buildPath(main, {
-        Vector3.new(0, 5.55, 8),
-        Vector3.new(-18, 5.55, 2),
-        Vector3.new(-38, 5.55, -18),
-        Vector3.new(-58, 5.55, -38),
-        Vector3.new(mainLandings.BridgeToCottage.X, 5.55, mainLandings.BridgeToCottage.Z),
+        Vector3.new(0, 5.35, 8),
+        Vector3.new(-18, 5.35, 2),
+        Vector3.new(-38, 5.35, -18),
+        Vector3.new(-58, 5.35, -38),
+        Vector3.new(mainLandings.BridgeToCottage.X, 5.35, mainLandings.BridgeToCottage.Z),
     }, 7)
     buildPath(main, {
-        Vector3.new(0, 5.55, 8),
-        Vector3.new(18, 5.55, 2),
-        Vector3.new(38, 5.55, -18),
-        Vector3.new(58, 5.55, -38),
-        Vector3.new(mainLandings.BridgeToGathering.X, 5.55, mainLandings.BridgeToGathering.Z),
+        Vector3.new(0, 5.35, 8),
+        Vector3.new(18, 5.35, 2),
+        Vector3.new(38, 5.35, -18),
+        Vector3.new(58, 5.35, -38),
+        Vector3.new(mainLandings.BridgeToGathering.X, 5.35, mainLandings.BridgeToGathering.Z),
     }, 7)
     for index = 1, 10 do
         local angle = math.pi * 2 * index / 10
@@ -582,7 +582,7 @@ local function buildWorld()
     end
     rock(discovery, Vector3.new(-200, 15, -145), Vector3.new(12, 9, 10), Color3.fromRGB(120, 117, 104))
     buildPath(discovery, {
-        Vector3.new(satelliteLandings.BridgeToDiscovery.X, 13.05, satelliteLandings.BridgeToDiscovery.Z),
+        Vector3.new(satelliteLandings.BridgeToDiscovery.X, 12.85, satelliteLandings.BridgeToDiscovery.Z),
         Vector3.new(-174, 13.05, -128),
         Vector3.new(-192, 13.05, -145),
     }, 7)
@@ -597,13 +597,13 @@ local function buildWorld()
     local waterSheet = part(waterfall, "Waterfall", Vector3.new(16, 16, 1.2), CFrame.new(220, 25, -133), Color3.fromRGB(104, 197, 224), Enum.Material.Glass)
     waterSheet.Transparency = 0.28
     waterSheet.CanCollide = false
-    local pool = part(waterfall, "WaterfallPool", Vector3.new(42, 1, 27), CFrame.new(220, 16.5, -117), Color3.fromRGB(91, 190, 220), Enum.Material.Glass)
+    local pool = part(waterfall, "WaterfallPool", Vector3.new(42, 1, 27), CFrame.new(220, 16.5, -120), Color3.fromRGB(91, 190, 220), Enum.Material.Glass)
     pool.Transparency = 0.25
     pool.CanCollide = false
     buildPath(waterfall, {
-        Vector3.new(satelliteLandings.BridgeToWaterfall.X, 17.05, satelliteLandings.BridgeToWaterfall.Z),
+        Vector3.new(satelliteLandings.BridgeToWaterfall.X, 16.85, satelliteLandings.BridgeToWaterfall.Z),
         Vector3.new(185, 17.05, -128),
-        Vector3.new(210, 17.05, -119),
+        Vector3.new(190, 16.85, -120),
     }, 7)
     for index = 1, 7 do
         local angle = math.pi * 2 * index / 7
@@ -616,9 +616,9 @@ local function buildWorld()
     end
 
     buildPath(cottage, {
-        Vector3.new(satelliteLandings.BridgeToCottage.X, 10.05, satelliteLandings.BridgeToCottage.Z),
+        Vector3.new(satelliteLandings.BridgeToCottage.X, 9.85, satelliteLandings.BridgeToCottage.Z),
         Vector3.new(-176, 10.05, 127),
-        Vector3.new(-195, 10.05, 145),
+        Vector3.new(-195, 9.85, 169),
     }, 7)
     buildHut(cottage, Vector3.new(-195, 0, 145), 10)
     makeSign(cottage, "CottageSign", Vector3.new(-195, 22, 190), Vector3.new(20, 7, 1), "GARDEN COTTAGE")
@@ -631,7 +631,7 @@ local function buildWorld()
     end
 
     buildPath(gathering, {
-        Vector3.new(satelliteLandings.BridgeToGathering.X, 14.05, satelliteLandings.BridgeToGathering.Z),
+        Vector3.new(satelliteLandings.BridgeToGathering.X, 13.85, satelliteLandings.BridgeToGathering.Z),
         Vector3.new(176, 14.05, 126),
         Vector3.new(195, 14.05, 145),
     }, 7)
