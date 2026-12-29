@@ -577,7 +577,10 @@ local function buildWorld()
     for index = 1, 10 do
         local angle = math.pi * 2 * index / 10
         local position = Vector3.new(math.cos(angle) * 42, 5.5, math.sin(angle) * 42)
-        flower(main, position, Color3.fromRGB(255, 184, 132), 0.55)
+        local keepsBridgeApproachClear = index ~= 1 and index ~= 4 and index ~= 6 and index ~= 9
+        if keepsBridgeApproachClear then
+            flower(main, position, Color3.fromRGB(255, 184, 132), 0.55)
+        end
     end
 
     local discoveryTrees = {
