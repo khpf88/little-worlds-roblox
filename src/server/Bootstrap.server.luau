@@ -475,12 +475,12 @@ local function buildWorld()
     plots.Name = "GardenPlots"
     plots.Parent = main
     local positions = {
-        Vector3.new(-28, 6, -12),
-        Vector3.new(-16, 6, -25),
-        Vector3.new(0, 6, -29),
-        Vector3.new(16, 6, -25),
-        Vector3.new(28, 6, -12),
-        Vector3.new(0, 6, -8),
+        Vector3.new(-35, 6, -5),
+        Vector3.new(-30, 6, 10),
+        Vector3.new(0, 6, -25),
+        Vector3.new(30, 6, 10),
+        Vector3.new(35, 6, -5),
+        Vector3.new(0, 6, -40),
     }
     local colors = {
         Color3.fromRGB(255, 117, 145),
