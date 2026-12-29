@@ -40,11 +40,11 @@ local function part(parent, name, size, cframe, color, material, shape)
     return item
 end
 
-local function makeSign(parent, name, position, size, text)
+local function makeSign(parent, name, position, size, text, face)
     local sign = part(parent, name, size, CFrame.new(position), Color3.fromRGB(113, 76, 49), Enum.Material.Wood)
     local post = part(parent, name .. "Post", Vector3.new(1.2, 7, 1.2), CFrame.new(position - Vector3.new(0, size.Y / 2 + 3.5, 0)), Color3.fromRGB(104, 75, 52), Enum.Material.Wood)
     local surface = Instance.new("SurfaceGui")
-    surface.Face = Enum.NormalId.Front
+    surface.Face = face or Enum.NormalId.Front
     surface.Parent = sign
     local label = Instance.new("TextLabel")
     label.Size = UDim2.fromScale(1, 1)
@@ -600,7 +600,7 @@ local function buildWorld()
         local angle = math.pi * 2 * index / 8
         bush(discovery, Vector3.new(-195 + math.cos(angle) * 39, 13, -145 + math.sin(angle) * 39), 0.85, Color3.fromRGB(76, 137 + index % 3 * 5, 81))
     end
-    makeSign(discovery, "DiscoverySign", Vector3.new(-195, 25, -190), Vector3.new(20, 7, 1), "DISCOVERY GROVE")
+    makeSign(discovery, "DiscoverySign", Vector3.new(-195, 25, -190), Vector3.new(20, 7, 1), "DISCOVERY GROVE", Enum.NormalId.Back)
 
     local waterfallCliff = rock(waterfall, Vector3.new(220, 25, -145), Vector3.new(38, 34, 32), Color3.fromRGB(104, 104, 99))
     waterfallCliff.Name = "WaterfallCliff"
@@ -625,7 +625,7 @@ local function buildWorld()
     for _, position in waterfallBushes do
         bush(waterfall, position, 0.72, Color3.fromRGB(75, 139, 88))
     end
-    makeSign(waterfall, "WaterfallSign", Vector3.new(195, 27, -190), Vector3.new(22, 7, 1), "WATERFALL LOOKOUT")
+    makeSign(waterfall, "WaterfallSign", Vector3.new(195, 27, -190), Vector3.new(22, 7, 1), "WATERFALL LOOKOUT", Enum.NormalId.Back)
     for index = 1, 6 do
         local angle = math.pi * 2 * index / 6
         if index ~= 1 and index ~= 6 then
