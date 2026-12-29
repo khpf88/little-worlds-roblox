@@ -50,5 +50,29 @@ return function()
             expect(state.total).to.equal(10)
             expect(state.stage).to.equal(2)
         end)
+
+        it("accepts distinct repeatable watering cycles for the same garden plot", function()
+            local state = ProjectProgress.newState()
+            for cycle = 1, 3 do
+                local result = ProjectProgress.recordContribution(state, 101, "water-plot-1-cycle-" .. cycle, "help")
+                expect(result.accepted).to.equal(true)
+            end
+            local replay = ProjectProgress.recordContribution(state, 101, "water-plot-1-cycle-3", "help")
+            expect(replay.accepted).to.equal(false)
+            expect(replay.reason).to.equal("already-completed")
+            expect(state.total).to.equal(3)
+            expect(state.categories.help).to.equal(3)
+            expect(state.contributors["101"]).to.equal(3)
+        end)
+
+        it("continues accepting contributions after the final visual milestone", function()
+            local state = ProjectProgress.newState()
+            for index = 1, 20 do
+                ProjectProgress.recordContribution(state, 400, "ongoing-" .. index, "help")
+            end
+            expect(state.total).to.equal(20)
+            expect(state.stage).to.equal(3)
+            expect(state.contributors["400"]).to.equal(20)
+        end)
     end)
 end
