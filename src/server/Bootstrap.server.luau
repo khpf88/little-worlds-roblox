@@ -401,7 +401,10 @@ local function applyMilestone(stage)
         border.Parent = folder
         for index = 1, 16 do
             local angle = math.pi * 2 * index / 16
-            flower(border, Vector3.new(math.cos(angle) * 49, 6, math.sin(angle) * 49), Color3.fromRGB(255, 168, 111), 0.8)
+            local keepsRouteClear = index ~= 2 and index ~= 4 and index ~= 6 and index ~= 10 and index ~= 14
+            if keepsRouteClear then
+                flower(border, Vector3.new(math.cos(angle) * 49, 6, math.sin(angle) * 49), Color3.fromRGB(255, 168, 111), 0.8)
+            end
         end
     end
     if stage >= 2 and not folder:FindFirstChild("GardenTree") then
