@@ -185,40 +185,22 @@ local function buildIsland(name, center, radius, topY, grassColor)
     island.Name = name
     island.Parent = world
     local diameter = radius * 2
-    local rockColor = Color3.fromRGB(91, 86, 81)
+    local terrain = Workspace.Terrain
 
-    local core = part(
-        island,
-        "RockCore",
-        Vector3.new(24, diameter * 0.94, diameter * 0.94),
-        CFrame.new(center.X, topY - 15, center.Z) * CFrame.Angles(0, 0, math.rad(90)),
-        rockColor,
-        Enum.Material.Slate,
-        Enum.PartType.Cylinder
+    -- Build the island landform with Roblox Terrain so grass and rock use
+    -- the engine's natural material textures instead of smooth primitive caps.
+    terrain:FillBlock(
+        CFrame.new(center.X, topY - 55, center.Z),
+        Vector3.new(diameter + 14, 160, diameter + 14),
+        Enum.Material.Air
     )
-    core.CanCollide = true
-
-    local underside = part(
-        island,
-        "TaperedRockUnderside",
-        Vector3.new(radius * 1.22, 30, radius * 1.22),
-        CFrame.new(center.X, topY - 31, center.Z),
-        Color3.fromRGB(76, 73, 70),
-        Enum.Material.Slate,
-        Enum.PartType.Ball
+    terrain:FillBall(
+        Vector3.new(center.X, topY - 15 - radius * 0.72, center.Z),
+        radius * 0.72,
+        Enum.Material.Rock
     )
-    underside.CanCollide = true
-
-    local grass = part(
-        island,
-        "GrassSurface",
-        Vector3.new(5, diameter, diameter),
-        CFrame.new(center.X, topY - 2.5, center.Z) * CFrame.Angles(0, 0, math.rad(90)),
-        grassColor,
-        Enum.Material.Grass,
-        Enum.PartType.Cylinder
-    )
-    grass.CanCollide = true
+    terrain:FillCylinder(CFrame.new(center.X, topY - 15, center.Z), 24, radius * 0.94, Enum.Material.Rock)
+    terrain:FillCylinder(CFrame.new(center.X, topY - 2.5, center.Z), 5, radius, Enum.Material.Grass)
 
     local islandRotation = math.atan2(center.Z, center.X) * 0.12
     for index = 1, 7 do
@@ -236,16 +218,33 @@ local function buildIsland(name, center, radius, topY, grassColor)
         shelf.CanCollide = true
     end
 
+    local bridgeApproachAngles = if center.Magnitude < 1 then
+        { math.rad(45), math.rad(135), math.rad(225), math.rad(315) }
+    else
+        { math.atan2(-center.Z, -center.X) }
+    local approachClearance = if center.Magnitude < 1 then math.rad(18) else math.rad(24)
+
     for index = 1, 14 do
         local angle = math.pi * 2 * index / 14 + islandRotation + (index % 3 - 1) * 0.075
-        local radial = radius * (0.92 + (index % 4) * 0.025)
-        local rockSize = 10 + (index % 5) * 3
-        rock(
-            island,
-            Vector3.new(center.X + math.cos(angle) * radial, topY - 7, center.Z + math.sin(angle) * radial),
-            Vector3.new(rockSize, rockSize * 0.55, rockSize * 0.9),
-            rockColor:Lerp(Color3.fromRGB(139, 132, 119), (index % 5) * 0.035)
-        )
+        local clearsBridgeApproach = true
+        for _, approachAngle in bridgeApproachAngles do
+            local difference = math.atan2(math.sin(angle - approachAngle), math.cos(angle - approachAngle))
+            if math.abs(difference) < approachClearance then
+                clearsBridgeApproach = false
+                break
+            end
+        end
+        if clearsBridgeApproach then
+            local radial = radius * (0.92 + (index % 4) * 0.025)
+            local rockSize = 10 + (index % 5) * 3
+            local outcrop = rock(
+                island,
+                Vector3.new(center.X + math.cos(angle) * radial, topY - 1.5, center.Z + math.sin(angle) * radial),
+                Vector3.new(rockSize * 1.1, rockSize * 0.85, rockSize * 0.95),
+                Color3.fromRGB(91, 86, 81):Lerp(Color3.fromRGB(139, 132, 119), (index % 5) * 0.035)
+            )
+            outcrop.CanCollide = false
+        end
     end
 
     for index = 1, 7 do
@@ -349,6 +348,7 @@ local function buildHut(parent, center, topY)
 end
 
 local function setAtmosphere()
+    Workspace.Terrain.Decoration = true
     Lighting.ClockTime = 14
     Lighting.Brightness = 2.2
     Lighting.Ambient = Color3.fromRGB(130, 150, 157)
@@ -471,6 +471,15 @@ local function buildWorld()
     label.Font = Enum.Font.GothamBold
     label.Parent = surface
 
+    makeSign(
+        main,
+        "WelcomeGuide",
+        Vector3.new(34, 14, 74),
+        Vector3.new(1.5, 9, 22),
+        "PLANT A FLOWER\nWATER THE GARDEN\nEXPLORE FOR HIDDEN SEEDS",
+        Enum.NormalId.Left
+    )
+
     local plots = Instance.new("Folder")
     plots.Name = "GardenPlots"
     plots.Parent = main
@@ -501,8 +510,10 @@ local function buildWorld()
             Enum.PartType.Cylinder
         )
         local plantPrompt = prompt(plot, "Plant a Flower", "Empty Garden Plot")
-        local waterPrompt = prompt(plot, "Water Flower", "Help the Garden")
+        local waterPrompt = prompt(plot, "Water Flower", "Garden Flower")
         waterPrompt.Enabled = false
+        local waterCycle = 1
+
         actions["plant-plot-" .. index] = {
             category = "create",
             prompt = plantPrompt,
@@ -515,7 +526,11 @@ local function buildWorld()
         actions["water-plot-" .. index] = {
             category = "help",
             prompt = waterPrompt,
+            contributionId = function()
+                return "water-plot-" .. index .. "-cycle-" .. waterCycle
+            end,
             onAccepted = function()
+                waterCycle += 1
                 waterPrompt.Enabled = false
                 local sparkle =
                     part(main, "WaterSparkle", Vector3.new(1.2, 1.2, 1.2), CFrame.new(position + Vector3.new(0, 4, 0)), Color3.fromRGB(112, 213, 255), Enum.Material.Neon, Enum.PartType.Ball)
@@ -523,6 +538,11 @@ local function buildWorld()
                 task.delay(2, function()
                     if sparkle.Parent then
                         sparkle:Destroy()
+                    end
+                end)
+                task.delay(12, function()
+                    if waterPrompt.Parent and plantPrompt.Parent then
+                        waterPrompt.Enabled = true
                     end
                 end)
             end,
@@ -727,10 +747,12 @@ local function handleAction(player, actionId, action)
     if not action.prompt.Enabled or not root or not humanoid or humanoid.Health <= 0 or not target then return end
     if (root.Position - target.Position).Magnitude > 16 then return end
     local now = os.clock()
-    if now - (cooldowns[player.UserId] or 0) < 0.8 then return end
+    local previousContribution = cooldowns[player.UserId]
+    if previousContribution and now - previousContribution < 5 then return end
     cooldowns[player.UserId] = now
 
-    local result = ProjectProgress.recordContribution(progress, player.UserId, actionId, action.category)
+    local contributionId = if action.contributionId then action.contributionId() else actionId
+    local result = ProjectProgress.recordContribution(progress, player.UserId, contributionId, action.category)
     if not result.accepted then
         publish(player, "That garden task has already been completed.")
         return
