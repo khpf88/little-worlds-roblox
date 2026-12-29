@@ -227,8 +227,8 @@ local function buildIsland(name, center, radius, topY, grassColor)
         local shelf = part(
             island,
             "GrassEdgeShelf",
-            Vector3.new(radius * 0.38, 7, radius * 0.31),
-            CFrame.new(center.X + math.cos(angle) * shelfRadius, topY - 2.1, center.Z + math.sin(angle) * shelfRadius) * CFrame.Angles(0, -angle, 0),
+            Vector3.new(radius * 0.38, 4, radius * 0.31),
+            CFrame.new(center.X + math.cos(angle) * shelfRadius, topY - 3.5, center.Z + math.sin(angle) * shelfRadius) * CFrame.Angles(0, -angle, 0),
             grassColor:Lerp(Color3.fromRGB(255, 255, 255), (index % 3) * 0.025),
             Enum.Material.Grass,
             Enum.PartType.Ball
@@ -238,12 +238,12 @@ local function buildIsland(name, center, radius, topY, grassColor)
 
     for index = 1, 14 do
         local angle = math.pi * 2 * index / 14 + islandRotation + (index % 3 - 1) * 0.075
-        local radial = radius * (0.75 + (index % 4) * 0.045)
+        local radial = radius * (0.92 + (index % 4) * 0.025)
         local rockSize = 10 + (index % 5) * 3
         rock(
             island,
-            Vector3.new(center.X + math.cos(angle) * radial, topY - 3.5 - (index % 3) * 0.5, center.Z + math.sin(angle) * radial),
-            Vector3.new(rockSize, rockSize * (0.72 + (index % 2) * 0.12), rockSize * 0.9),
+            Vector3.new(center.X + math.cos(angle) * radial, topY - 7, center.Z + math.sin(angle) * radial),
+            Vector3.new(rockSize, rockSize * 0.55, rockSize * 0.9),
             rockColor:Lerp(Color3.fromRGB(139, 132, 119), (index % 5) * 0.035)
         )
     end
