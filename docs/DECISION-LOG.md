@@ -6,7 +6,7 @@ Decisions are recorded here so implementation does not silently turn assumptions
 **Status: accepted direction.** Little Worlds is a community creation experience: players contribute small actions to shared creative projects, see the world change, and enjoy the result. It is not a clone of another Roblox game.
 
 ## D-002 — First playable scope
-**Status: accepted direction.** Prove one compact island, one shared project, a few short activities, visible milestones, and persistent progress before expanding to multiple districts or project types. The exact project theme remains open until approved.
+**Status: revised by D-009 and D-010.** Prove one shared project, a few short activities, and visible milestones in a bounded first-playable world. D-009 approves the five-island Floating Island Garden footprint; D-010 defers durable persistence and cross-server consistency to WP-004. The original single-island and persistence-before-expansion assumptions no longer govern WP-003.
 
 ## D-003 — Child-centred engagement
 **Status: accepted.** No punitive streaks, progress decay, artificial scarcity, forced session length, pay-to-win, gambling-like paid rewards, public wealth rankings, or promised financial returns for player contributions.
