@@ -52,7 +52,7 @@ local function prompt(parent, actionText, objectText)
 end
 
 local function flower(parent, position, color, scale)
-    local stem = part(parent, "FlowerStem", Vector3.new(0.3, 3 * scale, 0.3), CFrame.new(position + Vector3.new(0, 1.5 * scale, 0)) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(75, 145, 82), Enum.Material.Grass, Enum.PartType.Cylinder)
+    local stem = part(parent, "FlowerStem", Vector3.new(3 * scale, 0.3 * scale, 0.3 * scale), CFrame.new(position + Vector3.new(0, 1.5 * scale, 0)) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(75, 145, 82), Enum.Material.Grass, Enum.PartType.Cylinder)
     stem.CanCollide = false
     local center = position + Vector3.new(0, 3 * scale, 0)
     for petal = 1, 5 do
@@ -66,7 +66,7 @@ local function flower(parent, position, color, scale)
 end
 
 local function tree(parent, position, scale, canopyColor)
-    local trunk = part(parent, "TreeTrunk", Vector3.new(2.2, 9, 2.2) * scale, CFrame.new(position + Vector3.new(0, 4.5 * scale, 0)) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(112, 78, 52), Enum.Material.Wood, Enum.PartType.Cylinder)
+    local trunk = part(parent, "TreeTrunk", Vector3.new(9, 2.2, 2.2) * scale, CFrame.new(position + Vector3.new(0, 4.5 * scale, 0)) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(112, 78, 52), Enum.Material.Wood, Enum.PartType.Cylinder)
     trunk.CanCollide = true
     local canopy = part(parent, "TreeCanopy", Vector3.new(11, 11, 11) * scale, CFrame.new(position + Vector3.new(0, 11 * scale, 0)), canopyColor, Enum.Material.Grass, Enum.PartType.Ball)
     canopy.CanCollide = false
@@ -96,9 +96,9 @@ local function buildIsland(name, center, radius, topY, grassColor)
     island.Parent = world
     local diameter = radius * 2
     local rockColor = Color3.fromRGB(92, 86, 80)
-    local core = part(island, "RockCore", Vector3.new(diameter * 0.94, 20, diameter * 0.94), CFrame.new(center.X, topY - 14, center.Z) * CFrame.Angles(0, 0, math.rad(90)), rockColor, Enum.Material.Slate, Enum.PartType.Cylinder)
+    local core = part(island, "RockCore", Vector3.new(20, diameter * 0.94, diameter * 0.94), CFrame.new(center.X, topY - 14, center.Z) * CFrame.Angles(0, 0, math.rad(90)), rockColor, Enum.Material.Slate, Enum.PartType.Cylinder)
     core.CanCollide = true
-    local grass = part(island, "GrassSurface", Vector3.new(diameter, 4, diameter), CFrame.new(center.X, topY - 2, center.Z) * CFrame.Angles(0, 0, math.rad(90)), grassColor, Enum.Material.Grass, Enum.PartType.Cylinder)
+    local grass = part(island, "GrassSurface", Vector3.new(4, diameter, diameter), CFrame.new(center.X, topY - 2, center.Z) * CFrame.Angles(0, 0, math.rad(90)), grassColor, Enum.Material.Grass, Enum.PartType.Cylinder)
     grass.CanCollide = true
     local underside = part(island, "TaperedUnderside", Vector3.new(radius * 1.25, 28, radius * 1.25), CFrame.new(center.X, topY - 32, center.Z), Color3.fromRGB(79, 75, 72), Enum.Material.Slate, Enum.PartType.Ball)
     underside.CanCollide = true
@@ -290,7 +290,7 @@ local function buildWorld()
         Color3.fromRGB(244, 145, 210),
     }
     for index, position in positions do
-        local plot = part(plots, "FlowerPlot" .. index, Vector3.new(10, 1, 10), CFrame.new(position), Color3.fromRGB(113, 83, 61), Enum.Material.Ground, Enum.PartType.Cylinder)
+        local plot = part(plots, "FlowerPlot" .. index, Vector3.new(1, 10, 10), CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(113, 83, 61), Enum.Material.Ground, Enum.PartType.Cylinder)
         local plantPrompt = prompt(plot, "Plant a Flower", "Empty Garden Plot")
         local waterPrompt = prompt(plot, "Water Flower", "Help the Garden")
         waterPrompt.Enabled = false
@@ -369,7 +369,7 @@ local function buildWorld()
         flower(cottage, Vector3.new(-215 + index * 9, 10, 176), Color3.fromRGB(255, 166 + index * 8, 135), 0.6)
     end
 
-    local plaza = part(gathering, "GatheringPlaza", Vector3.new(58, 2, 58), CFrame.new(195, 15, 145), Color3.fromRGB(171, 163, 139), Enum.Material.Cobblestone, Enum.PartType.Cylinder)
+    local plaza = part(gathering, "GatheringPlaza", Vector3.new(2, 58, 58), CFrame.new(195, 15, 145) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(171, 163, 139), Enum.Material.Cobblestone, Enum.PartType.Cylinder)
     plaza.CanCollide = true
     local tableTop = part(gathering, "CommunityTable", Vector3.new(18, 2, 8), CFrame.new(195, 17, 145), Color3.fromRGB(143, 103, 69), Enum.Material.WoodPlanks)
     for _, x in {-8, 8} do
