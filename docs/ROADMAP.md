@@ -26,6 +26,10 @@ Status reflects repository planning and verified implementation evidence, not a 
 - [x] Implement the five-island layout: main garden, Discovery Isle, Waterfall Isle, Cottage Isle, and Gathering Isle.
 - [x] Connect the four satellite islands to the main island with walkable wooden bridges and side rails.
 - [x] Add a garden hut, waterfall and pool, gathering plaza, trees, bushes, rocks, paths, flowers and atmosphere.
+- [x] Use Roblox Terrain grass/rock materials and a tapered floating rock profile for more natural island surfaces.
+- [x] Keep decorative rim outcrops non-colliding and clear of bridge approach sectors.
+- [x] Make watering repeatable with server-generated cycle IDs, a per-plot rest period, and a per-player cooldown.
+- [x] Add persistent first-visit guidance at spawn and in the progress panel.
 - [x] Correct Roblox cylinder axis/dimension handling so island surfaces are broad and walkable.
 - [x] Place the three hidden seed activities on separate satellite islands.
 - [x] Integrate planting, seed discovery, watering, shared progress, Garden Helper recognition and visible garden milestones.
