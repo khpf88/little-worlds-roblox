@@ -234,7 +234,7 @@ local function buildIsland(name, center, radius, topY, grassColor)
         local rockSize = 12 + (index % 4) * 3
         rock(
             island,
-            Vector3.new(center.X + math.cos(angle) * radial, topY - 8 - (index % 3) * 1.5, center.Z + math.sin(angle) * radial),
+            Vector3.new(center.X + math.cos(angle) * radial, topY - 3.5 - (index % 3) * 0.5, center.Z + math.sin(angle) * radial),
             Vector3.new(rockSize, rockSize * (0.72 + (index % 2) * 0.12), rockSize * 0.9),
             rockColor:Lerp(Color3.fromRGB(139, 132, 119), (index % 5) * 0.035)
         )
@@ -627,7 +627,7 @@ local function buildWorld()
         Enum.PartType.Cylinder
     )
     plaza.CanCollide = true
-    part(gathering, "CommunityTable", Vector3.new(18, 2, 8), CFrame.new(195, 15.4, 145), Color3.fromRGB(143, 103, 69), Enum.Material.WoodPlanks)
+    part(gathering, "CommunityTable", Vector3.new(18, 2, 8), CFrame.new(195, 15.2, 145), Color3.fromRGB(143, 103, 69), Enum.Material.WoodPlanks)
     for _, x in { -8, 8 } do
         part(gathering, "CommunityBench", Vector3.new(12, 2, 3), CFrame.new(195 + x, 14.4, 159), Color3.fromRGB(124, 88, 57), Enum.Material.Wood)
     end
