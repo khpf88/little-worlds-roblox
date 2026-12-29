@@ -269,7 +269,7 @@ local function buildIsland(name, center, radius, topY, grassColor)
             Vector3.new(width, length, width),
             CFrame.new(
                 center.X + math.cos(angle) * radius * 0.3,
-                topY - 46 - length / 2 + 0.5,
+                topY - 43.5 - length / 2,
                 center.Z + math.sin(angle) * radius * 0.3
             ) * CFrame.Angles(math.rad(8), angle, math.rad(12)),
             Color3.fromRGB(79 + index * 2, 75 + index * 2, 70 + index),
