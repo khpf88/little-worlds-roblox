@@ -618,7 +618,7 @@ local function buildWorld()
     }, 7)
     local waterfallBushes = {
         Vector3.new(170, 17, -145),
-        Vector3.new(195, 17, -105),
+        Vector3.new(195, 17, -100),
         Vector3.new(160, 17, -145),
         Vector3.new(195, 17, -185),
         Vector3.new(170, 17, -175),
@@ -629,7 +629,7 @@ local function buildWorld()
     makeSign(waterfall, "WaterfallSign", Vector3.new(195, 27, -190), Vector3.new(22, 7, 1), "WATERFALL LOOKOUT")
     for index = 1, 6 do
         local angle = math.pi * 2 * index / 6
-        if index ~= 1 then
+        if index ~= 1 and index ~= 6 then
             tree(waterfall, Vector3.new(195 + math.cos(angle) * 46, 17, -145 + math.sin(angle) * 46), 0.78, Color3.fromRGB(83, 154, 99))
         end
     end
