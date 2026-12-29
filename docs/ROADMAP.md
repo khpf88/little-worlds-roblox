@@ -34,7 +34,7 @@ Status reflects repository planning and verified implementation evidence, not a 
 - [x] Place the three hidden seed activities on separate satellite islands.
 - [x] Integrate planting, seed discovery, watering, shared progress, Garden Helper recognition and visible garden milestones.
 - [x] Add focused ProjectProgress TestEZ specifications and a separate test-place mapping.
-- [ ] Verify current branch with GitHub Actions: repository validation, Wally installation, StyLua, Selene, runtime Rojo build and test-place Rojo build.
+- [x] Verify current branch with GitHub Actions: repository validation, Wally installation, StyLua, Selene, runtime Rojo build and test-place Rojo build (run #60, gameplay commit `ba54ea1`).
 - [ ] Run TestEZ in Roblox Studio.
 - [ ] Run multiplayer play-tests with multiple local clients, including bridge traversal and shared progress.
 - [ ] Review mobile layout, island traversal and interaction usability in Studio.
