@@ -37,3 +37,9 @@ Decisions are recorded here so implementation does not silently turn assumptions
 
 ## D-012 — WP-003 basic recognition
 **Status: implemented; Studio verification pending.** Grant the non-financial Garden Helper title after a player's first accepted contribution and display the server-derived personal contribution count. This is session-scoped until WP-004 persistence; no public ranking, reward currency, or monetisation is introduced.
+
+## D-013 — Natural island surface treatment
+**Status: implemented; Studio visual review pending.** Use Roblox Terrain grass and rock materials for island landforms, with a tapered rock underside and terrain grass decoration. Keep bridges, paths, buildings, curated foliage and interaction objects as anchored Roblox Parts. Decorative rim outcrops must not collide with players or obstruct bridge approaches. The environment remains reproducible without external runtime asset dependencies; suitable free Creator Store assets may be evaluated later against licensing, quality, compatibility and maintenance criteria.
+
+## D-014 — Repeatable cooperative watering
+**Status: implemented; Studio multiplayer verification pending.** Planting and hidden-seed discovery remain one-time world actions. Watering a planted flower is repeatable so late-joining players retain a meaningful contribution path after finite actions are consumed. Each plot rests for 12 seconds after watering, and each player has a five-second global contribution cooldown. Server-generated cycle identifiers preserve action replay protection. Shared milestones remain at 4, 10 and 15 contributions; further valid contributions remain countable after the final visual milestone without creating a ranking or additional reward economy.
