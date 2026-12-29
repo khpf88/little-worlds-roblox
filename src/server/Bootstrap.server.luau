@@ -108,8 +108,7 @@ local function tree(parent, position, scale, canopyColor)
             parent,
             "TreeRoot",
             Vector3.new(4.5, 1.5, 2) * scale,
-            CFrame.new(position + Vector3.new(math.cos(angle) * 2.1 * scale, 0.65 * scale, math.sin(angle) * 2.1 * scale))
-                * CFrame.Angles(0, -angle, math.rad(-8)),
+            CFrame.new(position + Vector3.new(math.cos(angle) * 2.1 * scale, 0.65 * scale, math.sin(angle) * 2.1 * scale)) * CFrame.Angles(0, -angle, math.rad(-8)),
             Color3.fromRGB(112, 78, 52),
             Enum.Material.Wood
         )
@@ -145,29 +144,13 @@ local function bush(parent, position, scale, color)
         { Vector3.new(2.2, 1.3, -0.9), Vector3.new(4.4, 3.4, 4.1) },
     }
     for _, cluster in clusters do
-        local foliage = part(
-            parent,
-            "Bush",
-            cluster[2] * scale,
-            CFrame.new(position + cluster[1] * scale),
-            color,
-            Enum.Material.Grass,
-            Enum.PartType.Ball
-        )
+        local foliage = part(parent, "Bush", cluster[2] * scale, CFrame.new(position + cluster[1] * scale), color, Enum.Material.Grass, Enum.PartType.Ball)
         foliage.CanCollide = false
     end
 end
 
 local function rock(parent, position, size, color)
-    local item = part(
-        parent,
-        "GardenRock",
-        size,
-        CFrame.new(position) * CFrame.Angles(math.rad(8), math.rad(23), math.rad(12)),
-        color,
-        Enum.Material.Slate,
-        Enum.PartType.Ball
-    )
+    local item = part(parent, "GardenRock", size, CFrame.new(position) * CFrame.Angles(math.rad(8), math.rad(23), math.rad(12)), color, Enum.Material.Slate, Enum.PartType.Ball)
     item.CanCollide = true
     return item
 end
@@ -177,14 +160,7 @@ local function pavingStone(parent, position, size, direction)
     if flatDirection.Magnitude < 0.001 then
         flatDirection = Vector3.new(0, 0, -1)
     end
-    local stone = part(
-        parent,
-        "PathStone",
-        size,
-        CFrame.lookAt(position, position + flatDirection.Unit),
-        Color3.fromRGB(177, 169, 146),
-        Enum.Material.Slate
-    )
+    local stone = part(parent, "PathStone", size, CFrame.lookAt(position, position + flatDirection.Unit), Color3.fromRGB(177, 169, 146), Enum.Material.Slate)
     stone.CanCollide = true
     return stone
 end
@@ -199,12 +175,7 @@ local function buildPath(parent, points, width)
         local count = math.max(1, math.ceil(distance / 5.2))
         for step = 0, count do
             local position = startPoint:Lerp(endPoint, step / count)
-            pavingStone(
-                parent,
-                position,
-                Vector3.new(width or 7, 0.35, 5.8),
-                direction
-            )
+            pavingStone(parent, position, Vector3.new(width or 7, 0.35, 5.8), direction)
         end
     end
 end
@@ -217,21 +188,27 @@ local function buildIsland(name, center, radius, topY, grassColor)
     local rockColor = Color3.fromRGB(91, 86, 81)
 
     local core = part(
-        island, "RockCore", Vector3.new(24, diameter * 0.94, diameter * 0.94),
+        island,
+        "RockCore",
+        Vector3.new(24, diameter * 0.94, diameter * 0.94),
         CFrame.new(center.X, topY - 15, center.Z) * CFrame.Angles(0, 0, math.rad(90)),
         rockColor, Enum.Material.Slate, Enum.PartType.Cylinder
     )
     core.CanCollide = true
 
     local underside = part(
-        island, "TaperedRockUnderside", Vector3.new(radius * 1.22, 30, radius * 1.22),
+        island,
+        "TaperedRockUnderside",
+        Vector3.new(radius * 1.22, 30, radius * 1.22),
         CFrame.new(center.X, topY - 31, center.Z),
         Color3.fromRGB(76, 73, 70), Enum.Material.Slate, Enum.PartType.Ball
     )
     underside.CanCollide = true
 
     local grass = part(
-        island, "GrassSurface", Vector3.new(5, diameter, diameter),
+        island,
+        "GrassSurface",
+        Vector3.new(5, diameter, diameter),
         CFrame.new(center.X, topY - 2.5, center.Z) * CFrame.Angles(0, 0, math.rad(90)),
         grassColor, Enum.Material.Grass, Enum.PartType.Cylinder
     )
@@ -241,9 +218,10 @@ local function buildIsland(name, center, radius, topY, grassColor)
         local angle = math.pi * 2 * index / 7
         local shelfRadius = radius * 0.82
         local shelf = part(
-            island, "GrassEdgeShelf", Vector3.new(radius * 0.38, 7, radius * 0.31),
-            CFrame.new(center.X + math.cos(angle) * shelfRadius, topY - 2.1, center.Z + math.sin(angle) * shelfRadius)
-                * CFrame.Angles(0, -angle, 0),
+            island,
+            "GrassEdgeShelf",
+            Vector3.new(radius * 0.38, 7, radius * 0.31),
+            CFrame.new(center.X + math.cos(angle) * shelfRadius, topY - 2.1, center.Z + math.sin(angle) * shelfRadius) * CFrame.Angles(0, -angle, 0),
             grassColor:Lerp(Color3.fromRGB(255, 255, 255), (index % 3) * 0.025),
             Enum.Material.Grass, Enum.PartType.Ball
         )
@@ -283,17 +261,16 @@ local function buildBridge(name, startPoint, endPoint)
     local length = (endPoint - startPoint).Magnitude
     local frame = CFrame.lookAt(midpoint, endPoint)
 
-    local support = part(
-        bridge, "BridgeSupport", Vector3.new(9, 0.8, length), frame,
-        Color3.fromRGB(103, 76, 54), Enum.Material.Wood
-    )
+    local support = part(bridge, "BridgeSupport", Vector3.new(9, 0.8, length), frame, Color3.fromRGB(103, 76, 54), Enum.Material.Wood)
     support.CanCollide = true
 
     local plankCount = math.max(2, math.floor(length / 4.2))
     for index = 0, plankCount do
         local z = -length / 2 + (length * index / plankCount)
         local plank = part(
-            bridge, "DeckPlank", Vector3.new(8.8, 0.35, 4.05),
+            bridge,
+            "DeckPlank",
+            Vector3.new(8.8, 0.35, 4.05),
             frame * CFrame.new(0, 0.56, z),
             index % 2 == 0 and Color3.fromRGB(151, 111, 75) or Color3.fromRGB(139, 101, 68),
             Enum.Material.WoodPlanks
@@ -302,18 +279,10 @@ local function buildBridge(name, startPoint, endPoint)
     end
 
     for _, side in { -1, 1 } do
-        local rail = part(
-            bridge, "Handrail", Vector3.new(0.65, 1.7, length),
-            frame * CFrame.new(side * 4.35, 1.65, 0),
-            Color3.fromRGB(104, 75, 52), Enum.Material.Wood
-        )
+        local rail = part(bridge, "Handrail", Vector3.new(0.65, 1.7, length), frame * CFrame.new(side * 4.35, 1.65, 0), Color3.fromRGB(104, 75, 52), Enum.Material.Wood)
         rail.CanCollide = true
         for distance = -length / 2 + 3, length / 2 - 3, 12 do
-            local post = part(
-                bridge, "RailPost", Vector3.new(0.9, 2.6, 0.9),
-                frame * CFrame.new(side * 4.35, 1.05, distance),
-                Color3.fromRGB(111, 80, 55), Enum.Material.Wood
-            )
+            local post = part(bridge, "RailPost", Vector3.new(0.9, 2.6, 0.9), frame * CFrame.new(side * 4.35, 1.05, distance), Color3.fromRGB(111, 80, 55), Enum.Material.Wood)
             post.CanCollide = true
         end
     end
@@ -342,7 +311,9 @@ local function buildHut(parent, center, topY)
     part(hut, "Porch", Vector3.new(34, 1, 9), CFrame.new(base + Vector3.new(0, 1.5, 17)), Color3.fromRGB(145, 112, 78), Enum.Material.WoodPlanks)
     for index = 1, 3 do
         local step = part(
-            hut, "PorchStep" .. index, Vector3.new(12, 0.65, 4),
+            hut,
+            "PorchStep" .. index,
+            Vector3.new(12, 0.65, 4),
             CFrame.new(base + Vector3.new(0, 0.325 + (index - 1) * 0.65, 21 + (3 - index) * 3)),
             Color3.fromRGB(139, 101, 68), Enum.Material.WoodPlanks
         )
