@@ -185,7 +185,6 @@ local function buildIsland(name, center, radius, topY, grassColor)
     island.Name = name
     island.Parent = world
     local diameter = radius * 2
-    local rockColor = Color3.fromRGB(91, 86, 81)
     local terrain = Workspace.Terrain
 
     -- Use Terrain for textured rock strata while keeping the grass collision
