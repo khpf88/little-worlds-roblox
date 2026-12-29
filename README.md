@@ -10,7 +10,7 @@ WP-001 repository foundation and WP-002 toolchain/local Studio workflow are comp
 
 Players can explore the main garden, a discovery woodland, a waterfall island, a cottage and a gathering plaza. They can plant flowers, discover hidden seeds, and repeatedly water planted flowers so late-joining players can still contribute. A first contribution earns the non-financial Garden Helper title. Shared progress and recognition are server-authoritative within each running server. Durable persistence and cross-server consistency remain WP-004 scope.
 
-The environment is generated from Roblox Terrain and native Parts/Materials by the server bootstrap. Terrain provides grass and rock surface textures; anchored Parts provide bridges, paths, buildings, vegetation and curated details. This keeps the prototype reproducible from GitHub without requiring external runtime assets or manual Studio assembly.
+The environment is generated from Roblox Terrain and native Parts/Materials by the server bootstrap. Terrain provides textured rock strata; an anchored Grass-material Part preserves the exact walkable surface elevation, while Parts provide tapered undersides, bridges, paths, buildings, vegetation and curated details. This keeps the prototype reproducible from GitHub without requiring external runtime assets or manual Studio assembly.
 
 ## Product principles
 
