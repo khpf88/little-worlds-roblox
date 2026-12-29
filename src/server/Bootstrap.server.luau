@@ -511,9 +511,11 @@ local function buildWorld()
 
     for index = 1, 12 do
         local angle = math.pi * 2 * index / 12
-        local position = Vector3.new(math.cos(angle) * 72, 5.5, math.sin(angle) * 72)
-        tree(main, position, 0.9 + (index % 3) * 0.12, Color3.fromRGB(83 + index % 3 * 8, 151 + index % 3 * 7, 91))
-        bush(main, position + Vector3.new(4, 0, 3), 0.8, Color3.fromRGB(75, 143, 82))
+        if index ~= 3 then
+            local position = Vector3.new(math.cos(angle) * 72, 5.5, math.sin(angle) * 72)
+            tree(main, position, 0.9 + (index % 3) * 0.12, Color3.fromRGB(83 + index % 3 * 8, 151 + index % 3 * 7, 91))
+            bush(main, position + Vector3.new(4, 0, 3), 0.8, Color3.fromRGB(75, 143, 82))
+        end
     end
 
     buildPath(main, {
@@ -526,30 +528,30 @@ local function buildWorld()
     }, 8)
     buildPath(main, {
         Vector3.new(0, 5.35, 8),
-        Vector3.new(-18, 5.35, 17),
-        Vector3.new(-38, 5.35, 20),
-        Vector3.new(-58, 5.35, 10),
+        Vector3.new(-18, 5.35, -10),
+        Vector3.new(-38, 5.35, -30),
+        Vector3.new(-58, 5.35, -50),
         Vector3.new(mainLandings.BridgeToDiscovery.X, 5.35, mainLandings.BridgeToDiscovery.Z),
     }, 7)
     buildPath(main, {
         Vector3.new(0, 5.35, 8),
-        Vector3.new(18, 5.35, 17),
-        Vector3.new(38, 5.35, 20),
-        Vector3.new(58, 5.35, 10),
+        Vector3.new(18, 5.35, -10),
+        Vector3.new(38, 5.35, -30),
+        Vector3.new(58, 5.35, -50),
         Vector3.new(mainLandings.BridgeToWaterfall.X, 5.35, mainLandings.BridgeToWaterfall.Z),
     }, 7)
     buildPath(main, {
         Vector3.new(0, 5.35, 8),
-        Vector3.new(-18, 5.35, 2),
-        Vector3.new(-38, 5.35, -18),
-        Vector3.new(-58, 5.35, -38),
+        Vector3.new(-18, 5.35, 26),
+        Vector3.new(-38, 5.35, 44),
+        Vector3.new(-58, 5.35, 62),
         Vector3.new(mainLandings.BridgeToCottage.X, 5.35, mainLandings.BridgeToCottage.Z),
     }, 7)
     buildPath(main, {
         Vector3.new(0, 5.35, 8),
-        Vector3.new(18, 5.35, 2),
-        Vector3.new(38, 5.35, -18),
-        Vector3.new(58, 5.35, -38),
+        Vector3.new(18, 5.35, 26),
+        Vector3.new(38, 5.35, 44),
+        Vector3.new(58, 5.35, 62),
         Vector3.new(mainLandings.BridgeToGathering.X, 5.35, mainLandings.BridgeToGathering.Z),
     }, 7)
     for index = 1, 10 do
