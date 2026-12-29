@@ -6,9 +6,11 @@ A community-driven Roblox experience where players collaborate to create, explor
 
 ## Project status
 
-WP-001 repository foundation and WP-002 toolchain/local Studio workflow are complete. WP-003 is implementing the first playable greybox: **The Floating Island Garden**.
+WP-001 repository foundation and WP-002 toolchain/local Studio workflow are complete. WP-003 is completing the first playable: **The Floating Island Garden**, a five-island archipelago connected by four walkable bridges.
 
-Players can plant flowers, discover hidden seeds, and water planted flowers. A first contribution earns the non-financial Garden Helper title. Shared progress and recognition are server-authoritative within each running server. Durable persistence and cross-server consistency are planned for WP-004.
+Players can explore the main garden, a discovery woodland, a waterfall island, a cottage and a gathering plaza. They can plant flowers, discover hidden seeds, and water planted flowers. A first contribution earns the non-financial Garden Helper title. Shared progress and recognition are server-authoritative within each running server. Durable persistence and cross-server consistency remain WP-004 scope.
+
+The environment is generated from Roblox-native Parts and Materials by the server bootstrap. This keeps the prototype reproducible from GitHub without requiring an external asset framework or manual Studio assembly.
 
 ## Product principles
 
