@@ -185,14 +185,35 @@ local function buildIsland(name, center, radius, topY, grassColor)
     island.Name = name
     island.Parent = world
     local diameter = radius * 2
+    local rockColor = Color3.fromRGB(91, 86, 81)
     local terrain = Workspace.Terrain
 
-    -- Build the island landform with Roblox Terrain so grass and rock use
-    -- the engine's natural material textures instead of smooth primitive caps.
+    -- Use Terrain for textured rock strata while keeping the grass collision
+    -- plane as a Part so bridge and path elevations remain exact.
     terrain:FillBlock(CFrame.new(center.X, topY - 30, center.Z), Vector3.new(diameter + 14, diameter + 100, diameter + 14), Enum.Material.Air)
-    terrain:FillBall(Vector3.new(center.X, topY - 15 - radius * 0.72, center.Z), radius * 0.72, Enum.Material.Rock)
     terrain:FillCylinder(CFrame.new(center.X, topY - 15, center.Z), 24, radius * 0.94, Enum.Material.Rock)
-    terrain:FillCylinder(CFrame.new(center.X, topY - 2.5, center.Z), 5, radius, Enum.Material.Grass)
+
+    local underside = part(
+        island,
+        "TaperedRockUnderside",
+        Vector3.new(radius * 1.22, 30, radius * 1.22),
+        CFrame.new(center.X, topY - 31, center.Z),
+        Color3.fromRGB(76, 73, 70),
+        Enum.Material.Slate,
+        Enum.PartType.Ball
+    )
+    underside.CanCollide = true
+
+    local grass = part(
+        island,
+        "GrassSurface",
+        Vector3.new(5, diameter, diameter),
+        CFrame.new(center.X, topY - 2.5, center.Z) * CFrame.Angles(0, 0, math.rad(90)),
+        grassColor,
+        Enum.Material.Grass,
+        Enum.PartType.Cylinder
+    )
+    grass.CanCollide = true
 
     local islandRotation = math.atan2(center.Z, center.X) * 0.12
     for index = 1, 7 do
@@ -238,13 +259,24 @@ local function buildIsland(name, center, radius, topY, grassColor)
 
     for index = 1, 7 do
         local angle = math.pi * 2 * (index + 0.5) / 7 + islandRotation + (index % 2) * 0.11
-        local radial = radius * (0.43 + (index % 3) * 0.055)
-        rock(
-            island,
-            Vector3.new(center.X + math.cos(angle) * radial, topY - 25 - (index % 2) * 3, center.Z + math.sin(angle) * radial),
-            Vector3.new(15 + (index % 3) * 4, 9 + (index % 2) * 3, 13),
-            Color3.fromRGB(82 + (index % 4) * 4, 79 + (index % 3) * 3, 74 + (index % 3) * 3)
-        )
+        local clearsBridgeApproach = true
+        for _, approachAngle in bridgeApproachAngles do
+            local difference = math.atan2(math.sin(angle - approachAngle), math.cos(angle - approachAngle))
+            if math.abs(difference) < approachClearance then
+                clearsBridgeApproach = false
+                break
+            end
+        end
+        if clearsBridgeApproach then
+            local radial = radius * (0.91 + (index % 3) * 0.035)
+            local ledge = rock(
+                island,
+                Vector3.new(center.X + math.cos(angle) * radial, topY - 24, center.Z + math.sin(angle) * radial),
+                Vector3.new(15 + (index % 3) * 4, 9 + (index % 2) * 3, 13),
+                Color3.fromRGB(82 + (index % 4) * 4, 79 + (index % 3) * 3, 74 + (index % 3) * 3)
+            )
+            ledge.CanCollide = false
+        end
     end
 
     for index = 1, 5 do
@@ -337,7 +369,6 @@ local function buildHut(parent, center, topY)
 end
 
 local function setAtmosphere()
-    Workspace.Terrain.Decoration = true
     Lighting.ClockTime = 14
     Lighting.Brightness = 2.2
     Lighting.Ambient = Color3.fromRGB(130, 150, 157)
