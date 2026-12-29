@@ -237,8 +237,8 @@ local function buildIsland(name, center, radius, topY, grassColor)
     )
     grass.CanCollide = true
 
-    for index = 1, 9 do
-        local angle = math.pi * 2 * index / 9
+    for index = 1, 7 do
+        local angle = math.pi * 2 * index / 7
         local shelfRadius = radius * 0.82
         local shelf = part(
             island, "GrassEdgeShelf", Vector3.new(radius * 0.38, 7, radius * 0.31),
@@ -250,8 +250,8 @@ local function buildIsland(name, center, radius, topY, grassColor)
         shelf.CanCollide = true
     end
 
-    for index = 1, 18 do
-        local angle = math.pi * 2 * index / 18
+    for index = 1, 14 do
+        local angle = math.pi * 2 * index / 14
         local radial = radius * (0.79 + (index % 3) * 0.035)
         local rockSize = 12 + (index % 4) * 3
         rock(
@@ -262,8 +262,8 @@ local function buildIsland(name, center, radius, topY, grassColor)
         )
     end
 
-    for index = 1, 10 do
-        local angle = math.pi * 2 * (index + 0.5) / 10
+    for index = 1, 7 do
+        local angle = math.pi * 2 * (index + 0.5) / 7
         local radial = radius * (0.48 + (index % 3) * 0.04)
         rock(
             island,
@@ -289,11 +289,11 @@ local function buildBridge(name, startPoint, endPoint)
     )
     support.CanCollide = true
 
-    local plankCount = math.max(2, math.floor(length / 2.8))
+    local plankCount = math.max(2, math.floor(length / 4.2))
     for index = 0, plankCount do
         local z = -length / 2 + (length * index / plankCount)
         local plank = part(
-            bridge, "DeckPlank", Vector3.new(8.8, 0.35, 2.65),
+            bridge, "DeckPlank", Vector3.new(8.8, 0.35, 4.05),
             frame * CFrame.new(0, 0.56, z),
             index % 2 == 0 and Color3.fromRGB(151, 111, 75) or Color3.fromRGB(139, 101, 68),
             Enum.Material.WoodPlanks
@@ -332,13 +332,22 @@ local function buildHut(parent, center, topY)
     part(hut, "FrontLeft", Vector3.new(9, 13, 1.5), CFrame.new(base + Vector3.new(-9.5, 8.5, 11)), Color3.fromRGB(205, 185, 145), Enum.Material.WoodPlanks)
     part(hut, "FrontRight", Vector3.new(9, 13, 1.5), CFrame.new(base + Vector3.new(9.5, 8.5, 11)), Color3.fromRGB(205, 185, 145), Enum.Material.WoodPlanks)
     part(hut, "DoorHeader", Vector3.new(10, 2, 1.5), CFrame.new(base + Vector3.new(0, 14, 11)), Color3.fromRGB(120, 82, 54), Enum.Material.Wood)
-    part(hut, "Door", Vector3.new(7, 10, 0.6), CFrame.new(base + Vector3.new(0, 6, 11.9)), Color3.fromRGB(116, 78, 51), Enum.Material.Wood)
+    local door = part(hut, "Door", Vector3.new(7, 10, 0.6), CFrame.new(base + Vector3.new(0, 6, 11.9)), Color3.fromRGB(116, 78, 51), Enum.Material.Wood)
+    door.CanCollide = false
     part(hut, "RoofLeft", Vector3.new(30, 2, 14), CFrame.new(base + Vector3.new(0, 16, -5)) * CFrame.Angles(math.rad(-30), 0, 0), Color3.fromRGB(112, 79, 57), Enum.Material.WoodPlanks)
     part(hut, "RoofRight", Vector3.new(30, 2, 14), CFrame.new(base + Vector3.new(0, 16, 5)) * CFrame.Angles(math.rad(30), 0, 0), Color3.fromRGB(112, 79, 57), Enum.Material.WoodPlanks)
     for _, x in { -8, 8 } do
         part(hut, "Window", Vector3.new(4, 4, 0.5), CFrame.new(base + Vector3.new(x, 9, 11.9)), Color3.fromRGB(137, 205, 218), Enum.Material.Glass)
     end
     part(hut, "Porch", Vector3.new(34, 1, 9), CFrame.new(base + Vector3.new(0, 1.5, 17)), Color3.fromRGB(145, 112, 78), Enum.Material.WoodPlanks)
+    for index = 1, 3 do
+        local step = part(
+            hut, "PorchStep" .. index, Vector3.new(12, 0.65, 4),
+            CFrame.new(base + Vector3.new(0, 0.325 + (index - 1) * 0.65, 21 + (3 - index) * 3)),
+            Color3.fromRGB(139, 101, 68), Enum.Material.WoodPlanks
+        )
+        step.CanCollide = true
+    end
     part(hut, "WelcomeBench", Vector3.new(9, 2, 2), CFrame.new(base + Vector3.new(-18, 2, 3)), Color3.fromRGB(124, 88, 57), Enum.Material.Wood)
     part(hut, "WelcomeSign", Vector3.new(12, 5, 1), CFrame.new(base + Vector3.new(0, 5, 31)), Color3.fromRGB(116, 81, 52), Enum.Material.Wood)
 end
@@ -626,6 +635,8 @@ local function buildWorld()
         local angle = math.pi * 2 * index / 6
         bush(cottage, Vector3.new(-195 + math.cos(angle) * 43, 10, 145 + math.sin(angle) * 43), 0.8, Color3.fromRGB(80, 147, 85))
     end
+    tree(cottage, Vector3.new(-225, 10, 145), 0.82, Color3.fromRGB(84, 151, 91))
+    tree(cottage, Vector3.new(-165, 10, 145), 0.82, Color3.fromRGB(91, 157, 96))
     for index = 1, 5 do
         flower(cottage, Vector3.new(-215 + index * 9, 10, 176), Color3.fromRGB(255, 166 + index * 8, 135), 0.6)
     end
@@ -638,16 +649,16 @@ local function buildWorld()
     local plaza = part(
         gathering,
         "GatheringPlaza",
-        Vector3.new(2, 58, 58),
-        CFrame.new(195, 15, 145) * CFrame.Angles(0, 0, math.rad(90)),
+        Vector3.new(0.4, 58, 58),
+        CFrame.new(195, 14.2, 145) * CFrame.Angles(0, 0, math.rad(90)),
         Color3.fromRGB(171, 163, 139),
         Enum.Material.Cobblestone,
         Enum.PartType.Cylinder
     )
     plaza.CanCollide = true
-    part(gathering, "CommunityTable", Vector3.new(18, 2, 8), CFrame.new(195, 17, 145), Color3.fromRGB(143, 103, 69), Enum.Material.WoodPlanks)
+    part(gathering, "CommunityTable", Vector3.new(18, 2, 8), CFrame.new(195, 15.4, 145), Color3.fromRGB(143, 103, 69), Enum.Material.WoodPlanks)
     for _, x in { -8, 8 } do
-        part(gathering, "CommunityBench", Vector3.new(12, 2, 3), CFrame.new(195 + x, 16.5, 159), Color3.fromRGB(124, 88, 57), Enum.Material.Wood)
+        part(gathering, "CommunityBench", Vector3.new(12, 2, 3), CFrame.new(195 + x, 15.2, 159), Color3.fromRGB(124, 88, 57), Enum.Material.Wood)
     end
     local gatheringSign = part(gathering, "GatheringSign", Vector3.new(20, 7, 1), CFrame.new(195, 20, 185), Color3.fromRGB(113, 76, 49), Enum.Material.Wood)
     local gatheringGui = Instance.new("SurfaceGui")
