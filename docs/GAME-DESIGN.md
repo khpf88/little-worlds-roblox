@@ -62,7 +62,7 @@ The initial vertical slice uses six planting plots, three hidden seeds, and wate
 
 ## Community milestones
 Milestones are based on total accepted contributions in the current server instance:
-- **Stage 1 — 4 contributions:** a ring of decorative flowers appears around the garden.
+- **Stage 1 — 4 contributions:** a decorative flower border appears around the garden, with deliberate gaps at the spawn and bridge approach routes.
 - **Stage 2 — 10 contributions:** a larger central garden tree appears.
 - **Stage 3 — 15 contributions:** a small pond and surrounding rocks appear.
 
