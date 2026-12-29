@@ -364,7 +364,7 @@ local function buildWorld()
             category = "create",
             prompt = plantPrompt,
             onAccepted = function()
-                flower(main, position + Vector3.new(0, 1, 0), colors[index], 1)
+                flower(main, position + Vector3.new(0, 0.5, 0), colors[index], 1)
                 plantPrompt.Enabled = false
                 waterPrompt.Enabled = true
             end,
@@ -474,9 +474,9 @@ local function buildWorld()
     seeds.Name = "HiddenSeeds"
     seeds.Parent = world
     local seedPositions = {
-        { Vector3.new(-178, 17, -145), discovery },
-        { Vector3.new(225, 21, -130), waterfall },
-        { Vector3.new(-170, 14, 163), cottage },
+        { Vector3.new(-178, 14.5, -145), discovery },
+        { Vector3.new(225, 18.5, -130), waterfall },
+        { Vector3.new(-170, 11.5, 163), cottage },
     }
     for index, entry in seedPositions do
         local position = entry[1]
