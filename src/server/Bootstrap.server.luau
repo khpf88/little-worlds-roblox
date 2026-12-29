@@ -422,17 +422,21 @@ local function buildWorld()
     local gathering = buildIsland("GatheringIsle", Vector3.new(195, 0, 145), 62, 14, Color3.fromRGB(111, 177, 110))
 
     local bridgeDefinitions = {
-        { "BridgeToDiscovery", Vector3.new(-1, 5.5, -1), Vector3.new(-195, 13, -145), 100, 51 },
-        { "BridgeToWaterfall", Vector3.new(1, 5.5, -1), Vector3.new(195, 17, -145), 100, 51 },
-        { "BridgeToCottage", Vector3.new(-1, 5.5, 1), Vector3.new(-195, 10, 145), 100, 51 },
-        { "BridgeToGathering", Vector3.new(1, 5.5, 1), Vector3.new(195, 14, 145), 100, 55 },
+        { "BridgeToDiscovery", Vector3.new(-1, 5.5, -1), Vector3.new(-195, 13, -145), 106, 53 },
+        { "BridgeToWaterfall", Vector3.new(1, 5.5, -1), Vector3.new(195, 17, -145), 106, 53 },
+        { "BridgeToCottage", Vector3.new(-1, 5.5, 1), Vector3.new(-195, 10, 145), 106, 53 },
+        { "BridgeToGathering", Vector3.new(1, 5.5, 1), Vector3.new(195, 14, 145), 106, 56 },
     }
+    local mainLandings = {}
+    local satelliteLandings = {}
     for _, definition in bridgeDefinitions do
         local name, mainCenter, islandCenter, mainRadius, islandRadius = table.unpack(definition)
         local direction = Vector3.new(islandCenter.X, 0, islandCenter.Z).Unit
-        local startPoint = Vector3.new(mainCenter.X, mainCenter.Y + 1.1, mainCenter.Z) + direction * mainRadius
-        local endPoint = Vector3.new(islandCenter.X, islandCenter.Y + 1.1, islandCenter.Z) - direction * islandRadius
+        local startPoint = Vector3.new(mainCenter.X, mainCenter.Y - 0.735, mainCenter.Z) + direction * mainRadius
+        local endPoint = Vector3.new(islandCenter.X, islandCenter.Y - 0.735, islandCenter.Z) - direction * islandRadius
         buildBridge(name, startPoint, endPoint)
+        mainLandings[name] = startPoint
+        satelliteLandings[name] = endPoint
     end
 
     local spawn = Instance.new("SpawnLocation")
@@ -524,9 +528,42 @@ local function buildWorld()
         bush(main, position + Vector3.new(8, 0, 5), 0.8, Color3.fromRGB(75, 143, 82))
     end
 
-    for index = 1, 9 do
-        pavingStone(main, Vector3.new(0, 5.8, 66 - index * 9), Vector3.new(8, 0.8, 6))
-    end
+    buildPath(main, {
+        Vector3.new(0, 5.55, 72),
+        Vector3.new(0, 5.55, 54),
+        Vector3.new(-7, 5.55, 38),
+        Vector3.new(-5, 5.55, 22),
+        Vector3.new(0, 5.55, 8),
+        Vector3.new(0, 5.55, -5),
+    }, 8)
+    buildPath(main, {
+        Vector3.new(0, 5.55, 8),
+        Vector3.new(-18, 5.55, 17),
+        Vector3.new(-38, 5.55, 20),
+        Vector3.new(-58, 5.55, 10),
+        Vector3.new(mainLandings.BridgeToDiscovery.X, 5.55, mainLandings.BridgeToDiscovery.Z),
+    }, 7)
+    buildPath(main, {
+        Vector3.new(0, 5.55, 8),
+        Vector3.new(18, 5.55, 17),
+        Vector3.new(38, 5.55, 20),
+        Vector3.new(58, 5.55, 10),
+        Vector3.new(mainLandings.BridgeToWaterfall.X, 5.55, mainLandings.BridgeToWaterfall.Z),
+    }, 7)
+    buildPath(main, {
+        Vector3.new(0, 5.55, 8),
+        Vector3.new(-18, 5.55, 2),
+        Vector3.new(-38, 5.55, -18),
+        Vector3.new(-58, 5.55, -38),
+        Vector3.new(mainLandings.BridgeToCottage.X, 5.55, mainLandings.BridgeToCottage.Z),
+    }, 7)
+    buildPath(main, {
+        Vector3.new(0, 5.55, 8),
+        Vector3.new(18, 5.55, 2),
+        Vector3.new(38, 5.55, -18),
+        Vector3.new(58, 5.55, -38),
+        Vector3.new(mainLandings.BridgeToGathering.X, 5.55, mainLandings.BridgeToGathering.Z),
+    }, 7)
     for index = 1, 10 do
         local angle = math.pi * 2 * index / 10
         local position = Vector3.new(math.cos(angle) * 42, 6, math.sin(angle) * 42)
@@ -544,22 +581,45 @@ local function buildWorld()
         bush(discovery, position + Vector3.new(8, 0, 5), 0.7, Color3.fromRGB(71, 132, 78))
     end
     rock(discovery, Vector3.new(-200, 15, -145), Vector3.new(12, 9, 10), Color3.fromRGB(120, 117, 104))
+    buildPath(discovery, {
+        Vector3.new(satelliteLandings.BridgeToDiscovery.X, 13.05, satelliteLandings.BridgeToDiscovery.Z),
+        Vector3.new(-174, 13.05, -128),
+        Vector3.new(-192, 13.05, -145),
+    }, 7)
+    for index = 1, 8 do
+        local angle = math.pi * 2 * index / 8
+        bush(discovery, Vector3.new(-195 + math.cos(angle) * 39, 13, -145 + math.sin(angle) * 39), 0.85, Color3.fromRGB(76, 137 + index % 3 * 5, 81))
+    end
     makeSign(discovery, "DiscoverySign", Vector3.new(-195, 25, -190), Vector3.new(20, 7, 1), "DISCOVERY GROVE")
 
     local waterfallCliff = rock(waterfall, Vector3.new(220, 25, -145), Vector3.new(38, 34, 32), Color3.fromRGB(104, 104, 99))
     waterfallCliff.Name = "WaterfallCliff"
-    local waterSheet = part(waterfall, "Waterfall", Vector3.new(15, 29, 1.2), CFrame.new(220, 13, -163), Color3.fromRGB(104, 197, 224), Enum.Material.Glass)
+    local waterSheet = part(waterfall, "Waterfall", Vector3.new(16, 16, 1.2), CFrame.new(220, 25, -133), Color3.fromRGB(104, 197, 224), Enum.Material.Glass)
     waterSheet.Transparency = 0.28
     waterSheet.CanCollide = false
-    local pool = part(waterfall, "WaterfallPool", Vector3.new(42, 1, 27), CFrame.new(195, 18, -127), Color3.fromRGB(91, 190, 220), Enum.Material.Glass)
+    local pool = part(waterfall, "WaterfallPool", Vector3.new(42, 1, 27), CFrame.new(220, 16.5, -117), Color3.fromRGB(91, 190, 220), Enum.Material.Glass)
     pool.Transparency = 0.25
     pool.CanCollide = false
+    buildPath(waterfall, {
+        Vector3.new(satelliteLandings.BridgeToWaterfall.X, 17.05, satelliteLandings.BridgeToWaterfall.Z),
+        Vector3.new(185, 17.05, -128),
+        Vector3.new(210, 17.05, -119),
+    }, 7)
+    for index = 1, 7 do
+        local angle = math.pi * 2 * index / 7
+        bush(waterfall, Vector3.new(195 + math.cos(angle) * 45, 17, -145 + math.sin(angle) * 45), 0.72, Color3.fromRGB(75, 139, 88))
+    end
     makeSign(waterfall, "WaterfallSign", Vector3.new(195, 27, -190), Vector3.new(22, 7, 1), "WATERFALL LOOKOUT")
     for index = 1, 7 do
         local angle = math.pi * 2 * index / 7
         tree(waterfall, Vector3.new(195 + math.cos(angle) * 43, 17, -145 + math.sin(angle) * 43), 0.78, Color3.fromRGB(83, 154, 99))
     end
 
+    buildPath(cottage, {
+        Vector3.new(satelliteLandings.BridgeToCottage.X, 10.05, satelliteLandings.BridgeToCottage.Z),
+        Vector3.new(-176, 10.05, 127),
+        Vector3.new(-195, 10.05, 145),
+    }, 7)
     buildHut(cottage, Vector3.new(-195, 0, 145), 10)
     makeSign(cottage, "CottageSign", Vector3.new(-195, 22, 190), Vector3.new(20, 7, 1), "GARDEN COTTAGE")
     for index = 1, 6 do
@@ -570,6 +630,11 @@ local function buildWorld()
         flower(cottage, Vector3.new(-215 + index * 9, 10, 176), Color3.fromRGB(255, 166 + index * 8, 135), 0.6)
     end
 
+    buildPath(gathering, {
+        Vector3.new(satelliteLandings.BridgeToGathering.X, 14.05, satelliteLandings.BridgeToGathering.Z),
+        Vector3.new(176, 14.05, 126),
+        Vector3.new(195, 14.05, 145),
+    }, 7)
     local plaza = part(
         gathering,
         "GatheringPlaza",
@@ -606,13 +671,14 @@ local function buildWorld()
     seeds.Parent = world
     local seedPositions = {
         { Vector3.new(-178, 14.5, -145), discovery },
-        { Vector3.new(225, 18.5, -130), waterfall },
+        { Vector3.new(240, 18.5, -112), waterfall },
         { Vector3.new(-170, 11.5, 163), cottage },
     }
     for index, entry in seedPositions do
         local position = entry[1]
-        local seed = part(seeds, "HiddenSeed" .. index, Vector3.new(2.2, 2.2, 2.2), CFrame.new(position), Color3.fromRGB(255, 224, 92), Enum.Material.Neon, Enum.PartType.Ball)
+        local seed = part(seeds, "HiddenSeed" .. index, Vector3.new(1.35, 1.35, 1.35), CFrame.new(position), Color3.fromRGB(226, 181, 74), Enum.Material.SmoothPlastic, Enum.PartType.Ball)
         seed.CanCollide = false
+        seed.Transparency = 0.08
         local seedPrompt = prompt(seed, "Discover Seed", "Hidden Garden Seed")
         actions["discover-seed-" .. index] = {
             category = "discover",
