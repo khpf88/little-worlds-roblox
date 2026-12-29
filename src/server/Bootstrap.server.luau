@@ -189,16 +189,8 @@ local function buildIsland(name, center, radius, topY, grassColor)
 
     -- Build the island landform with Roblox Terrain so grass and rock use
     -- the engine's natural material textures instead of smooth primitive caps.
-    terrain:FillBlock(
-        CFrame.new(center.X, topY - 30, center.Z),
-        Vector3.new(diameter + 14, diameter + 100, diameter + 14),
-        Enum.Material.Air
-    )
-    terrain:FillBall(
-        Vector3.new(center.X, topY - 15 - radius * 0.72, center.Z),
-        radius * 0.72,
-        Enum.Material.Rock
-    )
+    terrain:FillBlock(CFrame.new(center.X, topY - 30, center.Z), Vector3.new(diameter + 14, diameter + 100, diameter + 14), Enum.Material.Air)
+    terrain:FillBall(Vector3.new(center.X, topY - 15 - radius * 0.72, center.Z), radius * 0.72, Enum.Material.Rock)
     terrain:FillCylinder(CFrame.new(center.X, topY - 15, center.Z), 24, radius * 0.94, Enum.Material.Rock)
     terrain:FillCylinder(CFrame.new(center.X, topY - 2.5, center.Z), 5, radius, Enum.Material.Grass)
 
@@ -218,10 +210,7 @@ local function buildIsland(name, center, radius, topY, grassColor)
         shelf.CanCollide = true
     end
 
-    local bridgeApproachAngles = if center.Magnitude < 1 then
-        { math.rad(45), math.rad(135), math.rad(225), math.rad(315) }
-    else
-        { math.atan2(-center.Z, -center.X) }
+    local bridgeApproachAngles = if center.Magnitude < 1 then { math.rad(45), math.rad(135), math.rad(225), math.rad(315) } else { math.atan2(-center.Z, -center.X) }
     local approachClearance = if center.Magnitude < 1 then math.rad(18) else math.rad(24)
 
     for index = 1, 14 do
@@ -471,14 +460,7 @@ local function buildWorld()
     label.Font = Enum.Font.GothamBold
     label.Parent = surface
 
-    makeSign(
-        main,
-        "WelcomeGuide",
-        Vector3.new(34, 14, 74),
-        Vector3.new(1.5, 9, 22),
-        "PLANT A FLOWER\nWATER THE GARDEN\nEXPLORE FOR HIDDEN SEEDS",
-        Enum.NormalId.Left
-    )
+    makeSign(main, "WelcomeGuide", Vector3.new(34, 14, 74), Vector3.new(1.5, 9, 22), "PLANT A FLOWER\nWATER THE GARDEN\nEXPLORE FOR HIDDEN SEEDS", Enum.NormalId.Left)
 
     local plots = Instance.new("Folder")
     plots.Name = "GardenPlots"
