@@ -512,6 +512,9 @@ local function buildWorld()
         Color3.fromRGB(244, 145, 210),
     }
     for index, position in positions do
+        local plotIndex = index
+        local plotPosition = position
+        local plotColor = colors[index]
         local plot = part(
             plots,
             "FlowerPlot" .. index,
@@ -526,26 +529,26 @@ local function buildWorld()
         waterPrompt.Enabled = false
         local waterCycle = 1
 
-        actions["plant-plot-" .. index] = {
+        actions["plant-plot-" .. plotIndex] = {
             category = "create",
             prompt = plantPrompt,
             onAccepted = function()
-                flower(main, position + Vector3.new(0, 0.5, 0), colors[index], 1)
+                flower(main, plotPosition + Vector3.new(0, 0.5, 0), plotColor, 1)
                 plantPrompt.Enabled = false
                 waterPrompt.Enabled = true
             end,
         }
-        actions["water-plot-" .. index] = {
+        actions["water-plot-" .. plotIndex] = {
             category = "help",
             prompt = waterPrompt,
             contributionId = function()
-                return "water-plot-" .. index .. "-cycle-" .. waterCycle
+                return "water-plot-" .. plotIndex .. "-cycle-" .. waterCycle
             end,
             onAccepted = function()
                 waterCycle += 1
                 waterPrompt.Enabled = false
                 local sparkle =
-                    part(main, "WaterSparkle", Vector3.new(1.2, 1.2, 1.2), CFrame.new(position + Vector3.new(0, 4, 0)), Color3.fromRGB(112, 213, 255), Enum.Material.Neon, Enum.PartType.Ball)
+                    part(main, "WaterSparkle", Vector3.new(1.2, 1.2, 1.2), CFrame.new(plotPosition + Vector3.new(0, 4, 0)), Color3.fromRGB(112, 213, 255), Enum.Material.Neon, Enum.PartType.Ball)
                 sparkle.CanCollide = false
                 task.delay(2, function()
                     if sparkle.Parent then
@@ -780,8 +783,10 @@ end
 
 buildWorld()
 for actionId, action in actions do
-    action.prompt.Triggered:Connect(function(player)
-        handleAction(player, actionId, action)
+    local boundActionId = actionId
+    local boundAction = action
+    boundAction.prompt.Triggered:Connect(function(player)
+        handleAction(player, boundActionId, boundAction)
     end)
 end
 Players.PlayerAdded:Connect(function(player)
