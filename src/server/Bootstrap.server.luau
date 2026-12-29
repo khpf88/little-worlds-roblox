@@ -582,7 +582,7 @@ local function buildWorld()
 
     local waterfallCliff = rock(waterfall, Vector3.new(220, 25, -145), Vector3.new(38, 34, 32), Color3.fromRGB(104, 104, 99))
     waterfallCliff.Name = "WaterfallCliff"
-    local waterSheet = part(waterfall, "Waterfall", Vector3.new(16, 16, 1.2), CFrame.new(220, 25, -128), Color3.fromRGB(104, 197, 224), Enum.Material.Glass)
+    local waterSheet = part(waterfall, "Waterfall", Vector3.new(16, 25, 1.2), CFrame.new(220, 29.5, -128), Color3.fromRGB(104, 197, 224), Enum.Material.Glass)
     waterSheet.Transparency = 0.28
     waterSheet.CanCollide = false
     local pool = part(waterfall, "WaterfallPool", Vector3.new(42, 1, 27), CFrame.new(220, 16.5, -120), Color3.fromRGB(91, 190, 220), Enum.Material.Glass)
@@ -593,14 +593,22 @@ local function buildWorld()
         Vector3.new(185, 17.05, -128),
         Vector3.new(190, 16.85, -120),
     }, 7)
-    for index = 1, 6 do
-        local angle = math.pi * 2 * (index - 0.5) / 6
-        bush(waterfall, Vector3.new(195 + math.cos(angle) * 35, 17, -145 + math.sin(angle) * 35), 0.72, Color3.fromRGB(75, 139, 88))
+    local waterfallBushes = {
+        Vector3.new(170, 17, -145),
+        Vector3.new(195, 17, -105),
+        Vector3.new(160, 17, -145),
+        Vector3.new(195, 17, -185),
+        Vector3.new(170, 17, -175),
+    }
+    for _, position in waterfallBushes do
+        bush(waterfall, position, 0.72, Color3.fromRGB(75, 139, 88))
     end
     makeSign(waterfall, "WaterfallSign", Vector3.new(195, 27, -190), Vector3.new(22, 7, 1), "WATERFALL LOOKOUT")
     for index = 1, 6 do
-        local angle = math.pi * 2 * (index - 0.5) / 6
-        tree(waterfall, Vector3.new(195 + math.cos(angle) * 46, 17, -145 + math.sin(angle) * 46), 0.78, Color3.fromRGB(83, 154, 99))
+        local angle = math.pi * 2 * index / 6
+        if index ~= 1 then
+            tree(waterfall, Vector3.new(195 + math.cos(angle) * 46, 17, -145 + math.sin(angle) * 46), 0.78, Color3.fromRGB(83, 154, 99))
+        end
     end
 
     buildPath(cottage, {
