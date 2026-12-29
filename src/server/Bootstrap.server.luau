@@ -192,7 +192,9 @@ local function buildIsland(name, center, radius, topY, grassColor)
         "RockCore",
         Vector3.new(24, diameter * 0.94, diameter * 0.94),
         CFrame.new(center.X, topY - 15, center.Z) * CFrame.Angles(0, 0, math.rad(90)),
-        rockColor, Enum.Material.Slate, Enum.PartType.Cylinder
+        rockColor,
+        Enum.Material.Slate,
+        Enum.PartType.Cylinder
     )
     core.CanCollide = true
 
@@ -201,7 +203,9 @@ local function buildIsland(name, center, radius, topY, grassColor)
         "TaperedRockUnderside",
         Vector3.new(radius * 1.22, 30, radius * 1.22),
         CFrame.new(center.X, topY - 31, center.Z),
-        Color3.fromRGB(76, 73, 70), Enum.Material.Slate, Enum.PartType.Ball
+        Color3.fromRGB(76, 73, 70),
+        Enum.Material.Slate,
+        Enum.PartType.Ball
     )
     underside.CanCollide = true
 
@@ -210,7 +214,9 @@ local function buildIsland(name, center, radius, topY, grassColor)
         "GrassSurface",
         Vector3.new(5, diameter, diameter),
         CFrame.new(center.X, topY - 2.5, center.Z) * CFrame.Angles(0, 0, math.rad(90)),
-        grassColor, Enum.Material.Grass, Enum.PartType.Cylinder
+        grassColor,
+        Enum.Material.Grass,
+        Enum.PartType.Cylinder
     )
     grass.CanCollide = true
 
@@ -223,7 +229,8 @@ local function buildIsland(name, center, radius, topY, grassColor)
             Vector3.new(radius * 0.38, 7, radius * 0.31),
             CFrame.new(center.X + math.cos(angle) * shelfRadius, topY - 2.1, center.Z + math.sin(angle) * shelfRadius) * CFrame.Angles(0, -angle, 0),
             grassColor:Lerp(Color3.fromRGB(255, 255, 255), (index % 3) * 0.025),
-            Enum.Material.Grass, Enum.PartType.Ball
+            Enum.Material.Grass,
+            Enum.PartType.Ball
         )
         shelf.CanCollide = true
     end
@@ -315,7 +322,8 @@ local function buildHut(parent, center, topY)
             "PorchStep" .. index,
             Vector3.new(12, 0.65, 4),
             CFrame.new(base + Vector3.new(0, 0.325 + (index - 1) * 0.65, 21 + (3 - index) * 3)),
-            Color3.fromRGB(139, 101, 68), Enum.Material.WoodPlanks
+            Color3.fromRGB(139, 101, 68),
+            Enum.Material.WoodPlanks
         )
         step.CanCollide = true
     end
