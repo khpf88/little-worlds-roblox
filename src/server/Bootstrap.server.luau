@@ -1,6 +1,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
+local Lighting = game:GetService("Lighting")
 local ProjectProgress = require(script.Parent.ProjectProgress)
 
 local progress = ProjectProgress.newState()
@@ -31,6 +32,7 @@ local function part(parent, name, size, cframe, color, material, shape)
     item.Material = material
     item.TopSurface = Enum.SurfaceType.Smooth
     item.BottomSurface = Enum.SurfaceType.Smooth
+    item.CastShadow = true
     if shape then
         item.Shape = shape
     end
@@ -50,7 +52,7 @@ local function prompt(parent, actionText, objectText)
 end
 
 local function flower(parent, position, color, scale)
-    local stem = part(parent, "FlowerStem", Vector3.new(0.3, 3 * scale, 0.3), CFrame.new(position + Vector3.new(0, 1.5 * scale, 0)), Color3.fromRGB(75, 145, 82), Enum.Material.Grass)
+    local stem = part(parent, "FlowerStem", Vector3.new(0.3, 3 * scale, 0.3), CFrame.new(position + Vector3.new(0, 1.5 * scale, 0)) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(75, 145, 82), Enum.Material.Grass, Enum.PartType.Cylinder)
     stem.CanCollide = false
     local center = position + Vector3.new(0, 3 * scale, 0)
     for petal = 1, 5 do
@@ -61,6 +63,118 @@ local function flower(parent, position, color, scale)
     end
     local heart = part(parent, "FlowerHeart", Vector3.new(0.7, 0.7, 0.7) * scale, CFrame.new(center), Color3.fromRGB(255, 220, 90), Enum.Material.Neon, Enum.PartType.Ball)
     heart.CanCollide = false
+end
+
+local function tree(parent, position, scale, canopyColor)
+    local trunk = part(parent, "TreeTrunk", Vector3.new(2.2, 9, 2.2) * scale, CFrame.new(position + Vector3.new(0, 4.5 * scale, 0)) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(112, 78, 52), Enum.Material.Wood, Enum.PartType.Cylinder)
+    trunk.CanCollide = true
+    local canopy = part(parent, "TreeCanopy", Vector3.new(11, 11, 11) * scale, CFrame.new(position + Vector3.new(0, 11 * scale, 0)), canopyColor, Enum.Material.Grass, Enum.PartType.Ball)
+    canopy.CanCollide = false
+    local crown = part(parent, "TreeCrown", Vector3.new(7, 7, 7) * scale, CFrame.new(position + Vector3.new(2.5 * scale, 14 * scale, 0)), canopyColor:Lerp(Color3.fromRGB(255, 255, 255), 0.08), Enum.Material.Grass, Enum.PartType.Ball)
+    crown.CanCollide = false
+end
+
+local function bush(parent, position, scale, color)
+    local bushPart = part(parent, "Bush", Vector3.new(5, 3.5, 5) * scale, CFrame.new(position + Vector3.new(0, 1.4 * scale, 0)), color, Enum.Material.Grass, Enum.PartType.Ball)
+    bushPart.CanCollide = false
+end
+
+local function rock(parent, position, size, color)
+    local item = part(parent, "GardenRock", size, CFrame.new(position) * CFrame.Angles(math.rad(8), math.rad(23), math.rad(12)), color, Enum.Material.Slate, Enum.PartType.Ball)
+    item.CanCollide = true
+    return item
+end
+
+local function pavingStone(parent, position, size)
+    local stone = part(parent, "PathStone", size, CFrame.new(position) * CFrame.Angles(0, math.rad(math.random(-12, 12)), 0), Color3.fromRGB(177, 169, 146), Enum.Material.Slate)
+    stone.CanCollide = true
+end
+
+local function buildIsland(name, center, radius, topY, grassColor)
+    local island = Instance.new("Model")
+    island.Name = name
+    island.Parent = world
+    local diameter = radius * 2
+    local rockColor = Color3.fromRGB(92, 86, 80)
+    local core = part(island, "RockCore", Vector3.new(diameter * 0.94, 20, diameter * 0.94), CFrame.new(center.X, topY - 14, center.Z) * CFrame.Angles(0, 0, math.rad(90)), rockColor, Enum.Material.Slate, Enum.PartType.Cylinder)
+    core.CanCollide = true
+    local grass = part(island, "GrassSurface", Vector3.new(diameter, 4, diameter), CFrame.new(center.X, topY - 2, center.Z) * CFrame.Angles(0, 0, math.rad(90)), grassColor, Enum.Material.Grass, Enum.PartType.Cylinder)
+    grass.CanCollide = true
+    local underside = part(island, "TaperedUnderside", Vector3.new(radius * 1.25, 28, radius * 1.25), CFrame.new(center.X, topY - 32, center.Z), Color3.fromRGB(79, 75, 72), Enum.Material.Slate, Enum.PartType.Ball)
+    underside.CanCollide = true
+
+    for index = 1, 8 do
+        local angle = math.pi * 2 * index / 8
+        local edge = Vector3.new(math.cos(angle) * radius * 0.83, topY - 9, math.sin(angle) * radius * 0.83)
+        rock(island, Vector3.new(center.X, 0, center.Z) + edge, Vector3.new(18, 17, 15), Color3.fromRGB(101, 94, 86))
+    end
+    return island
+end
+
+local function buildBridge(name, startPoint, endPoint)
+    local bridge = Instance.new("Model")
+    bridge.Name = name
+    bridge.Parent = world
+    local midpoint = (startPoint + endPoint) / 2
+    local length = (endPoint - startPoint).Magnitude
+    local frame = CFrame.lookAt(midpoint, endPoint)
+    local deck = part(bridge, "WoodenWalkway", Vector3.new(9, 1.4, length), frame, Color3.fromRGB(139, 101, 68), Enum.Material.WoodPlanks)
+    deck.CanCollide = true
+    for _, side in {-1, 1} do
+        local rail = part(bridge, "Handrail", Vector3.new(0.7, 2, length), frame * CFrame.new(side * 4.2, 1.5, 0), Color3.fromRGB(104, 75, 52), Enum.Material.Wood)
+        rail.CanCollide = true
+        for step = 0, 1 do
+            local z = (step - 0.5) * (length - 4)
+            part(bridge, "RailPost", Vector3.new(1, 3.4, 1), frame * CFrame.new(side * 4.2, 1.2, z), Color3.fromRGB(104, 75, 52), Enum.Material.Wood)
+        end
+    end
+    return bridge
+end
+
+local function buildHut(parent, center, topY)
+    local hut = Instance.new("Model")
+    hut.Name = "GardenHut"
+    hut.Parent = parent
+    local base = Vector3.new(center.X, topY, center.Z)
+    part(hut, "HutFloor", Vector3.new(28, 2, 24), CFrame.new(base + Vector3.new(0, 1, 0)), Color3.fromRGB(145, 112, 78), Enum.Material.WoodPlanks)
+    part(hut, "BackWall", Vector3.new(28, 13, 1.5), CFrame.new(base + Vector3.new(0, 8.5, -11)), Color3.fromRGB(205, 185, 145), Enum.Material.WoodPlanks)
+    part(hut, "LeftWall", Vector3.new(1.5, 13, 22), CFrame.new(base + Vector3.new(-13, 8.5, 0)), Color3.fromRGB(205, 185, 145), Enum.Material.WoodPlanks)
+    part(hut, "RightWall", Vector3.new(1.5, 13, 22), CFrame.new(base + Vector3.new(13, 8.5, 0)), Color3.fromRGB(205, 185, 145), Enum.Material.WoodPlanks)
+    part(hut, "FrontLeft", Vector3.new(9, 13, 1.5), CFrame.new(base + Vector3.new(-9.5, 8.5, 11)), Color3.fromRGB(205, 185, 145), Enum.Material.WoodPlanks)
+    part(hut, "FrontRight", Vector3.new(9, 13, 1.5), CFrame.new(base + Vector3.new(9.5, 8.5, 11)), Color3.fromRGB(205, 185, 145), Enum.Material.WoodPlanks)
+    part(hut, "DoorHeader", Vector3.new(10, 2, 1.5), CFrame.new(base + Vector3.new(0, 14, 11)), Color3.fromRGB(120, 82, 54), Enum.Material.Wood)
+    part(hut, "Door", Vector3.new(7, 10, 0.6), CFrame.new(base + Vector3.new(0, 6, 11.9)), Color3.fromRGB(116, 78, 51), Enum.Material.Wood)
+    part(hut, "RoofLeft", Vector3.new(30, 2, 14), CFrame.new(base + Vector3.new(0, 16, -5)) * CFrame.Angles(math.rad(-30), 0, 0), Color3.fromRGB(112, 79, 57), Enum.Material.WoodPlanks)
+    part(hut, "RoofRight", Vector3.new(30, 2, 14), CFrame.new(base + Vector3.new(0, 16, 5)) * CFrame.Angles(math.rad(30), 0, 0), Color3.fromRGB(112, 79, 57), Enum.Material.WoodPlanks)
+    for _, x in {-8, 8} do
+        part(hut, "Window", Vector3.new(4, 4, 0.5), CFrame.new(base + Vector3.new(x, 9, 11.9)), Color3.fromRGB(137, 205, 218), Enum.Material.Glass)
+    end
+    part(hut, "Porch", Vector3.new(34, 1, 9), CFrame.new(base + Vector3.new(0, 1.5, 17)), Color3.fromRGB(145, 112, 78), Enum.Material.WoodPlanks)
+    part(hut, "WelcomeBench", Vector3.new(9, 2, 2), CFrame.new(base + Vector3.new(-18, 2, 3)), Color3.fromRGB(124, 88, 57), Enum.Material.Wood)
+    part(hut, "WelcomeSign", Vector3.new(12, 5, 1), CFrame.new(base + Vector3.new(0, 5, 31)), Color3.fromRGB(116, 81, 52), Enum.Material.Wood)
+end
+
+local function setAtmosphere()
+    Lighting.ClockTime = 14
+    Lighting.Brightness = 2.2
+    Lighting.Ambient = Color3.fromRGB(130, 150, 157)
+    Lighting.OutdoorAmbient = Color3.fromRGB(150, 170, 176)
+    Lighting.FogColor = Color3.fromRGB(190, 222, 232)
+    Lighting.FogStart = 500
+    Lighting.FogEnd = 1800
+    local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
+    atmosphere.Density = 0.22
+    atmosphere.Offset = 0.12
+    atmosphere.Color = Color3.fromRGB(190, 225, 238)
+    atmosphere.Decay = Color3.fromRGB(105, 154, 176)
+    atmosphere.Glare = 0.12
+    atmosphere.Haze = 1.1
+    atmosphere.Parent = Lighting
+    local clouds = Workspace.Terrain:FindFirstChildOfClass("Clouds") or Instance.new("Clouds")
+    clouds.Cover = 0.28
+    clouds.Density = 0.38
+    clouds.Color = Color3.fromRGB(238, 246, 247)
+    clouds.Parent = Workspace.Terrain
 end
 
 local function publish(player, message)
@@ -91,41 +205,59 @@ local function applyMilestone(stage)
         local border = Instance.new("Folder")
         border.Name = "FlowerBorder"
         border.Parent = folder
-        for index = 1, 12 do
-            local angle = math.pi * 2 * index / 12
-            flower(border, Vector3.new(math.cos(angle) * 39, 6, math.sin(angle) * 39), Color3.fromRGB(255, 168, 111), 0.8)
+        for index = 1, 16 do
+            local angle = math.pi * 2 * index / 16
+            flower(border, Vector3.new(math.cos(angle) * 49, 6, math.sin(angle) * 49), Color3.fromRGB(255, 168, 111), 0.8)
         end
     end
     if stage >= 2 and not folder:FindFirstChild("GardenTree") then
-        local trunk = part(folder, "GardenTree", Vector3.new(4, 18, 4), CFrame.new(0, 14, 12), Color3.fromRGB(112, 79, 51), Enum.Material.Wood)
-        local canopy = part(folder, "TreeCanopy", Vector3.new(19, 19, 19), CFrame.new(0, 25, 12), Color3.fromRGB(83, 157, 91), Enum.Material.Grass, Enum.PartType.Ball)
-        trunk.CanCollide = false
-        canopy.CanCollide = false
+        tree(folder, Vector3.new(0, 6, -65), 1.8, Color3.fromRGB(83, 157, 91))
     end
     if stage >= 3 and not folder:FindFirstChild("GardenPond") then
-        local pond = part(folder, "GardenPond", Vector3.new(26, 1, 16), CFrame.new(0, 5.8, -51), Color3.fromRGB(91, 190, 220), Enum.Material.Glass)
+        local pond = part(folder, "GardenPond", Vector3.new(30, 1, 20), CFrame.new(0, 5.8, -78), Color3.fromRGB(91, 190, 220), Enum.Material.Glass)
         pond.Transparency = 0.25
         pond.CanCollide = false
+        for index = 1, 5 do
+            rock(folder, Vector3.new(-18 + index * 7, 6, -90), Vector3.new(4, 2, 3), Color3.fromRGB(122, 125, 116))
+        end
     end
 end
 
 local function buildWorld()
-    local island = Instance.new("Folder")
-    island.Name = "Island"
-    island.Parent = world
-    part(island, "FloatingRock", Vector3.new(180, 18, 180), CFrame.new(0, -8, 0) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(91, 83, 77), Enum.Material.Slate, Enum.PartType.Cylinder)
-    part(island, "GrassTop", Vector3.new(174, 5, 174), CFrame.new(0, 3, 0) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(104, 177, 104), Enum.Material.Grass, Enum.PartType.Cylinder)
+    setAtmosphere()
+
+    local main = buildIsland("MainGardenIsland", Vector3.new(0, 0, 0), 112, 5.5, Color3.fromRGB(105, 177, 104))
+    local discovery = buildIsland("DiscoveryIsle", Vector3.new(-195, 0, -145), 58, 13, Color3.fromRGB(112, 181, 111))
+    local waterfall = buildIsland("WaterfallIsle", Vector3.new(195, 0, -145), 58, 17, Color3.fromRGB(106, 173, 116))
+    local cottage = buildIsland("CottageIsle", Vector3.new(-195, 0, 145), 58, 10, Color3.fromRGB(123, 183, 113))
+    local gathering = buildIsland("GatheringIsle", Vector3.new(195, 0, 145), 62, 14, Color3.fromRGB(111, 177, 110))
+
+    local bridgeDefinitions = {
+        {"BridgeToDiscovery", Vector3.new(-1, 5.5, -1), Vector3.new(-195, 13, -145), 100, 51},
+        {"BridgeToWaterfall", Vector3.new(1, 5.5, -1), Vector3.new(195, 17, -145), 100, 51},
+        {"BridgeToCottage", Vector3.new(-1, 5.5, 1), Vector3.new(-195, 10, 145), 100, 51},
+        {"BridgeToGathering", Vector3.new(1, 5.5, 1), Vector3.new(195, 14, 145), 100, 55},
+    }
+    for _, definition in bridgeDefinitions do
+        local name, mainCenter, islandCenter, mainRadius, islandRadius = table.unpack(definition)
+        local direction = Vector3.new(islandCenter.X, 0, islandCenter.Z).Unit
+        local startPoint = Vector3.new(mainCenter.X, mainCenter.Y + 1.1, mainCenter.Z) + direction * mainRadius
+        local endPoint = Vector3.new(islandCenter.X, islandCenter.Y + 1.1, islandCenter.Z) - direction * islandRadius
+        buildBridge(name, startPoint, endPoint)
+    end
 
     local spawn = Instance.new("SpawnLocation")
     spawn.Name = "GardenSpawn"
-    spawn.Size = Vector3.new(10, 1, 10)
-    spawn.Position = Vector3.new(0, 6.5, 48)
+    spawn.Size = Vector3.new(12, 1, 12)
+    spawn.Position = Vector3.new(0, 6.5, 78)
     spawn.Anchored = true
     spawn.Neutral = true
     spawn.Duration = 0
-    spawn.Parent = island
+    spawn.Material = Enum.Material.WoodPlanks
+    spawn.Color = Color3.fromRGB(145, 112, 78)
+    spawn.Parent = main
 
-    local sign = part(island, "GardenSign", Vector3.new(18, 9, 1), CFrame.new(0, 10, 57), Color3.fromRGB(113, 76, 49), Enum.Material.Wood)
+    local sign = part(main, "GardenSign", Vector3.new(26, 10, 1.5), CFrame.new(0, 12, 94), Color3.fromRGB(113, 76, 49), Enum.Material.Wood)
     local surface = Instance.new("SurfaceGui")
     surface.Face = Enum.NormalId.Front
     surface.Parent = sign
@@ -140,7 +272,7 @@ local function buildWorld()
 
     local plots = Instance.new("Folder")
     plots.Name = "GardenPlots"
-    plots.Parent = world
+    plots.Parent = main
     local positions = {
         Vector3.new(-28, 6, -12),
         Vector3.new(-16, 6, -25),
@@ -166,7 +298,7 @@ local function buildWorld()
             category = "create",
             prompt = plantPrompt,
             onAccepted = function()
-                flower(world, position + Vector3.new(0, 1, 0), colors[index], 1)
+                flower(main, position + Vector3.new(0, 1, 0), colors[index], 1)
                 plantPrompt.Enabled = false
                 waterPrompt.Enabled = true
             end,
@@ -176,8 +308,7 @@ local function buildWorld()
             prompt = waterPrompt,
             onAccepted = function()
                 waterPrompt.Enabled = false
-                local sparkle =
-                    part(world, "WaterSparkle", Vector3.new(1.2, 1.2, 1.2), CFrame.new(position + Vector3.new(0, 4, 0)), Color3.fromRGB(112, 213, 255), Enum.Material.Neon, Enum.PartType.Ball)
+                local sparkle = part(main, "WaterSparkle", Vector3.new(1.2, 1.2, 1.2), CFrame.new(position + Vector3.new(0, 4, 0)), Color3.fromRGB(112, 213, 255), Enum.Material.Neon, Enum.PartType.Ball)
                 sparkle.CanCollide = false
                 task.delay(2, function()
                     if sparkle.Parent then
@@ -188,16 +319,90 @@ local function buildWorld()
         }
     end
 
+    for index = 1, 12 do
+        local angle = math.pi * 2 * index / 12
+        local position = Vector3.new(math.cos(angle) * 88, 5.5, math.sin(angle) * 88)
+        tree(main, position, 0.9 + (index % 3) * 0.12, Color3.fromRGB(83 + index % 3 * 8, 151 + index % 3 * 7, 91))
+        bush(main, position + Vector3.new(8, 0, 5), 0.8, Color3.fromRGB(75, 143, 82))
+    end
+
+    for index = 1, 9 do
+        pavingStone(main, Vector3.new(0, 5.8, 66 - index * 9), Vector3.new(8, 0.8, 6))
+    end
+    for index = 1, 10 do
+        local angle = math.pi * 2 * index / 10
+        local position = Vector3.new(math.cos(angle) * 42, 6, math.sin(angle) * 42)
+        flower(main, position, Color3.fromRGB(255, 184, 132), 0.55)
+    end
+
+    local discoveryTrees = {
+        Vector3.new(-220, 13, -145),
+        Vector3.new(-180, 13, -165),
+        Vector3.new(-165, 13, -125),
+        Vector3.new(-215, 13, -115),
+    }
+    for index, position in discoveryTrees do
+        tree(discovery, position, 1.05, Color3.fromRGB(80, 145 + index * 5, 88))
+        bush(discovery, position + Vector3.new(8, 0, 5), 0.7, Color3.fromRGB(71, 132, 78))
+    end
+    rock(discovery, Vector3.new(-200, 15, -145), Vector3.new(12, 9, 10), Color3.fromRGB(120, 117, 104))
+
+    local waterfallCliff = rock(waterfall, Vector3.new(220, 25, -145), Vector3.new(38, 34, 32), Color3.fromRGB(104, 104, 99))
+    waterfallCliff.Name = "WaterfallCliff"
+    local waterSheet = part(waterfall, "Waterfall", Vector3.new(15, 29, 1.2), CFrame.new(220, 13, -163), Color3.fromRGB(104, 197, 224), Enum.Material.Glass)
+    waterSheet.Transparency = 0.28
+    waterSheet.CanCollide = false
+    local pool = part(waterfall, "WaterfallPool", Vector3.new(42, 1, 27), CFrame.new(195, 18, -127), Color3.fromRGB(91, 190, 220), Enum.Material.Glass)
+    pool.Transparency = 0.25
+    pool.CanCollide = false
+    for index = 1, 7 do
+        local angle = math.pi * 2 * index / 7
+        tree(waterfall, Vector3.new(195 + math.cos(angle) * 43, 17, -145 + math.sin(angle) * 43), 0.78, Color3.fromRGB(83, 154, 99))
+    end
+
+    buildHut(cottage, Vector3.new(-195, 0, 145), 10)
+    for index = 1, 6 do
+        local angle = math.pi * 2 * index / 6
+        bush(cottage, Vector3.new(-195 + math.cos(angle) * 43, 10, 145 + math.sin(angle) * 43), 0.8, Color3.fromRGB(80, 147, 85))
+    end
+    for index = 1, 5 do
+        flower(cottage, Vector3.new(-215 + index * 9, 10, 176), Color3.fromRGB(255, 166 + index * 8, 135), 0.6)
+    end
+
+    local plaza = part(gathering, "GatheringPlaza", Vector3.new(58, 2, 58), CFrame.new(195, 15, 145), Color3.fromRGB(171, 163, 139), Enum.Material.Cobblestone, Enum.PartType.Cylinder)
+    plaza.CanCollide = true
+    local tableTop = part(gathering, "CommunityTable", Vector3.new(18, 2, 8), CFrame.new(195, 17, 145), Color3.fromRGB(143, 103, 69), Enum.Material.WoodPlanks)
+    for _, x in {-8, 8} do
+        part(gathering, "CommunityBench", Vector3.new(12, 2, 3), CFrame.new(195 + x, 16.5, 159), Color3.fromRGB(124, 88, 57), Enum.Material.Wood)
+    end
+    local gatheringSign = part(gathering, "GatheringSign", Vector3.new(20, 7, 1), CFrame.new(195, 20, 185), Color3.fromRGB(113, 76, 49), Enum.Material.Wood)
+    local gatheringGui = Instance.new("SurfaceGui")
+    gatheringGui.Face = Enum.NormalId.Front
+    gatheringGui.Parent = gatheringSign
+    local gatheringLabel = Instance.new("TextLabel")
+    gatheringLabel.Size = UDim2.fromScale(1, 1)
+    gatheringLabel.BackgroundTransparency = 1
+    gatheringLabel.Text = "GATHER, REST, AND GROW"
+    gatheringLabel.TextColor3 = Color3.fromRGB(255, 247, 218)
+    gatheringLabel.TextScaled = true
+    gatheringLabel.Font = Enum.Font.GothamBold
+    gatheringLabel.Parent = gatheringGui
+    for index = 1, 8 do
+        local angle = math.pi * 2 * index / 8
+        tree(gathering, Vector3.new(195 + math.cos(angle) * 46, 14, 145 + math.sin(angle) * 46), 0.72, Color3.fromRGB(85, 153, 93))
+    end
+
     local seeds = Instance.new("Folder")
     seeds.Name = "HiddenSeeds"
     seeds.Parent = world
     local seedPositions = {
-        Vector3.new(-48, 8, 24),
-        Vector3.new(45, 8, 18),
-        Vector3.new(0, 8, -48),
+        {Vector3.new(-178, 17, -145), discovery},
+        {Vector3.new(225, 21, -130), waterfall},
+        {Vector3.new(-170, 14, 163), cottage},
     }
-    for index, position in seedPositions do
-        local seed = part(seeds, "HiddenSeed" .. index, Vector3.new(2, 2, 2), CFrame.new(position), Color3.fromRGB(255, 224, 92), Enum.Material.Neon, Enum.PartType.Ball)
+    for index, entry in seedPositions do
+        local position, parent = entry[1], entry[2]
+        local seed = part(seeds, "HiddenSeed" .. index, Vector3.new(2.2, 2.2, 2.2), CFrame.new(position), Color3.fromRGB(255, 224, 92), Enum.Material.Neon, Enum.PartType.Ball)
         seed.CanCollide = false
         local seedPrompt = prompt(seed, "Discover Seed", "Hidden Garden Seed")
         actions["discover-seed-" .. index] = {
@@ -209,6 +414,8 @@ local function buildWorld()
             end,
         }
     end
+
+    print("Little Worlds environment ready: 5 islands, 4 bridges, garden, cottage, waterfall, gathering plaza.")
 end
 
 local function handleAction(player, actionId, action)
@@ -245,7 +452,7 @@ end
 Players.PlayerAdded:Connect(function(player)
     task.delay(2, function()
         if player.Parent == Players then
-            publish(player, "Welcome! Plant, discover, or help the garden grow.")
+            publish(player, "Welcome! Explore the islands, plant, discover, or help the garden grow.")
         end
     end)
 end)
@@ -253,5 +460,5 @@ Players.PlayerRemoving:Connect(function(player)
     cooldowns[player.UserId] = nil
 end)
 for _, player in Players:GetPlayers() do
-    publish(player, "Welcome! Plant, discover, or help the garden grow.")
+    publish(player, "Welcome! Explore the islands, plant, discover, or help the garden grow.")
 end
