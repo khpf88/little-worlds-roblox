@@ -220,9 +220,10 @@ local function buildIsland(name, center, radius, topY, grassColor)
     )
     grass.CanCollide = true
 
+    local islandRotation = math.atan2(center.Z, center.X) * 0.12
     for index = 1, 7 do
-        local angle = math.pi * 2 * index / 7
-        local shelfRadius = radius * 0.82
+        local angle = math.pi * 2 * index / 7 + islandRotation + (index % 2) * 0.08
+        local shelfRadius = radius * (0.78 + (index % 3) * 0.025)
         local shelf = part(
             island,
             "GrassEdgeShelf",
@@ -236,9 +237,9 @@ local function buildIsland(name, center, radius, topY, grassColor)
     end
 
     for index = 1, 14 do
-        local angle = math.pi * 2 * index / 14
-        local radial = radius * (0.79 + (index % 3) * 0.035)
-        local rockSize = 12 + (index % 4) * 3
+        local angle = math.pi * 2 * index / 14 + islandRotation + (index % 3 - 1) * 0.075
+        local radial = radius * (0.75 + (index % 4) * 0.045)
+        local rockSize = 10 + (index % 5) * 3
         rock(
             island,
             Vector3.new(center.X + math.cos(angle) * radial, topY - 3.5 - (index % 3) * 0.5, center.Z + math.sin(angle) * radial),
@@ -248,14 +249,34 @@ local function buildIsland(name, center, radius, topY, grassColor)
     end
 
     for index = 1, 7 do
-        local angle = math.pi * 2 * (index + 0.5) / 7
-        local radial = radius * (0.48 + (index % 3) * 0.04)
+        local angle = math.pi * 2 * (index + 0.5) / 7 + islandRotation + (index % 2) * 0.11
+        local radial = radius * (0.43 + (index % 3) * 0.055)
         rock(
             island,
             Vector3.new(center.X + math.cos(angle) * radial, topY - 25 - (index % 2) * 3, center.Z + math.sin(angle) * radial),
             Vector3.new(15 + (index % 3) * 4, 9 + (index % 2) * 3, 13),
             Color3.fromRGB(82 + (index % 4) * 4, 79 + (index % 3) * 3, 74 + (index % 3) * 3)
         )
+    end
+
+    for index = 1, 5 do
+        local angle = math.pi * 2 * index / 5 + islandRotation
+        local length = 10 + (index % 3) * 4
+        local width = 4 + (index % 2) * 1.5
+        local shard = part(
+            island,
+            "HangingRockSpire",
+            Vector3.new(width, length, width),
+            CFrame.new(
+                center.X + math.cos(angle) * radius * 0.3,
+                topY - 46 - length / 2 + 0.5,
+                center.Z + math.sin(angle) * radius * 0.3
+            ) * CFrame.Angles(math.rad(8), angle, math.rad(12)),
+            Color3.fromRGB(79 + index * 2, 75 + index * 2, 70 + index),
+            Enum.Material.Slate,
+            Enum.PartType.Ball
+        )
+        shard.CanCollide = false
     end
     return island
 end
