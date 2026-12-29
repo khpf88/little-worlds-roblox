@@ -18,19 +18,22 @@ Status reflects repository planning and verified implementation evidence, not a 
 - Document reproducible local setup, Rojo plugin installation, build, and Studio sync.
 - Validate the pinned toolchain and Rojo place build in GitHub Actions.
 
-## WP-003 — First playable greybox
-**In progress — approved theme: The Floating Island Garden.**
-- [x] Approve the project theme and activities: plant flowers, discover hidden seeds, and water flowers.
+## WP-003 — First playable: The Floating Island Garden
+**Implementation expanded; Studio acceptance pending.**
+- [x] Approve the theme and core activities: plant flowers, discover hidden seeds, and water flowers.
 - [x] Select TestEZ 0.4.1 and pin Wally 0.3.2.
 - [x] Implement server-owned contribution accounting, cooldowns, action replay protection, and milestone thresholds.
-- [x] Generate the compact island, spawn hub, garden plots, hidden seeds, and milestone decorations in Luau.
-- [x] Implement planting, seed discovery, and watering with server-side proximity/state validation.
-- [x] Add client progress, feedback, and Garden Helper recognition.
+- [x] Implement the five-island layout: main garden, Discovery Isle, Waterfall Isle, Cottage Isle, and Gathering Isle.
+- [x] Connect the four satellite islands to the main island with walkable wooden bridges and side rails.
+- [x] Add a garden hut, waterfall and pool, gathering plaza, trees, bushes, rocks, paths, flowers and atmosphere.
+- [x] Correct Roblox cylinder axis/dimension handling so island surfaces are broad and walkable.
+- [x] Place the three hidden seed activities on separate satellite islands.
+- [x] Integrate planting, seed discovery, watering, shared progress, Garden Helper recognition and visible garden milestones.
 - [x] Add focused ProjectProgress TestEZ specifications and a separate test-place mapping.
-- [x] Verify repository validation, Wally dependency installation, StyLua, Selene, runtime Rojo build, and Studio test-place Rojo build in [CI run #14](https://github.com/khpf88/little-worlds-roblox/actions/runs/51415924910).
+- [ ] Verify current branch with GitHub Actions: repository validation, Wally installation, StyLua, Selene, runtime Rojo build and test-place Rojo build.
 - [ ] Run TestEZ in Roblox Studio.
-- [ ] Run multiplayer play-tests with multiple local clients.
-- [ ] Review mobile layout and interaction usability in Studio.
+- [ ] Run multiplayer play-tests with multiple local clients, including bridge traversal and shared progress.
+- [ ] Review mobile layout, island traversal and interaction usability in Studio.
 - [ ] Complete first-playable acceptance review and owner approval.
 
 ## WP-004 — Persistence and multiplayer correctness
