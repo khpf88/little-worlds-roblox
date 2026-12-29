@@ -40,6 +40,23 @@ local function part(parent, name, size, cframe, color, material, shape)
     return item
 end
 
+local function makeSign(parent, name, position, size, text)
+    local sign = part(parent, name, size, CFrame.new(position), Color3.fromRGB(113, 76, 49), Enum.Material.Wood)
+    local post = part(parent, name .. "Post", Vector3.new(1.2, 7, 1.2), CFrame.new(position - Vector3.new(0, size.Y / 2 + 3.5, 0)), Color3.fromRGB(104, 75, 52), Enum.Material.Wood)
+    local surface = Instance.new("SurfaceGui")
+    surface.Face = Enum.NormalId.Front
+    surface.Parent = sign
+    local label = Instance.new("TextLabel")
+    label.Size = UDim2.fromScale(1, 1)
+    label.BackgroundTransparency = 1
+    label.Text = text
+    label.TextColor3 = Color3.fromRGB(255, 247, 218)
+    label.TextScaled = true
+    label.Font = Enum.Font.GothamBold
+    label.Parent = surface
+    return sign, post
+end
+
 local function prompt(parent, actionText, objectText)
     local item = Instance.new("ProximityPrompt")
     item.ActionText = actionText
@@ -346,6 +363,7 @@ local function buildWorld()
         bush(discovery, position + Vector3.new(8, 0, 5), 0.7, Color3.fromRGB(71, 132, 78))
     end
     rock(discovery, Vector3.new(-200, 15, -145), Vector3.new(12, 9, 10), Color3.fromRGB(120, 117, 104))
+    makeSign(discovery, "DiscoverySign", Vector3.new(-195, 25, -190), Vector3.new(20, 7, 1), "DISCOVERY GROVE")
 
     local waterfallCliff = rock(waterfall, Vector3.new(220, 25, -145), Vector3.new(38, 34, 32), Color3.fromRGB(104, 104, 99))
     waterfallCliff.Name = "WaterfallCliff"
@@ -355,12 +373,14 @@ local function buildWorld()
     local pool = part(waterfall, "WaterfallPool", Vector3.new(42, 1, 27), CFrame.new(195, 18, -127), Color3.fromRGB(91, 190, 220), Enum.Material.Glass)
     pool.Transparency = 0.25
     pool.CanCollide = false
+    makeSign(waterfall, "WaterfallSign", Vector3.new(195, 27, -190), Vector3.new(22, 7, 1), "WATERFALL LOOKOUT")
     for index = 1, 7 do
         local angle = math.pi * 2 * index / 7
         tree(waterfall, Vector3.new(195 + math.cos(angle) * 43, 17, -145 + math.sin(angle) * 43), 0.78, Color3.fromRGB(83, 154, 99))
     end
 
     buildHut(cottage, Vector3.new(-195, 0, 145), 10)
+    makeSign(cottage, "CottageSign", Vector3.new(-195, 22, 190), Vector3.new(20, 7, 1), "GARDEN COTTAGE")
     for index = 1, 6 do
         local angle = math.pi * 2 * index / 6
         bush(cottage, Vector3.new(-195 + math.cos(angle) * 43, 10, 145 + math.sin(angle) * 43), 0.8, Color3.fromRGB(80, 147, 85))
@@ -371,7 +391,7 @@ local function buildWorld()
 
     local plaza = part(gathering, "GatheringPlaza", Vector3.new(2, 58, 58), CFrame.new(195, 15, 145) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(171, 163, 139), Enum.Material.Cobblestone, Enum.PartType.Cylinder)
     plaza.CanCollide = true
-    local tableTop = part(gathering, "CommunityTable", Vector3.new(18, 2, 8), CFrame.new(195, 17, 145), Color3.fromRGB(143, 103, 69), Enum.Material.WoodPlanks)
+    part(gathering, "CommunityTable", Vector3.new(18, 2, 8), CFrame.new(195, 17, 145), Color3.fromRGB(143, 103, 69), Enum.Material.WoodPlanks)
     for _, x in {-8, 8} do
         part(gathering, "CommunityBench", Vector3.new(12, 2, 3), CFrame.new(195 + x, 16.5, 159), Color3.fromRGB(124, 88, 57), Enum.Material.Wood)
     end
@@ -401,7 +421,7 @@ local function buildWorld()
         {Vector3.new(-170, 14, 163), cottage},
     }
     for index, entry in seedPositions do
-        local position, parent = entry[1], entry[2]
+        local position = entry[1]
         local seed = part(seeds, "HiddenSeed" .. index, Vector3.new(2.2, 2.2, 2.2), CFrame.new(position), Color3.fromRGB(255, 224, 92), Enum.Material.Neon, Enum.PartType.Ball)
         seed.CanCollide = false
         local seedPrompt = prompt(seed, "Discover Seed", "Hidden Garden Seed")
