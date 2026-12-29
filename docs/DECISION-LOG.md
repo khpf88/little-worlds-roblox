@@ -30,7 +30,7 @@ Decisions are recorded here so implementation does not silently turn assumptions
 **Status: approved by project owner on 2026-12-23.** The first playable theme is a compact floating island garden. The initial activities are Plant a Flower (create), Find Hidden Seeds (discover), and Water a Flower (help). The first functional contribution path is planting a flower.
 
 ## D-010 — WP-003 milestone thresholds and persistence boundary
-**Status: implemented; Studio verification pending.** Prototype milestones are 4, 10, and 15 accepted contributions, revealing a flower border with clear traversal approaches, a garden tree, and a pond. Contributions are unique per predefined world action within a running server. Progress is in-memory only; persistence and cross-server coordination remain WP-004.
+**Status: implemented; Studio verification pending.** Prototype milestones are 4, 10, and 15 accepted contributions, revealing a flower border with clear traversal approaches, a garden tree, and a pond. Planting and hidden-seed discovery remain unique per predefined world action; D-014 supersedes the original one-time rule for watering with replay-protected per-plot cycles. Progress is in-memory only; persistence and cross-server coordination remain WP-004.
 
 ## D-011 — WP-003 test harness
 **Status: selected; execution verification pending.** Use TestEZ 0.4.1 as a development-only Roblox BDD test framework, installed by Wally 0.3.2. Keep TestEZ and tests out of the default runtime place by using a separate test.project.json mapping into ServerStorage. CI confirms dependency installation and both Rojo builds; run the suite in Roblox Studio before WP-003 acceptance.
