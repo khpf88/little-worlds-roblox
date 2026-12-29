@@ -589,7 +589,7 @@ local function buildWorld()
         tree(discovery, position, 1.05, Color3.fromRGB(80, 145 + index * 5, 88))
         bush(discovery, position + Vector3.new(8, 0, 5), 0.7, Color3.fromRGB(71, 132, 78))
     end
-    rock(discovery, Vector3.new(-200, 15, -145), Vector3.new(12, 9, 10), Color3.fromRGB(120, 117, 104))
+    rock(discovery, Vector3.new(-210, 15, -155), Vector3.new(12, 9, 10), Color3.fromRGB(120, 117, 104))
     buildPath(discovery, {
         Vector3.new(satelliteLandings.BridgeToDiscovery.X, 12.85, satelliteLandings.BridgeToDiscovery.Z),
         Vector3.new(-174, 13.05, -128),
@@ -627,7 +627,7 @@ local function buildWorld()
     buildPath(cottage, {
         Vector3.new(satelliteLandings.BridgeToCottage.X, 9.85, satelliteLandings.BridgeToCottage.Z),
         Vector3.new(-176, 10.05, 127),
-        Vector3.new(-195, 9.85, 169),
+        Vector3.new(-195, 9.85, 174),
     }, 7)
     buildHut(cottage, Vector3.new(-195, 0, 145), 10)
     makeSign(cottage, "CottageSign", Vector3.new(-195, 22, 190), Vector3.new(20, 7, 1), "GARDEN COTTAGE")
@@ -642,15 +642,15 @@ local function buildWorld()
     end
 
     buildPath(gathering, {
-        Vector3.new(satelliteLandings.BridgeToGathering.X, 13.85, satelliteLandings.BridgeToGathering.Z),
-        Vector3.new(176, 14.05, 126),
-        Vector3.new(195, 14.05, 145),
+        Vector3.new(satelliteLandings.BridgeToGathering.X, 14.025, satelliteLandings.BridgeToGathering.Z),
+        Vector3.new(176, 14.025, 126),
+        Vector3.new(195, 14.025, 145),
     }, 7)
     local plaza = part(
         gathering,
         "GatheringPlaza",
         Vector3.new(0.4, 58, 58),
-        CFrame.new(195, 14.2, 145) * CFrame.Angles(0, 0, math.rad(90)),
+        CFrame.new(195, 14, 145) * CFrame.Angles(0, 0, math.rad(90)),
         Color3.fromRGB(171, 163, 139),
         Enum.Material.Cobblestone,
         Enum.PartType.Cylinder
@@ -658,7 +658,7 @@ local function buildWorld()
     plaza.CanCollide = true
     part(gathering, "CommunityTable", Vector3.new(18, 2, 8), CFrame.new(195, 15.4, 145), Color3.fromRGB(143, 103, 69), Enum.Material.WoodPlanks)
     for _, x in { -8, 8 } do
-        part(gathering, "CommunityBench", Vector3.new(12, 2, 3), CFrame.new(195 + x, 15.2, 159), Color3.fromRGB(124, 88, 57), Enum.Material.Wood)
+        part(gathering, "CommunityBench", Vector3.new(12, 2, 3), CFrame.new(195 + x, 14.4, 159), Color3.fromRGB(124, 88, 57), Enum.Material.Wood)
     end
     local gatheringSign = part(gathering, "GatheringSign", Vector3.new(20, 7, 1), CFrame.new(195, 20, 185), Color3.fromRGB(113, 76, 49), Enum.Material.Wood)
     local gatheringGui = Instance.new("SurfaceGui")
