@@ -403,12 +403,12 @@ local function applyMilestone(stage)
             local angle = math.pi * 2 * index / 16
             local keepsRouteClear = index ~= 2 and index ~= 4 and index ~= 6 and index ~= 10 and index ~= 14
             if keepsRouteClear then
-                flower(border, Vector3.new(math.cos(angle) * 49, 6, math.sin(angle) * 49), Color3.fromRGB(255, 168, 111), 0.8)
+                flower(border, Vector3.new(math.cos(angle) * 49, 5.5, math.sin(angle) * 49), Color3.fromRGB(255, 168, 111), 0.8)
             end
         end
     end
     if stage >= 2 and not folder:FindFirstChild("GardenTree") then
-        tree(folder, Vector3.new(0, 6, -65), 1.8, Color3.fromRGB(83, 157, 91))
+        tree(folder, Vector3.new(0, 5.5, -65), 1.8, Color3.fromRGB(83, 157, 91))
     end
     if stage >= 3 and not folder:FindFirstChild("GardenPond") then
         local pond = part(folder, "GardenPond", Vector3.new(30, 1, 20), CFrame.new(0, 5.8, -78), Color3.fromRGB(91, 190, 220), Enum.Material.Glass)
@@ -576,7 +576,7 @@ local function buildWorld()
     }, 7)
     for index = 1, 10 do
         local angle = math.pi * 2 * index / 10
-        local position = Vector3.new(math.cos(angle) * 42, 6, math.sin(angle) * 42)
+        local position = Vector3.new(math.cos(angle) * 42, 5.5, math.sin(angle) * 42)
         flower(main, position, Color3.fromRGB(255, 184, 132), 0.55)
     end
 
