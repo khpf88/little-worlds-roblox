@@ -190,8 +190,8 @@ local function buildIsland(name, center, radius, topY, grassColor)
     -- Build the island landform with Roblox Terrain so grass and rock use
     -- the engine's natural material textures instead of smooth primitive caps.
     terrain:FillBlock(
-        CFrame.new(center.X, topY - 55, center.Z),
-        Vector3.new(diameter + 14, 160, diameter + 14),
+        CFrame.new(center.X, topY - 30, center.Z),
+        Vector3.new(diameter + 14, diameter + 100, diameter + 14),
         Enum.Material.Air
     )
     terrain:FillBall(
@@ -775,7 +775,7 @@ end
 Players.PlayerAdded:Connect(function(player)
     task.delay(2, function()
         if player.Parent == Players then
-            publish(player, "Welcome! Explore the islands, plant, discover, or help the garden grow.")
+            publish(player, "Welcome! Plant a flower, water it when ready, or explore the bridges for hidden seeds.")
         end
     end)
 end)
@@ -783,5 +783,5 @@ Players.PlayerRemoving:Connect(function(player)
     cooldowns[player.UserId] = nil
 end)
 for _, player in Players:GetPlayers() do
-    publish(player, "Welcome! Explore the islands, plant, discover, or help the garden grow.")
+    publish(player, "Welcome! Plant a flower, water it when ready, or explore the bridges for hidden seeds.")
 end
