@@ -14,7 +14,7 @@ The six planting plots now offer five curated species: Daisy, Sunflower, Bluebel
 
 ## Living water
 
-- Waterfall Isle now has an identifiable upper source, falling translucent curtain, four moving highlight ribbons, an impact pool, splash particles, light mist and a downstream outflow channel.
+- Waterfall Isle now has an identifiable upper source, falling translucent curtain, seven irregular moving water ribbons, an impact pool, splash particles, light mist and a downstream outflow channel.
 - Expanding ripple rings animate the waterfall pool and the community pond unlocked at milestone 3.
 - Watering a flower emits a short-lived sparkle burst.
 - The animation uses anchored parts, tweens and bounded particle rates rather than a physics fluid simulation. This keeps the effect predictable and comparatively inexpensive.
