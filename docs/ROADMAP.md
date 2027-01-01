@@ -46,6 +46,18 @@ Status reflects repository planning and verified implementation evidence, not a 
 - [ ] Review mobile layout, island traversal and interaction usability in Studio.
 - [ ] Complete first-playable acceptance review and owner approval.
 
+## WP-003A — Skygarden identity and community transformation
+**In progress; implementation and Studio acceptance pending.**
+- [x] Approve the Skygarden identity and Skyheart Tree as the central shared landmark (D-017).
+- [x] Reposition and rebrand the progress HUD so it is compact and does not cover the centre of play.
+- [ ] Rename and clarify all five island identities in signs, guidance and documentation.
+- [ ] Add recognisable entrance gateways and destination names at the satellite island approaches.
+- [ ] Make the Skyheart Tree visibly evolve with shared contribution milestones.
+- [ ] Introduce a small curated range of visually distinct plant species without harvest or scarcity mechanics.
+- [ ] Improve Crystal Springs so the source, cascade, impact pool and outflow read as one continuous watercourse.
+- [ ] Review soundtrack options and asset permissions before adding selectable tracks; do not invent or assume asset IDs.
+- [ ] Run StyLua, Selene, TestEZ in Studio, Rojo builds, and owner-led visual/multiplayer/mobile acceptance.
+
 ## WP-004 — Persistence and multiplayer correctness
 - Persist player progress and shared project state.
 - Validate concurrent contributions across server instances.
