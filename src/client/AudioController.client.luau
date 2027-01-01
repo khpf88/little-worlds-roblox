@@ -44,8 +44,8 @@ screen.Parent = playerGui
 
 local holder = Instance.new("Frame")
 holder.Name = "AudioControls"
-holder.AnchorPoint = Vector2.new(1, 1)
-holder.Position = UDim2.new(1, -12, 1, -12)
+holder.AnchorPoint = Vector2.new(1, 0.5)
+holder.Position = UDim2.new(1, -12, 0.5, 0)
 holder.Size = UDim2.fromOffset(132, 68)
 holder.BackgroundTransparency = 1
 holder.Parent = screen
