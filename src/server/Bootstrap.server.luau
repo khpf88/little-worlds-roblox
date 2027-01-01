@@ -219,29 +219,60 @@ local function addGrowthLabel(primaryPart)
 end
 
 
-local function flower(parent, position, color, scale)
+local function flower(parent, position, color, scale, species)
+    species = species or "Daisy"
     local model = Instance.new("Model")
-    model.Name = "Flower"
+    model.Name = species
+    model:SetAttribute("Species", species)
     model.Parent = parent
 
+    local stemHeight = if species == "Sunflower" then 4.5 else 3.5
     local stem = part(
         model,
         "FlowerStem",
-        Vector3.new(3 * scale, 0.3 * scale, 0.3 * scale),
-        CFrame.new(position + Vector3.new(0, 1.5 * scale, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+        Vector3.new(stemHeight * scale, 0.3 * scale, 0.3 * scale),
+        CFrame.new(position + Vector3.new(0, stemHeight * 0.5 * scale, 0)) * CFrame.Angles(0, 0, math.rad(90)),
         Color3.fromRGB(75, 145, 82),
         Enum.Material.Grass,
         Enum.PartType.Cylinder
     )
     stem.CanCollide = false
-    local center = position + Vector3.new(0, 3 * scale, 0)
-    for petal = 1, 5 do
-        local angle = math.pi * 2 * petal / 5
-        local offset = Vector3.new(math.cos(angle), 0, math.sin(angle)) * 0.8 * scale
-        local bloom = part(model, "FlowerPetal", Vector3.new(1.1, 0.65, 1.1) * scale, CFrame.new(center + offset), color, Enum.Material.SmoothPlastic, Enum.PartType.Ball)
-        bloom.CanCollide = false
+    local center = position + Vector3.new(0, stemHeight * scale, 0)
+
+    if species == "Lavender" then
+        for cluster = 1, 7 do
+            local height = (cluster - 4) * 0.38 * scale
+            for side = 1, 3 do
+                local angle = math.pi * 2 * side / 3 + cluster * 0.55
+                local offset = Vector3.new(math.cos(angle) * 0.34, height, math.sin(angle) * 0.34) * scale
+                local bloom = part(model, "LavenderFloret", Vector3.new(0.42, 0.52, 0.42) * scale, CFrame.new(center + offset), color, Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+                bloom.CanCollide = false
+            end
+        end
+    else
+        local petalCount = if species == "Sunflower" then 12 else if species == "Bluebell" then 5 else if species == "Starflower" then 6 else 8
+        for petal = 1, petalCount do
+            local angle = math.pi * 2 * petal / petalCount
+            local radius = if species == "Sunflower" then 1.05 else 0.8
+            local verticalOffset = if species == "Bluebell" then -0.22 else 0
+            local offset = Vector3.new(math.cos(angle) * radius, verticalOffset, math.sin(angle) * radius) * scale
+            local petalSize = if species == "Starflower" then Vector3.new(0.58, 1.05, 0.42) else if species == "Sunflower" then Vector3.new(0.9, 0.72, 0.9) else Vector3.new(0.95, 0.58, 0.95)
+            local bloom = part(
+                model,
+                "FlowerPetal",
+                petalSize * scale,
+                CFrame.new(center + offset) * CFrame.Angles(0, -angle, if species == "Starflower" then math.rad(22) else 0),
+                color,
+                Enum.Material.SmoothPlastic,
+                Enum.PartType.Ball
+            )
+            bloom.CanCollide = false
+        end
     end
-    local heart = part(model, "FlowerHeart", Vector3.new(0.7, 0.7, 0.7) * scale, CFrame.new(center), Color3.fromRGB(255, 220, 90), Enum.Material.Neon, Enum.PartType.Ball)
+
+    local heartColor = if species == "Sunflower" then Color3.fromRGB(92, 61, 39) else if species == "Bluebell" then Color3.fromRGB(207, 232, 255) else Color3.fromRGB(255, 220, 90)
+    local heartSize = if species == "Sunflower" then 1.15 else 0.7
+    local heart = part(model, "FlowerHeart", Vector3.new(heartSize, heartSize, heartSize) * scale, CFrame.new(center), heartColor, Enum.Material.Neon, Enum.PartType.Ball)
     heart.CanCollide = false
     model.PrimaryPart = heart
     return model
@@ -719,18 +750,20 @@ local function buildWorld()
         Vector3.new(35, 6, -5),
         Vector3.new(0, 6, -40),
     }
+    local species = { "Daisy", "Sunflower", "Bluebell", "Lavender", "Starflower", "Daisy" }
     local colors = {
-        Color3.fromRGB(255, 117, 145),
-        Color3.fromRGB(255, 190, 91),
-        Color3.fromRGB(160, 135, 255),
-        Color3.fromRGB(255, 238, 130),
-        Color3.fromRGB(116, 202, 220),
-        Color3.fromRGB(244, 145, 210),
+        Color3.fromRGB(255, 245, 230),
+        Color3.fromRGB(255, 190, 65),
+        Color3.fromRGB(126, 153, 255),
+        Color3.fromRGB(173, 125, 215),
+        Color3.fromRGB(245, 228, 255),
+        Color3.fromRGB(255, 185, 215),
     }
     for index, position in positions do
         local plotIndex = index
         local plotPosition = position
         local plotColor = colors[index]
+        local plotSpecies = species[index]
         local plot = part(
             plots,
             "FlowerPlot" .. index,
@@ -740,7 +773,7 @@ local function buildWorld()
             Enum.Material.Ground,
             Enum.PartType.Cylinder
         )
-        local plantPrompt = prompt(plot, "Plant a Flower", "Empty Garden Plot")
+        local plantPrompt = prompt(plot, "Plant " .. plotSpecies, plotSpecies .. " Plot")
         local waterPrompt = prompt(plot, "Water Flower", "Garden Flower")
         waterPrompt.Enabled = false
         local waterCycle = 1
@@ -752,7 +785,7 @@ local function buildWorld()
             category = "create",
             prompt = plantPrompt,
             onAccepted = function()
-                plantModel = flower(main, plotPosition + Vector3.new(0, 0.5, 0), plotColor, 1)
+                plantModel = flower(main, plotPosition + Vector3.new(0, 0.5, 0), plotColor, 1, plotSpecies)
                 plantModel:ScaleTo(PlantGrowth.getStage(1).scale)
                 growthLabel = addGrowthLabel(plantModel.PrimaryPart)
                 plantModel:SetAttribute("GrowthStage", 1)
