@@ -54,7 +54,7 @@ Status reflects repository planning and verified implementation evidence, not a 
 - [x] Add recognisable entrance gateways and destination names at the four satellite island approaches.
 - [x] Add the Skyheart Tree at the second milestone and a brighter core / motes at the third milestone.
 - [x] Introduce five curated, visually distinct plant species across six predefined plots without harvest or scarcity mechanics.
-- [ ] Improve Crystal Springs so the source, cascade, impact pool and outflow read as one continuous watercourse.
+- [x] Improve Crystal Springs with a faint water backdrop, seven irregular animated cascade ribbons and ripples at the upper spring and lower pool; Studio continuity review remains pending.
 - [ ] Review soundtrack options and asset permissions before adding selectable tracks; do not invent or assume asset IDs.
 - [ ] Run StyLua, Selene, TestEZ in Studio, Rojo builds, and owner-led visual/multiplayer/mobile acceptance.
 
