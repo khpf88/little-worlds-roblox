@@ -31,13 +31,13 @@ Island roles are deliberately distinct: Heart of the Skygarden is the contributi
 
 ## Environment placement
 
-- **Spawn hub:** south side of the Main Garden Island, facing the garden and the island bridges.
+- **Spawn hub:** south side of the Heart of the Skygarden, facing the garden and the island bridges.
 - **Garden:** central area of the Main Garden Island; six predefined flower plots surround the central garden space.
 - **Garden path and vegetation:** a stone path leads from spawn toward the plots; trees, bushes and flowers frame the island edge.
-- **Discovery Isle:** a small woodland destination for seed discovery.
-- **Waterfall Isle:** a waterfall and pool provide a strong visual landmark.
-- **Cottage Isle:** a small hut with a porch, door, windows, bench and surrounding flowers creates a quiet resting place.
-- **Gathering Isle:** a cobblestone plaza, community table and benches provide a shared meeting and activity space.
+- **Discovery Grove:** a small woodland destination for seed discovery.
+- **Crystal Springs:** a waterfall and pool provide a strong visual landmark.
+- **Gardener’s Cottage:** a small hut with a porch, door, windows, bench and surrounding flowers creates a quiet resting place.
+- **Gathering Pavilion:** a cobblestone plaza, community table and benches provide a shared meeting and activity space.
 
 ## Environment construction and visual coherence
 
@@ -88,25 +88,29 @@ Contribution categories are **create**, **discover**, and **help**. The experien
 
 ## Living environment and audio
 
-- Waterfall Isle visibly communicates the water journey: upper source, falling cascade, impact pool, and downstream outflow.
-- The waterfall uses animated water ribbons, expanding pool ripples, splash particles and light mist. The main garden pond also receives gentle animated ripples.
-- Ambient audio is spatial and location-based: woodland birds on Discovery Isle, flowing water at Waterfall Isle, wind chimes at Cottage Isle, and a quiet breeze layer near the main garden. Sound roll-off makes these sounds more prominent near their source.
-- A quiet looping instrumental soundtrack plays locally for each player. Compact Music and Nature controls allow either audio layer to be muted independently.
+- Crystal Springs visibly communicates the water journey: upper spring, falling cascade, impact pool, stream to the island rim, a second cloudfall cascade, lower pool and outflow.
+- The waterfall uses animated water ribbons, expanding ripples at the upper spring, impact pool and lower cloudfall pool, splash particles and light mist. The main garden pond also receives gentle animated ripples.
+- Ambient audio is spatial and location-based: woodland birds on Discovery Grove, flowing water at Crystal Springs, wind chimes at Gardener’s Cottage, and a quiet breeze layer near the Heart of the Skygarden. Small bird flocks also travel between island habitats, circle the Skyheart and leave their perch when players approach. Sound roll-off makes nature sounds more prominent near their source.
+- A quiet instrumental soundtrack plays locally for each player. Compact controls provide previous/next track selection, shuffle, pause/resume, Music mute and independent Nature mute. Track changes crossfade; the soundtrack advances automatically when a track ends.
 - Audio assets are selected from Roblox Creator Store; see the enhancement implementation note for asset IDs and attribution. Studio play-testing must verify that the assets load for the experience owner and that the mix is comfortable.
 
 ## Landmark purpose and contextual guidance
 
 - The spawn welcome board explains the first actions and has an interaction that repeats the guide.
 - Discovery Grove explains the hidden-seed search.
-- The Garden Cottage has a Nature Journal interaction that explains the satellite-island seed hunt.
-- The Gathering Isle community table explains the shared project, island destinations and milestone thresholds.
-- The Waterfall Lookout explains the visible source-to-pool flow. These interactions are informational and do not create contribution counts or rewards.
+- Gardener’s Cottage has a Nature Journal interaction that explains the five flower species, the shared Skyheart project and the satellite-island seed hunt.
+- The Gathering Pavilion community table explains the shared project, island destinations and milestone thresholds.
+- The Crystal Springs lookout explains the upper spring, two cascades, pools and cloudfall outflow. These interactions are informational and do not create contribution counts or rewards.
 
 ## Feedback and interface
 - ProximityPrompts communicate the available action at each curated object.
 - A welcome board near spawn explains the three simple verbs: plant, water, and explore for hidden seeds.
 - A compact upper-left panel shows total contributions, garden stage, milestone progress, a short feedback message, the player's Garden Helper recognition, and a persistent one-line activity hint.
 - The panel must remain readable on mobile and desktop; final device review remains a Studio acceptance activity.
+
+## Day/night and wildlife
+
+The world runs a gentle twenty-minute day/night cycle. Sunrise and sunset use warm gold and pink lighting; daytime remains clear and bright; night uses a soft blue palette with enough ambient light to keep routes and interactions readable. Lighting and atmosphere transition smoothly without requiring players to stay online for a particular time. Four small stylized birds travel between island waypoints, pause briefly near the Skyheart, and move on when players approach. The flock is server-created and intentionally low-part-count.
 
 ## Persistence and multiplayer boundary
 WP-003 progress is server-authoritative but held in memory within each Roblox server. Multiple players in the same server contribute to the same state. Personal contribution counts and shared project progress do not yet persist across reconnects or synchronize across server instances; those are explicit WP-004 acceptance requirements.
