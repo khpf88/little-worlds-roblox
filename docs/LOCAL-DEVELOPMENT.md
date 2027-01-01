@@ -81,7 +81,7 @@ local results = testez.TestBootstrap:run({ game.ServerStorage.Tests })
 print(results)
 ```
 
-The focused TestEZ specifications cover contribution validation, replay protection, invalid categories/actions, contributor accounting, milestone transitions, repeatable watering-cycle IDs, and continued contributions after the final visual milestone. A successful headless build does not prove engine behaviour; Studio execution remains necessary.
+The focused TestEZ specifications cover contribution validation, replay protection, invalid categories/actions, contributor accounting, milestone transitions, repeatable watering-cycle IDs, continued contributions after the final visual milestone, and the four-stage PlantGrowth progression. The environment enhancement Studio checklist is documented in [Environment and Gameplay Enhancements](ENVIRONMENT-AND-GAMEPLAY-ENHANCEMENTS.md). A successful headless build does not prove engine behaviour; Studio execution remains necessary.
 
 ## Safety
 Never place Roblox passwords, session cookies, API keys, or private account data in source files, shell history, screenshots, or commits. Use official Roblox authentication flows. Do not use production player data for local testing.
