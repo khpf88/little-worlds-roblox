@@ -52,7 +52,7 @@ Status reflects repository planning and verified implementation evidence, not a 
 - [x] Reposition and rebrand the progress HUD so it is compact and does not cover the centre of play.
 - [x] Rename and clarify the five island identities in primary signs and documentation; review secondary guidance for remaining legacy wording.
 - [x] Add recognisable entrance gateways and destination names at the four satellite island approaches.
-- [x] Add the Skyheart Tree at the second milestone and a brighter core / motes at the third milestone.
+- [x] Implement three Skyheart stages: awakening roots/trunk/branches at 4 contributions, growing canopy and luminous heart at 10, and mature flowering canopy/lights at 15.
 - [x] Introduce five curated, visually distinct plant species across six predefined plots without harvest or scarcity mechanics.
 - [x] Improve Crystal Springs with a faint water backdrop, seven irregular animated cascade ribbons and ripples at the upper spring and lower pool; Studio continuity review remains pending.
 - [x] Add selectable ambient soundtrack controls using four identified Creator Store tracks; owner verification of asset access and playback remains pending.
