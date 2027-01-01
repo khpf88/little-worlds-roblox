@@ -200,10 +200,8 @@ pauseButton.Activated:Connect(function()
         activeMusic:Pause()
         pauseButton.Text = "Resume"
     else
-        if musicEnabled then
-            activeMusic:Resume()
-            applyMusicVolume()
-        end
+        activeMusic:Resume()
+        applyMusicVolume()
         pauseButton.Text = "Pause"
     end
 end)
