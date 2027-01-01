@@ -58,7 +58,7 @@ local function makeToggle(name, y, initialText)
     button.BackgroundColor3 = Color3.fromRGB(39, 66, 53)
     button.BackgroundTransparency = 0.08
     button.BorderSizePixel = 0
-    button.Font = Enum.Font.GothamSemibold
+    button.Font = Enum.Font.GothamMedium
     button.Text = initialText
     button.TextColor3 = Color3.fromRGB(255, 247, 218)
     button.TextSize = 12
