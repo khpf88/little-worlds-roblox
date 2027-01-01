@@ -566,6 +566,7 @@ local function applyMilestone(stage)
         local pond = part(folder, "GardenPond", Vector3.new(30, 1, 20), CFrame.new(0, 5.8, -78), Color3.fromRGB(91, 190, 220), Enum.Material.Glass)
         pond.Transparency = 0.25
         pond.CanCollide = false
+        animatePoolRipples(folder, Vector3.new(0, 6.4, -78))
         for index = 1, 5 do
             rock(folder, Vector3.new(-18 + index * 7, 6, -90), Vector3.new(4, 2, 3), Color3.fromRGB(122, 125, 116))
         end
@@ -821,12 +822,18 @@ local function buildWorld()
 
     local waterfallCliff = rock(waterfall, Vector3.new(220, 25, -145), Vector3.new(38, 34, 32), Color3.fromRGB(104, 104, 99))
     waterfallCliff.Name = "WaterfallCliff"
+    addContextPrompt(
+        waterfallCliff,
+        "Observe Waterfall",
+        "Waterfall Lookout",
+        "Waterfall Isle: water gathers at the upper spring, runs over the cliff, splashes into the pool, and continues along the stream at the island edge."
+    )
 
     local waterSource = part(
         waterfall,
         "WaterfallSource",
-        Vector3.new(18, 0.45, 11),
-        CFrame.new(220, 42.25, -135),
+        Vector3.new(18, 0.45, 14),
+        CFrame.new(220, 42.25, -134),
         Color3.fromRGB(121, 211, 235),
         Enum.Material.Glass
     )
