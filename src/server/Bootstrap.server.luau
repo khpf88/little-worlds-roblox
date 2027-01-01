@@ -683,6 +683,12 @@ local function setAtmosphere()
     clouds.Density = 0.38
     clouds.Color = Color3.fromRGB(238, 246, 247)
     clouds.Parent = Workspace.Terrain
+    local sky = Lighting:FindFirstChildOfClass("Sky") or Instance.new("Sky")
+    sky.CelestialBodiesShown = true
+    sky.StarCount = 1200
+    sky.SunAngularSize = 12
+    sky.MoonAngularSize = 10
+    sky.Parent = Lighting
 
     local skyCycle = {
         { hour = 0, brightness = 1.05, ambient = Color3.fromRGB(49, 65, 94), outdoor = Color3.fromRGB(67, 82, 117), fog = Color3.fromRGB(76, 101, 143), sky = Color3.fromRGB(105, 132, 181), decay = Color3.fromRGB(43, 57, 91), density = 0.3 },
