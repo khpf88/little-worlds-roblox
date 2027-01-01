@@ -50,10 +50,10 @@ Status reflects repository planning and verified implementation evidence, not a 
 **In progress; implementation and Studio acceptance pending.**
 - [x] Approve the Skygarden identity and Skyheart Tree as the central shared landmark (D-017).
 - [x] Reposition and rebrand the progress HUD so it is compact and does not cover the centre of play.
-- [ ] Rename and clarify all five island identities in signs, guidance and documentation.
-- [ ] Add recognisable entrance gateways and destination names at the satellite island approaches.
-- [ ] Make the Skyheart Tree visibly evolve with shared contribution milestones.
-- [ ] Introduce a small curated range of visually distinct plant species without harvest or scarcity mechanics.
+- [x] Rename and clarify the five island identities in primary signs and documentation; review secondary guidance for remaining legacy wording.
+- [x] Add recognisable entrance gateways and destination names at the four satellite island approaches.
+- [x] Add the Skyheart Tree at the second milestone and a brighter core / motes at the third milestone.
+- [x] Introduce five curated, visually distinct plant species across six predefined plots without harvest or scarcity mechanics.
 - [ ] Improve Crystal Springs so the source, cascade, impact pool and outflow read as one continuous watercourse.
 - [ ] Review soundtrack options and asset permissions before adding selectable tracks; do not invent or assume asset IDs.
 - [ ] Run StyLua, Selene, TestEZ in Studio, Rojo builds, and owner-led visual/multiplayer/mobile acceptance.
