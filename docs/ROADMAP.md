@@ -55,8 +55,12 @@ Status reflects repository planning and verified implementation evidence, not a 
 - [x] Add the Skyheart Tree at the second milestone and a brighter core / motes at the third milestone.
 - [x] Introduce five curated, visually distinct plant species across six predefined plots without harvest or scarcity mechanics.
 - [x] Improve Crystal Springs with a faint water backdrop, seven irregular animated cascade ribbons and ripples at the upper spring and lower pool; Studio continuity review remains pending.
-- [ ] Review soundtrack options and asset permissions before adding selectable tracks; do not invent or assume asset IDs.
-- [ ] Run StyLua, Selene, TestEZ in Studio, Rojo builds, and owner-led visual/multiplayer/mobile acceptance.
+- [x] Add selectable ambient soundtrack controls using four identified Creator Store tracks; owner verification of asset access and playback remains pending.
+- [x] Implement a twenty-minute day/night lighting cycle and low-part-count bird flocks that travel between island habitats and leave the Skyheart perch when players approach.
+- [x] Connect planting, watering and seed discovery feedback to the shared Skyheart transformation so players understand what their actions build.
+- [x] Keep plant models grounded as their contribution-led scale changes.
+- [x] Extend Crystal Springs with a lower cascade, cloudfall pool and lower outflow.
+- [ ] Run repository validation, StyLua, Selene, TestEZ in Studio, both Rojo builds, and owner-led visual/multiplayer/mobile acceptance.
 
 ## WP-004 — Persistence and multiplayer correctness
 - Persist player progress and shared project state.
