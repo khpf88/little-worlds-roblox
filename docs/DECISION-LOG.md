@@ -43,3 +43,10 @@ Decisions are recorded here so implementation does not silently turn assumptions
 
 ## D-014 — Repeatable cooperative watering
 **Status: implemented; Studio multiplayer verification pending.** Planting and hidden-seed discovery remain one-time world actions. Watering a planted flower is repeatable so late-joining players retain a meaningful contribution path after finite actions are consumed. Each plot rests for 12 seconds after watering, and each player has a five-second global contribution cooldown. Server-generated cycle identifiers preserve action replay protection. Shared milestones remain at 4, 10 and 15 contributions; further valid contributions remain countable after the final visual milestone without creating a ranking or additional reward economy.
+
+
+## D-015 — Living environment, contribution-led plant growth and landmark clarity
+**Status: implementation added; Studio verification pending.** Water surfaces and the waterfall use lightweight Roblox-native tween and particle effects. The waterfall must show a connected source, falling cascade, impact pool and outflow. Planted flowers begin as seedlings and advance through four visible stages after accepted watering actions; growth is contribution-led, has no offline timer or decay, and stops at full bloom while watering remains a valid contribution. Landmark prompts explain the welcome board, Discovery Grove, Cottage and Gathering Isle without adding contribution types or rewards. Spatial ambience and a local looping soundtrack use Creator Store audio assets with independent player mute controls.
+
+## D-016 — Audio asset selection and client controls
+**Status: implementation added; Studio asset-access and mix verification pending.** Use Creator Store audio assets for the initial soundtrack and environmental ambience; do not add external audio downloads or custom uploads. The client owns music playback and independent Music/Nature mute controls. Server-created ambient Sounds are spatial and use distance roll-off. Asset IDs and attribution are recorded in the environment enhancement implementation note.
