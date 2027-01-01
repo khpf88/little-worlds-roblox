@@ -36,3 +36,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the reviewable development workflow.
 - [Technical architecture](docs/TECHNICAL-ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Decision log](docs/DECISION-LOG.md)
+- [Environment and gameplay enhancements](docs/ENVIRONMENT-AND-GAMEPLAY-ENHANCEMENTS.md)
