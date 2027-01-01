@@ -760,6 +760,7 @@ local function applyMilestone(stage)
         folder.Name = "Milestones"
         folder.Parent = world
     end
+
     if stage >= 1 and not folder:FindFirstChild("FlowerBorder") then
         local border = Instance.new("Folder")
         border.Name = "FlowerBorder"
@@ -771,17 +772,92 @@ local function applyMilestone(stage)
                 flower(border, Vector3.new(math.cos(angle) * 49, 5.5, math.sin(angle) * 49), Color3.fromRGB(255, 168, 111), 0.8)
             end
         end
-    end
-    if stage >= 2 and not folder:FindFirstChild("SkyheartTree") then
+
         local skyheart = Instance.new("Folder")
         skyheart.Name = "SkyheartTree"
         skyheart.Parent = folder
-        tree(skyheart, Vector3.new(0, 5.5, -65), 1.9, Color3.fromRGB(91, 169, 105))
+        local treeBase = Vector3.new(0, 5.5, -65)
+        local trunk = part(
+            skyheart,
+            "SkyheartTrunk",
+            Vector3.new(15, 2.8, 2.8),
+            CFrame.new(treeBase + Vector3.new(0, 7.5, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+            Color3.fromRGB(116, 82, 55),
+            Enum.Material.Wood,
+            Enum.PartType.Cylinder
+        )
+        trunk.CanCollide = true
+        for index = 1, 4 do
+            local angle = math.pi * 2 * index / 4
+            local root = part(
+                skyheart,
+                "SkyheartRoot",
+                Vector3.new(5.5, 1.3, 1.5),
+                CFrame.new(treeBase + Vector3.new(math.cos(angle) * 2.4, 0.7, math.sin(angle) * 2.4))
+                    * CFrame.Angles(0, -angle, math.rad(-9)),
+                Color3.fromRGB(116, 82, 55),
+                Enum.Material.Wood
+            )
+            root.CanCollide = false
+        end
+        for index = 1, 3 do
+            local angle = math.rad(-52 + index * 52)
+            local branch = part(
+                skyheart,
+                "SkyheartBranch",
+                Vector3.new(7, 1.15, 1.15),
+                CFrame.new(treeBase + Vector3.new(math.sin(angle) * 4, 12 + index * 0.9, -math.cos(angle) * 1.5))
+                    * CFrame.Angles(0, 0, math.rad(90) + angle),
+                Color3.fromRGB(116, 82, 55),
+                Enum.Material.Wood,
+                Enum.PartType.Cylinder
+            )
+            branch.CanCollide = false
+        end
+        for index = 1, 5 do
+            local angle = math.pi * 2 * index / 5
+            local bud = part(
+                skyheart,
+                "AwakeningBud",
+                Vector3.new(2.2, 1.5, 2.2),
+                CFrame.new(treeBase + Vector3.new(math.cos(angle) * 4.2, 15 + index % 2, math.sin(angle) * 3)),
+                Color3.fromRGB(133, 181, 113),
+                Enum.Material.Grass,
+                Enum.PartType.Ball
+            )
+            bud.CanCollide = false
+        end
+    end
+
+    local skyheart = folder:FindFirstChild("SkyheartTree")
+    if stage >= 2 and skyheart and not skyheart:FindFirstChild("GrowingCanopy") then
+        local canopy = Instance.new("Folder")
+        canopy.Name = "GrowingCanopy"
+        canopy.Parent = skyheart
+        local canopyPositions = {
+            { Vector3.new(0, 22, -65), 8.5 },
+            { Vector3.new(-6, 20, -65), 6.5 },
+            { Vector3.new(6, 21, -66), 6.8 },
+            { Vector3.new(0, 25, -60), 6.2 },
+            { Vector3.new(-2, 25, -70), 5.8 },
+        }
+        for index, entry in canopyPositions do
+            local leaf = part(
+                canopy,
+                "SkyheartCanopy",
+                Vector3.new(entry[2], entry[2] * 0.82, entry[2]) * 1,
+                CFrame.new(entry[1]),
+                Color3.fromRGB(84 + index * 3, 153 + index * 4, 91 + index * 2),
+                Enum.Material.Grass,
+                Enum.PartType.Ball
+            )
+            leaf.CanCollide = false
+        end
         local heart = part(
             skyheart,
             "SkyheartCore",
             Vector3.new(3.2, 3.2, 3.2),
-            CFrame.new(0, 21, -65),
+            CFrame.new(0, 23.5, -65),
             Color3.fromRGB(255, 221, 139),
             Enum.Material.Neon,
             Enum.PartType.Ball
@@ -794,9 +870,45 @@ local function applyMilestone(stage)
         light.Range = 18
         light.Parent = heart
     end
-    if stage >= 3 and folder:FindFirstChild("SkyheartTree") then
-        local heart = folder.SkyheartTree:FindFirstChild("SkyheartCore")
-        if heart and not heart:GetAttribute("Awakened") then
+
+    if stage >= 3 and skyheart and not skyheart:FindFirstChild("MatureCanopy") then
+        local mature = Instance.new("Folder")
+        mature.Name = "MatureCanopy"
+        mature.Parent = skyheart
+        local maturePositions = {
+            { Vector3.new(-10, 24, -65), 7.5 },
+            { Vector3.new(10, 24, -65), 7.5 },
+            { Vector3.new(-5, 29, -69), 6.5 },
+            { Vector3.new(5, 29, -61), 6.5 },
+            { Vector3.new(0, 31, -65), 6.2 },
+        }
+        for index, entry in maturePositions do
+            local leaf = part(
+                mature,
+                "MatureSkyheartCanopy",
+                Vector3.new(entry[2], entry[2] * 0.82, entry[2]),
+                CFrame.new(entry[1]),
+                Color3.fromRGB(94 + index * 3, 166 + index * 3, 103 + index * 2),
+                Enum.Material.Grass,
+                Enum.PartType.Ball
+            )
+            leaf.CanCollide = false
+        end
+        for index = 1, 8 do
+            local angle = math.pi * 2 * index / 8
+            local blossom = part(
+                mature,
+                "SkyheartBlossom",
+                Vector3.new(1.2, 1.2, 1.2),
+                CFrame.new(Vector3.new(math.cos(angle) * 10, 26 + index % 3 * 2, -65 + math.sin(angle) * 7)),
+                Color3.fromRGB(255, 220, 158),
+                Enum.Material.Neon,
+                Enum.PartType.Ball
+            )
+            blossom.CanCollide = false
+        end
+        local heart = skyheart:FindFirstChild("SkyheartCore")
+        if heart then
             heart:SetAttribute("Awakened", true)
             heart.Size = Vector3.new(5, 5, 5)
             local light = heart:FindFirstChildOfClass("PointLight")
@@ -814,7 +926,26 @@ local function applyMilestone(stage)
                 NumberSequence.new(0.25, 0)
             )
         end
+        for index = 1, 4 do
+            local angle = math.pi * 2 * index / 4
+            local lightOrb = part(
+                mature,
+                "FloatingGardenLight",
+                Vector3.new(0.9, 0.9, 0.9),
+                CFrame.new(Vector3.new(math.cos(angle) * 13, 22 + index % 2 * 3, -65 + math.sin(angle) * 10)),
+                Color3.fromRGB(255, 226, 164),
+                Enum.Material.Neon,
+                Enum.PartType.Ball
+            )
+            lightOrb.CanCollide = false
+            local glow = Instance.new("PointLight")
+            glow.Brightness = 0.35
+            glow.Range = 8
+            glow.Color = Color3.fromRGB(255, 218, 154)
+            glow.Parent = lightOrb
+        end
     end
+
     if stage >= 3 and not folder:FindFirstChild("GardenPond") then
         local pond = part(folder, "GardenPond", Vector3.new(30, 1, 20), CFrame.new(0, 5.8, -78), Color3.fromRGB(91, 190, 220), Enum.Material.Glass)
         pond.Transparency = 0.25
