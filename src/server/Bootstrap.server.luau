@@ -147,6 +147,106 @@ local function createSoundAnchor(parent, name, position, assetId, volume, maxDis
     return anchor
 end
 
+local function createBirdFlock(parent)
+    local route = {
+        Vector3.new(-215, 39, -145),
+        Vector3.new(-145, 49, -105),
+        Vector3.new(-72, 48, -82),
+        Vector3.new(0, 43, -65),
+        Vector3.new(78, 50, -18),
+        Vector3.new(158, 48, 92),
+        Vector3.new(195, 39, 145),
+        Vector3.new(105, 48, 95),
+    }
+    local flock = Instance.new("Folder")
+    flock.Name = "SkygardenBirds"
+    flock.Parent = parent
+
+    for birdIndex = 1, 4 do
+        local startIndex = birdIndex * 2
+        local startPosition = route[(startIndex - 1) % #route + 1] + Vector3.new(0, birdIndex * 0.8, 0)
+        local nextPosition = route[startIndex % #route + 1]
+        local bird = Instance.new("Model")
+        bird.Name = "SkygardenBird" .. birdIndex
+        bird.Parent = flock
+
+        local body = part(
+            bird,
+            "Body",
+            Vector3.new(1.15, 0.55, 0.65),
+            CFrame.lookAt(startPosition, nextPosition),
+            Color3.fromRGB(91, 75, 61),
+            Enum.Material.SmoothPlastic,
+            Enum.PartType.Ball
+        )
+        body.CanCollide = false
+        body.CanTouch = false
+        body.CanQuery = false
+
+        for _, side in { -1, 1 } do
+            local wing = part(
+                bird,
+                if side < 0 then "LeftWing" else "RightWing",
+                Vector3.new(0.95, 0.16, 0.62),
+                body.CFrame * CFrame.new(side * 0.72, 0.08, 0) * CFrame.Angles(0, 0, math.rad(side * 12)),
+                Color3.fromRGB(116, 96, 77),
+                Enum.Material.SmoothPlastic,
+                Enum.PartType.Wedge
+            )
+            wing.CanCollide = false
+            wing.CanTouch = false
+            wing.CanQuery = false
+            wing.Anchored = false
+            local weld = Instance.new("WeldConstraint")
+            weld.Part0 = body
+            weld.Part1 = wing
+            weld.Parent = body
+        end
+        bird.PrimaryPart = body
+
+        task.spawn(function()
+            local routeIndex = startIndex
+            while bird.Parent do
+                local nextIndex = routeIndex % #route + 1
+                local afterNextIndex = nextIndex % #route + 1
+                local destination = route[nextIndex] + Vector3.new(0, birdIndex * 0.8, 0)
+                local lookAhead = route[afterNextIndex]
+                local tween = TweenService:Create(
+                    body,
+                    TweenInfo.new(6 + birdIndex * 0.55, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut),
+                    { CFrame = CFrame.lookAt(destination, lookAhead) }
+                )
+                tween:Play()
+                tween.Completed:Wait()
+                if not bird.Parent then
+                    break
+                end
+
+                if nextIndex == 4 then
+                    for _ = 1, 7 do
+                        local playerNearby = false
+                        for _, player in Players:GetPlayers() do
+                            local character = player.Character
+                            local root = character and character:FindFirstChild("HumanoidRootPart")
+                            if root and (root.Position - destination).Magnitude < 18 then
+                                playerNearby = true
+                                break
+                            end
+                        end
+                        if playerNearby then
+                            break
+                        end
+                        task.wait(1)
+                    end
+                else
+                    task.wait(2 + birdIndex * 0.5)
+                end
+                routeIndex = nextIndex
+            end
+        end)
+    end
+end
+
 local function animateWaterRibbon(ribbon, travelDistance, duration)
     local origin = ribbon.CFrame
     task.spawn(function()
@@ -1178,6 +1278,8 @@ local function buildWorld()
         local angle = math.pi * 2 * index / 8
         tree(gathering, Vector3.new(195 + math.cos(angle) * 46, 14, 145 + math.sin(angle) * 46), 0.72, Color3.fromRGB(85, 153, 93))
     end
+
+    createBirdFlock(world)
 
     createSoundAnchor(main, "GardenBreeze", Vector3.new(0, 15, 30), 8202539690, 0.08, 125)
 
