@@ -295,6 +295,13 @@ local function animatePoolRipples(parent, center)
     end)
 end
 
+local function scalePlantToGround(model, scale, groundPosition)
+    model:ScaleTo(scale)
+    local bounds, size = model:GetBoundingBox()
+    local bottomY = bounds.Position.Y - size.Y / 2
+    model:PivotTo(model:GetPivot() + Vector3.new(0, groundPosition.Y - bottomY, 0))
+end
+
 local function addGrowthLabel(primaryPart)
     local gui = Instance.new("BillboardGui")
     gui.Name = "PlantGrowthLabel"
@@ -1013,10 +1020,10 @@ local function buildWorld()
         main:FindFirstChild("WelcomeGuide"),
         "Read Garden Guide",
         "Welcome to Little Worlds",
-        "Welcome! Plant a flower at any empty plot, "
-            .. "water it three times to help it bloom, "
-            .. "explore the satellite islands for hidden seeds, "
-            .. "and visit the Gathering Isle to learn about community projects."
+        "Welcome to the Heart of the Skygarden! Plant a flower, water it, or discover a hidden seed. "
+            .. "Every accepted action adds to shared Skyheart progress. Flowers stay in the garden; "
+            .. "community milestones awaken the tree, grow its canopy, and bring the Skygarden into bloom. "
+            .. "Visit the Gathering Pavilion to see how the project grows."
     )
 
     local plots = Instance.new("Folder")
@@ -1066,7 +1073,7 @@ local function buildWorld()
             prompt = plantPrompt,
             onAccepted = function()
                 plantModel = flower(main, plotPosition + Vector3.new(0, 0.5, 0), plotColor, 1, plotSpecies)
-                plantModel:ScaleTo(PlantGrowth.getStage(1).scale)
+                scalePlantToGround(plantModel, PlantGrowth.getStage(1).scale, plotPosition + Vector3.new(0, 0.5, 0))
                 growthLabel = addGrowthLabel(plantModel.PrimaryPart)
                 plantModel:SetAttribute("GrowthStage", 1)
                 plantPrompt.Enabled = false
@@ -1085,7 +1092,7 @@ local function buildWorld()
                 local growthResult = PlantGrowth.recordWatering(growthState)
                 if growthResult.stageChanged and plantModel and plantModel.Parent then
                     local stage = PlantGrowth.getStage(growthResult.stage)
-                    plantModel:ScaleTo(stage.scale)
+                    scalePlantToGround(plantModel, stage.scale, plotPosition + Vector3.new(0, 0.5, 0))
                     plantModel:SetAttribute("GrowthStage", growthResult.stage)
                     if growthLabel and growthLabel.Parent then
                         growthLabel.Text = stage.name
@@ -1216,7 +1223,7 @@ local function buildWorld()
         waterfallCliff,
         "Observe Waterfall",
         "Waterfall Lookout",
-        "Waterfall Isle: water gathers at the upper spring, runs over the cliff, splashes into the pool, and continues along the stream at the island edge."
+        "Crystal Springs: follow the water from its upper spring, down the cascade, into the pool, and along the outflow at the island edge."
     )
 
     local waterSource = part(
@@ -1350,7 +1357,10 @@ local function buildWorld()
             cottageBench,
             "Read the Journal",
             "Garden Nature Journal",
-            "Garden Nature Journal: the three golden seeds are hidden across the satellite islands. Discover each one, then return to the main garden to help flowers grow."
+            "Garden Nature Journal: Daisy has a bright open bloom; Sunflower grows tall with a broad golden crown; Bluebell has a nodding woodland flower; Lavender grows purple flower clusters; and Starflower has pointed pale petals. "
+                .. "Planting, discovering and watering all add to shared Skyheart progress. Flowers remain as part of the living garden; they are not harvested. "
+                .. "At 4 contributions the Skyheart awakens, at 10 its canopy grows, and at 15 it reaches a mature flowering stage. "
+                .. "The three hidden seeds can be discovered across Discovery Grove, Crystal Springs and Gardener's Cottage."
         )
     end
     createSoundAnchor(cottage, "CottageWindChimes", Vector3.new(-195, 19, 145), 9120750810, 0.14, 55)
@@ -1400,10 +1410,10 @@ local function buildWorld()
         gathering:FindFirstChild("CommunityTable"),
         "View Community Board",
         "Community Garden Projects",
-        "Community Board: plant flowers on the Main Garden Island, "
-            .. "water them to help them grow, and explore the four bridges "
-            .. "to discover the other islands. Shared garden milestones "
-            .. "unlock at 4, 10 and 15 contributions."
+        "Community Board: every accepted planting, watering and seed discovery adds to the shared Skyheart project. "
+            .. "Planted flowers remain in the garden and make the habitat more varied; they are not harvested. "
+            .. "At 4 contributions the tree awakens, at 10 it grows a broad canopy, and at 15 it reaches full bloom. "
+            .. "Explore Discovery Grove, Crystal Springs and Gardener's Cottage, then return to the Heart of the Skygarden."
     )
     for index = 1, 8 do
         local angle = math.pi * 2 * index / 8
@@ -1461,9 +1471,18 @@ local function handleAction(player, actionId, action)
     end
     action.onAccepted()
     applyMilestone(result.stage)
-    local message = "Lovely work! Your contribution helped the garden grow."
+    local messages = {
+        create = "A new flower joins the Skygarden. Your planting adds to the shared Skyheart project.",
+        discover = "A hidden seed has been found! Every discovery helps restore the Skygarden.",
+        help = "Your care helps a garden flower grow and adds to the shared Skyheart project.",
+    }
+    local message = messages[action.category] or "Your contribution helps the Skygarden grow."
     if result.milestoneReached then
-        message = "Community milestone reached! The island has grown."
+        message = ({
+            "The Skyheart awakens! Roots, branches and the first blossoms appear.",
+            "The Skyheart is growing! Its broad canopy now reaches into the sky.",
+            "The Skygarden is in bloom! The mature Skyheart glows above the islands.",
+        })[result.stage] or "A new Skygarden milestone has been reached."
     end
     broadcast(message)
 end
@@ -1479,7 +1498,7 @@ end
 Players.PlayerAdded:Connect(function(player)
     task.delay(2, function()
         if player.Parent == Players then
-            publish(player, "Welcome! Plant a flower, water it when ready, or explore the bridges for hidden seeds.")
+            publish(player, "Welcome to the Skygarden! Plant, water or discover; every contribution helps the Skyheart grow.")
         end
     end)
 end)
@@ -1487,5 +1506,5 @@ Players.PlayerRemoving:Connect(function(player)
     cooldowns[player.UserId] = nil
 end)
 for _, player in Players:GetPlayers() do
-    publish(player, "Welcome! Plant a flower, water it when ready, or explore the bridges for hidden seeds.")
+    publish(player, "Welcome to the Skygarden! Plant, water or discover; every contribution helps the Skyheart grow.")
 end
