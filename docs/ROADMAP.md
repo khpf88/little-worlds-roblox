@@ -34,8 +34,14 @@ Status reflects repository planning and verified implementation evidence, not a 
 - [x] Place the three hidden seed activities on separate satellite islands.
 - [x] Integrate planting, seed discovery, watering, shared progress, Garden Helper recognition and visible garden milestones.
 - [x] Add focused ProjectProgress TestEZ specifications and a separate test-place mapping.
+- [x] Add four-stage contribution-led flower growth with PlantGrowth TestEZ coverage.
+- [x] Animate garden and waterfall water with tweened ribbons, ripples, splash particles and mist.
+- [x] Add spatial woodland, waterfall, cottage and garden ambience plus local soundtrack/mute controls.
+- [x] Add contextual landmark interactions for the welcome board, Discovery Grove, Cottage and Gathering Isle.
 - [x] Verify current branch with GitHub Actions: repository validation, Wally installation, StyLua, Selene, runtime Rojo build and test-place Rojo build (run #60, gameplay commit `ba54ea1`).
-- [ ] Run TestEZ in Roblox Studio.
+- [ ] Run TestEZ in Roblox Studio, including PlantGrowth specifications.
+- [ ] Verify Creator Store audio asset access, music playback, spatial roll-off and independent mute controls.
+- [ ] Review water motion, waterfall continuity, particle density and plant growth stages in Studio.
 - [ ] Run multiplayer play-tests with multiple local clients, including bridge traversal and shared progress.
 - [ ] Review mobile layout, island traversal and interaction usability in Studio.
 - [ ] Complete first-playable acceptance review and owner approval.
