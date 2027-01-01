@@ -39,7 +39,8 @@ The landscape uses a restrained, natural garden palette and continuous environme
 - Trees use a shared visual language: vertical wood trunks, visible root flares, and overlapping foliage crowns. Bushes are composed from clustered foliage rather than single isolated spheres. Rocks vary in scale and placement to form small geological groups.
 - Stone paths use consistently oriented, closely spaced paving pieces. The main path begins at spawn, passes the garden, and branches toward all four bridges. Each satellite path continues from its bridge landing toward that island's landmark.
 - Bridges use a continuous timber support, crosswise deck boards, regularly spaced posts, and side rails. Deck elevations are calculated from the island surface elevations so the walking route meets the grass caps.
-- The waterfall sheet meets the pool at the waterline. The cottage approach includes porch steps, and the gathering plaza is kept close to the surrounding grass elevation.
+- The waterfall has a visible upper source, a multi-layer animated cascade, an impact pool with splashes and mist, and a short outflow channel. The cottage approach includes porch steps, and the gathering plaza is kept close to the surrounding grass elevation.
+- Water surfaces use lightweight tweened ribbons and expanding ripples rather than a fluid simulation. Particle effects are limited to the waterfall impact, mist and brief watering feedback.
 - Island rock strata use Roblox Terrain's Rock material. The Grass-material Part cap remains the exact walkable collision plane so bridge and path elevations stay aligned; tapered undersides, perimeter ledges and outcrops use anchored Parts. Rim outcrops and ledges are decorative and non-colliding; bridge approach sectors remain open. The prototype does not depend on external asset downloads or a new asset framework.
 
 This is intentionally a cohesive, stylized Roblox landscape rather than photorealistic terrain. The geometry remains replaceable later with Creator Store or custom mesh assets, without changing the existing contribution and progress logic. The environment redesign adds no new contribution types or reward systems.
@@ -56,9 +57,9 @@ This is intentionally a cohesive, stylized Roblox landscape rather than photorea
 ## Approved contribution activities
 - **Create — Plant a Flower:** use a ProximityPrompt at an empty predefined plot. A successful contribution creates a curated flower model.
 - **Discover — Find a Hidden Seed:** find one of the three predefined seed objects, placed on separate satellite islands, and activate its prompt. The seed contributes to the shared project; no inventory or trading system is implied.
-- **Help — Water a Flower:** after a plot has been planted, activate its watering prompt. The interaction provides a brief visual water effect and contributes to the shared project.
+- **Help — Water a Flower:** after a plot has been planted, activate its watering prompt. Each accepted watering advances the plant through visible growth stages (Seedling → Young Plant → Growing → In Bloom) until mature, while later waterings remain valid cooperative contributions. The interaction provides brief particle feedback.
 
-The initial vertical slice uses six planting plots, three hidden seeds, and watering prompts on planted plots. Planting and seed discovery are one-time world actions. Watering is repeatable: each planted plot becomes available again after a 12-second per-plot rest, while a five-second per-player contribution cooldown prevents rapid interaction spam. Distinct server-generated watering cycle IDs preserve replay protection without exhausting the activity. Players who arrive after the one-time seeds and planting actions are complete can still make meaningful contributions by watering flowers.
+The initial vertical slice uses six planting plots, three hidden seeds, and watering prompts on planted plots. A newly planted flower begins as a small seedling; the first three accepted watering cycles advance it through young plant, growing, and full bloom stages. Growth is driven by player contributions, not elapsed real-world time, and remains in-memory for the current server. Planting and seed discovery are one-time world actions. Watering is repeatable: each planted plot becomes available again after a 12-second per-plot rest, while a five-second per-player contribution cooldown prevents rapid interaction spam. Distinct server-generated watering cycle IDs preserve replay protection without exhausting the activity. Players who arrive after the one-time seeds and planting actions are complete can still make meaningful contributions by watering flowers.
 
 ## Community milestones
 Milestones are based on total accepted contributions in the current server instance:
@@ -76,6 +77,22 @@ WP-003 includes only the Garden Helper title as basic recognition. No reward cur
 
 ## Contribution design
 Contribution categories are **create**, **discover**, and **help**. The experience does not rank players or compare contribution totals publicly. A contribution is cooperative, not a contest of time online, clicks per minute, spending, or raw volume.
+
+## Living environment and audio
+
+- Waterfall Isle visibly communicates the water journey: upper source, falling cascade, impact pool, and downstream outflow.
+- The waterfall uses animated water ribbons, expanding pool ripples, splash particles and light mist. The main garden pond also receives gentle animated ripples.
+- Ambient audio is spatial and location-based: woodland birds on Discovery Isle, flowing water at Waterfall Isle, wind chimes at Cottage Isle, and a quiet breeze layer near the main garden. Sound roll-off makes these sounds more prominent near their source.
+- A quiet looping instrumental soundtrack plays locally for each player. Compact Music and Nature controls allow either audio layer to be muted independently.
+- Audio assets are selected from Roblox Creator Store; see the enhancement implementation note for asset IDs and attribution. Studio play-testing must verify that the assets load for the experience owner and that the mix is comfortable.
+
+## Landmark purpose and contextual guidance
+
+- The spawn welcome board explains the first actions and has an interaction that repeats the guide.
+- Discovery Grove explains the hidden-seed search.
+- The Garden Cottage has a Nature Journal interaction that explains the satellite-island seed hunt.
+- The Gathering Isle community table explains the shared project, island destinations and milestone thresholds.
+- The Waterfall Lookout explains the visible source-to-pool flow. These interactions are informational and do not create contribution counts or rewards.
 
 ## Feedback and interface
 - ProximityPrompts communicate the available action at each curated object.
@@ -106,11 +123,16 @@ WP-003 progress is server-authoritative but held in memory within each Roblox se
 17. The runtime and test place build with the pinned Rojo toolchain.
 18. Formatting, linting, repository validation, and CI pass.
 19. Multiple local Studio clients, mobile layout, traversal, and interaction usability are reviewed before owner acceptance.
+20. A planted flower visibly advances through all four growth stages after three accepted watering actions.
+21. Water animation, waterfall source/cascade/pool/outflow, particles and spatial audio are reviewed in Studio.
+22. Music and Nature controls independently mute their respective audio layers.
+23. Landmark information prompts explain the purpose of the welcome board, Discovery Grove, Cottage and Gathering Isle.
 
 ## Explicitly out of scope
 - Cross-server shared state and persistence across sessions (WP-004).
 - Expanded cosmetic/badge rewards and personal spaces (WP-005).
 - More than these five islands or a large open world.
+- Time-based plant decay, offline growth timers, or mandatory waiting periods.
 - Arbitrary player-built structures or unrestricted public text.
 - Custom chat, DMs, external accounts, or social networking.
 - Marketplace items, monetisation, Robux payouts, or revenue sharing.
