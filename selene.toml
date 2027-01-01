@@ -1,2 +1,2 @@
-# Selene generates/refreshes the Roblox standard library when needed.
-std = "roblox"
+# Roblox APIs plus TestEZ's describe/it/expect test globals.
+std = "roblox+testez"

@@ -22,6 +22,10 @@ REQUIRED_FILES = (
     "stylua.toml",
     "rokit.toml",
     "selene.toml",
+    "wally.toml",
+    "test.project.json",
+    "tests/ProjectProgress.spec.luau",
+    "testez.yml",
 )
 
 

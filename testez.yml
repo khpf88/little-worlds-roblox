@@ -1,0 +1,8 @@
+base: roblox
+globals:
+  describe:
+    any: true
+  it:
+    any: true
+  expect:
+    any: true

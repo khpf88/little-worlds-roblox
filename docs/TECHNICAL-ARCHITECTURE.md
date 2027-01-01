@@ -11,43 +11,44 @@
 - src/client: input, controllers, UI, local presentation.
 - src/server: gameplay services, validation, persistence adapters.
 - src/shared: types, constants, immutable configuration, pure utilities.
+- tests: TestEZ specifications, mapped only by test.project.json.
+- DevPackages: Wally-installed development dependencies; not committed.
 
-The Rojo project mapping is defined in default.project.json. Keep server-only modules out of replicated containers. Shared modules must not contain secrets or privileged logic.
+The default Rojo project maps runtime code only. The separate test.project.json maps server source, TestEZ DevPackages, and test specifications into a Studio test place. Keep test dependencies out of the default runtime place.
 
-## First-slice module responsibilities
-- **Activity definitions:** curated activity identifiers, parameters, and contribution categories.
-- **Contribution service (server):** validates an activity result and records an eligible contribution.
-- **Project progress service (server):** computes milestone progress and performs valid state transitions.
-- **Reward service (server):** grants approved rewards once, with duplicate protection.
-- **World presentation (client/server):** applies curated visual states from authoritative project state.
-- **Player data service (server):** loads and saves the minimum required player profile.
-- **Shared project data (server):** coordinates durable community progress across server instances.
+## WP-003 gameplay modules
+- **ProjectProgress:** owns in-memory shared project state, validates contribution identity/action/category, prevents replay of consumed world action IDs, tracks category/contributor counts, and advances milestone stages.
+- **PlantGrowth:** owns the deterministic four-stage plant progression. Each accepted watering advances one stage up to In Bloom; further waterings remain valid contributions without further scaling.
+- **World bootstrap:** creates Terrain-based island landforms, curated garden plots and seed objects, server-owned ProximityPrompts, action validation, repeatable watering cycles, visible plant models, waterfall and pond effects, spatial ambience sources, landmark guidance interactions, and milestone decorations.
+- **Audio controller:** plays the local looping soundtrack, exposes independent music/ambience mute controls, and applies the player's ambience preference to spatial Sounds tagged by the server.
+- **Client bootstrap:** renders the progress panel and displays server-originated feedback, first-visit guidance, and the player's Garden Helper title/count. It does not submit contribution totals or project state.
+- **TestEZ specifications:** cover contribution validation, replay protection, repeatable action cycles, invalid categories/actions, contributor accounting, and milestone transitions.
 
-These are logical responsibilities, not a mandate to create a large service framework immediately. Start with the smallest modules that keep authority and responsibilities clear.
+The server receives the Player instance directly from ProximityPrompt.Triggered, derives UserId from that instance, checks living character and interaction distance, and applies a five-second per-player contribution cooldown. Planting and seed discovery use fixed server-defined action IDs and remain one-time world interactions. Each planted plot has a repeatable watering action with a server-maintained cycle ID; its prompt rests for 12 seconds after an accepted watering before becoming available again. This prevents a single plot from being spammed while allowing late-joining players to contribute. Plot callbacks bind their own plot index, position, flower colour and cycle state; prompt event handlers likewise bind their own action records so interactions cannot bleed across plots. There is no client-to-server RemoteEvent for contribution mutations. ProjectUpdate is server-to-client only. The server derives personal contribution counts from its own contributor map before sending them to the relevant client. Plant growth is server-created and replicated as model scale and a GrowthStage attribute; the client cannot choose or advance a growth stage. Water effects are lightweight TweenService animations and bounded ParticleEmitter effects. Spatial ambience is attached to invisible anchored sound sources with distance roll-off; the background track is created locally and is not replicated as a world object.
+
+## Audio and asset boundaries
+Audio is sourced from Roblox Creator Store assets and referenced by numeric asset ID. No downloaded audio files or third-party runtime loaders are introduced. Server-owned Sounds provide spatial ambience; the local AudioController owns the soundtrack and client mute preferences. Audio asset availability and permissions must be verified in Studio for the experience owner. Visual effects use Roblox-native Parts, TweenService and ParticleEmitters; no external runtime dependencies are added.
 
 ## Trust boundaries
-Clients may request actions and render replicated state. They may not authoritatively set contribution totals, rewards, milestone state, inventory, identity, or persistence records.
-
-Every remote request must be validated for type, bounds, rate, player state, proximity, eligibility, and replay/duplicate behaviour as applicable. Server code derives player identity from the Roblox Player instance, not from a client argument.
+Clients may render replicated state. They may not authoritatively set contribution totals, rewards, milestone state, inventory, identity, or persistence records. Every interaction is checked on the server for character state, proximity, action eligibility, cooldown, and replay/duplicate behaviour.
 
 ## Persistence strategy
-Use Roblox DataStoreService for durable player and shared project state. Use MemoryStoreService only when a future design demonstrates a need for short-lived coordination. MessagingService may later notify other server instances that shared state changed; messages are hints to refresh, not the durable source of truth.
+WP-003 deliberately keeps shared project state and personal contribution counts in server memory to prove the playable loop without prematurely implementing persistence. State resets when a server shuts down and is independent across server instances.
 
-Design for request budgets, throttling, retries with bounds, concurrent updates, and partial failure. Shared progress must use an atomic/update-safe strategy; do not use blind read-modify-write across servers. Keep schema versions and migration rules explicit. Test failure and retry behaviour before production use.
+WP-004 will use Roblox DataStoreService for durable player and shared project state. Use MemoryStoreService only when a future design demonstrates a need for short-lived coordination. MessagingService may later notify other server instances that shared state changed; messages are hints to refresh, not the durable source of truth.
+
+Design persistence for request budgets, throttling, bounded retries, concurrent updates, and partial failure. Shared progress must use an atomic/update-safe strategy; do not use blind read-modify-write across servers. Keep schema versions and migration rules explicit.
 
 ## Cross-server consistency
-All live server instances represent the same logical world. Persisted shared state is authoritative. MessagingService can reduce propagation latency, but a server must be able to recover by re-reading durable state if a notification is missed.
+WP-003 does not claim cross-server consistency. WP-004 must make persisted shared state authoritative and ensure a server can recover by re-reading durable state if a notification is missed.
 
-## Toolchain direction
+## Toolchain and testing
 - Roblox Studio and Luau.
-- Rojo for syncing a file-based project with Studio.
-- Rokit for installing/pinning project tools, subject to validating the current official configuration format before adding a manifest.
-- StyLua for formatting.
-- Luau LSP for editor support.
-- TestEZ or an equivalent Roblox-compatible test harness after the first modules are introduced.
-- GitHub Actions for repository validation and later build automation.
+- Rojo 7.8.1, StyLua 2.7.0, Selene 0.33.0.
+- Rokit 1.2.0 and Wally 0.3.2.
+- TestEZ 0.4.1 as the Roblox-compatible BDD test harness for focused gameplay specifications.
 
-Tool versions, action revisions, and exact install commands must be verified and pinned in a dedicated toolchain task. Do not add unverified third-party action references or claim a CI build is a Roblox release.
+TestEZ is a development-only dependency installed by Wally and mapped into ServerStorage in the test place. It is not shipped in the default runtime place. GitHub Actions installs the pinned development dependency, checks formatting/linting, and builds runtime and test places. Studio execution remains necessary for engine behaviour, multiplayer, and UI validation.
 
 ## Deployment boundary
 Local Studio testing comes first. Separate development, staging, and production Roblox experiences/data scopes should be introduced before automated deployment. Production publishing always requires explicit owner approval. No publishing credentials belong in Git.

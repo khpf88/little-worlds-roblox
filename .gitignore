@@ -1,6 +1,10 @@
 # Generated Roblox place/model builds
 /build/
 
+# Wally-installed packages
+/DevPackages/
+/Packages/
+
 # Rojo local state
 .rojo/
 

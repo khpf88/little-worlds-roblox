@@ -6,7 +6,11 @@ A community-driven Roblox experience where players collaborate to create, explor
 
 ## Project status
 
-This repository is in the foundation stage. The initial objective is to establish a safe, maintainable development workflow and a small, testable first playable experience before expanding the world.
+WP-001 repository foundation and WP-002 toolchain/local Studio workflow are complete. WP-003 is completing the first playable: **The Floating Island Garden**, a five-island archipelago connected by four walkable bridges.
+
+Players can explore the main garden, a discovery woodland, a waterfall island, a cottage and a gathering plaza. They can plant flowers, discover hidden seeds, and repeatedly water planted flowers so late-joining players can still contribute. Each flower grows from seedling to bloom through three accepted watering actions. Animated water, a visible waterfall source-to-outflow, location-based nature sounds, a gentle soundtrack and landmark guidance make the world easier to understand and explore. A first contribution earns the non-financial Garden Helper title. Shared progress and recognition are server-authoritative within each running server. Durable persistence and cross-server consistency remain WP-004 scope.
+
+The environment is generated from Roblox Terrain and native Parts/Materials by the server bootstrap. Terrain provides textured rock strata; an anchored Grass-material Part preserves the exact walkable surface elevation, while Parts provide tapered undersides, bridges, paths, buildings, vegetation and curated details. This keeps the prototype reproducible from GitHub without requiring external runtime assets or manual Studio assembly.
 
 ## Product principles
 
@@ -17,14 +21,19 @@ This repository is in the foundation stage. The initial objective is to establis
 - Server-side systems own authoritative progress, rewards, and persistent mutations.
 - Child safety, moderation, accessibility, performance, and mobile usability are design constraints from the start.
 
-## Development status
-
-See [the roadmap](docs/ROADMAP.md) and [game vision](docs/GAME-VISION.md). Toolchain and deployment details will be documented and pinned as the foundation work is verified.
-
 ## Getting started
 
-See [Local Development Setup](docs/LOCAL-DEVELOPMENT.md) for pinned tool installation, formatting, linting, Rojo builds, and Studio sync. Roblox Studio and a Roblox account are required to run the experience. Never commit credentials, API keys, session cookies, or private account data.
+See [Local Development Setup](docs/LOCAL-DEVELOPMENT.md) for pinned tool installation, TestEZ setup, formatting, linting, Rojo builds, Studio sync, and tests. Roblox Studio and a Roblox account are required to run the experience. Never commit credentials, API keys, session cookies, or private account data.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the proposed workflow. This is currently a solo-developer project; the guidance is intended to keep changes reviewable and reproducible.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the reviewable development workflow.
+
+## Project documentation
+
+- [Game vision](docs/GAME-VISION.md)
+- [First playable design](docs/GAME-DESIGN.md)
+- [Technical architecture](docs/TECHNICAL-ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Decision log](docs/DECISION-LOG.md)
+- [Environment and gameplay enhancements](docs/ENVIRONMENT-AND-GAMEPLAY-ENHANCEMENTS.md)

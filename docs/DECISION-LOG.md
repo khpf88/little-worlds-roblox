@@ -6,7 +6,7 @@ Decisions are recorded here so implementation does not silently turn assumptions
 **Status: accepted direction.** Little Worlds is a community creation experience: players contribute small actions to shared creative projects, see the world change, and enjoy the result. It is not a clone of another Roblox game.
 
 ## D-002 — First playable scope
-**Status: accepted direction.** Prove one compact island, one shared project, a few short activities, visible milestones, and persistent progress before expanding to multiple districts or project types. The exact project theme remains open.
+**Status: revised by D-009 and D-010.** Prove one shared project, a few short activities, and visible milestones in a bounded first-playable world. D-009 approves the five-island Floating Island Garden footprint; D-010 defers durable persistence and cross-server consistency to WP-004. The original single-island and persistence-before-expansion assumptions no longer govern WP-003.
 
 ## D-003 — Child-centred engagement
 **Status: accepted.** No punitive streaks, progress decay, artificial scarcity, forced session length, pay-to-win, gambling-like paid rewards, public wealth rankings, or promised financial returns for player contributions.
@@ -25,3 +25,28 @@ Decisions are recorded here so implementation does not silently turn assumptions
 
 ## D-008 — Automated test harness timing
 **Status: accepted.** Do not add TestEZ or another runtime test dependency before there are meaningful gameplay modules to test. Select and configure the harness with WP-003, and make tests part of that work package's acceptance criteria.
+
+## D-009 — First community project: The Floating Island Garden
+**Status: approved by project owner on 2026-12-23.** The first playable theme is a compact floating island garden. The initial activities are Plant a Flower (create), Find Hidden Seeds (discover), and Water a Flower (help). The first functional contribution path is planting a flower.
+
+## D-010 — WP-003 milestone thresholds and persistence boundary
+**Status: implemented; Studio verification pending.** Prototype milestones are 4, 10, and 15 accepted contributions, revealing a flower border with clear traversal approaches, a garden tree, and a pond. Planting and hidden-seed discovery remain unique per predefined world action; D-014 supersedes the original one-time rule for watering with replay-protected per-plot cycles. Progress is in-memory only; persistence and cross-server coordination remain WP-004.
+
+## D-011 — WP-003 test harness
+**Status: selected; execution verification pending.** Use TestEZ 0.4.1 as a development-only Roblox BDD test framework, installed by Wally 0.3.2. Keep TestEZ and tests out of the default runtime place by using a separate test.project.json mapping into ServerStorage. CI confirms dependency installation and both Rojo builds; run the suite in Roblox Studio before WP-003 acceptance.
+
+## D-012 — WP-003 basic recognition
+**Status: implemented; Studio verification pending.** Grant the non-financial Garden Helper title after a player's first accepted contribution and display the server-derived personal contribution count. This is session-scoped until WP-004 persistence; no public ranking, reward currency, or monetisation is introduced.
+
+## D-013 — Natural island surface treatment
+**Status: implemented; Studio visual review pending.** Use Roblox Terrain Rock material for island strata while retaining an anchored Grass-material Part as the exact walkable cap; this preserves bridge and path elevation alignment despite Terrain's voxel representation. Use anchored Parts for tapered undersides, bridges, paths, buildings, curated foliage and interaction objects. Decorative rim outcrops and lower ledges must not collide with players or obstruct bridge approaches. The environment remains reproducible without external runtime asset dependencies; suitable free Creator Store assets may be evaluated later against licensing, quality, compatibility and maintenance criteria.
+
+## D-014 — Repeatable cooperative watering
+**Status: implemented; Studio multiplayer verification pending.** Planting and hidden-seed discovery remain one-time world actions. Watering a planted flower is repeatable so late-joining players retain a meaningful contribution path after finite actions are consumed. Each plot rests for 12 seconds after watering, and each player has a five-second global contribution cooldown. Server-generated cycle identifiers preserve action replay protection. Shared milestones remain at 4, 10 and 15 contributions; further valid contributions remain countable after the final visual milestone without creating a ranking or additional reward economy.
+
+
+## D-015 — Living environment, contribution-led plant growth and landmark clarity
+**Status: implementation added; Studio verification pending.** Water surfaces and the waterfall use lightweight Roblox-native tween and particle effects. The waterfall must show a connected source, falling cascade, impact pool and outflow. Planted flowers begin as seedlings and advance through four visible stages after accepted watering actions; growth is contribution-led, has no offline timer or decay, and stops at full bloom while watering remains a valid contribution. Landmark prompts explain the welcome board, Discovery Grove, Cottage and Gathering Isle without adding contribution types or rewards. Spatial ambience and a local looping soundtrack use Creator Store audio assets with independent player mute controls.
+
+## D-016 — Audio asset selection and client controls
+**Status: implementation added; Studio asset-access and mix verification pending.** Use Creator Store audio assets for the initial soundtrack and environmental ambience; do not add external audio downloads or custom uploads. The client owns music playback and independent Music/Nature mute controls. Server-created ambient Sounds are spatial and use distance roll-off. Asset IDs and attribution are recorded in the environment enhancement implementation note.
