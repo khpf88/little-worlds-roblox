@@ -629,7 +629,10 @@ local function buildWorld()
         main:FindFirstChild("WelcomeGuide"),
         "Read Garden Guide",
         "Welcome to Little Worlds",
-        "Welcome! Plant a flower at any empty plot, water it three times to help it bloom, explore the satellite islands for hidden seeds, and visit the Gathering Isle to learn about community projects."
+        "Welcome! Plant a flower at any empty plot, "
+            .. "water it three times to help it bloom, "
+            .. "explore the satellite islands for hidden seeds, "
+            .. "and visit the Gathering Isle to learn about community projects."
     )
 
     local plots = Instance.new("Folder")
@@ -996,7 +999,10 @@ local function buildWorld()
         gathering:FindFirstChild("CommunityTable"),
         "View Community Board",
         "Community Garden Projects",
-        "Community Board: plant flowers on the Main Garden Island, water them to help them grow, and explore the four bridges to discover the other islands. Shared garden milestones unlock at 4, 10 and 15 contributions."
+        "Community Board: plant flowers on the Main Garden Island, "
+            .. "water them to help them grow, and explore the four bridges "
+            .. "to discover the other islands. Shared garden milestones "
+            .. "unlock at 4, 10 and 15 contributions."
     )
     for index = 1, 8 do
         local angle = math.pi * 2 * index / 8
