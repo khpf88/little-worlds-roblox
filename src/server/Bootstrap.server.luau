@@ -59,6 +59,39 @@ local function makeSign(parent, name, position, size, text, face)
     return sign, post
 end
 
+local function makeEntranceGate(parent, name, position, title)
+    local frame = CFrame.lookAt(position, Vector3.new(0, position.Y, 0))
+    local gate = Instance.new("Model")
+    gate.Name = name
+    gate.Parent = parent
+
+    for _, side in { -1, 1 } do
+        local post = part(gate, "GatePost", Vector3.new(1.8, 9, 1.8), frame * CFrame.new(side * 8, 4.5, 0), Color3.fromRGB(119, 79, 52), Enum.Material.Wood)
+        post.CanCollide = true
+        local foot = part(gate, "StoneFoot", Vector3.new(3, 1.2, 3), frame * CFrame.new(side * 8, 0.6, 0), Color3.fromRGB(143, 132, 111), Enum.Material.Slate)
+        foot.CanCollide = true
+    end
+
+    part(gate, "UpperCrossbeam", Vector3.new(19, 1.8, 2.4), frame * CFrame.new(0, 9.1, 0), Color3.fromRGB(113, 73, 48), Enum.Material.Wood)
+    part(gate, "LowerCrossbeam", Vector3.new(16.5, 0.8, 2), frame * CFrame.new(0, 7.5, 0), Color3.fromRGB(139, 94, 61), Enum.Material.Wood)
+    local plaque = part(gate, "IslandNamePlaque", Vector3.new(12, 2.8, 0.7), frame * CFrame.new(0, 7.7, -1.35), Color3.fromRGB(83, 102, 73), Enum.Material.Wood)
+    plaque.CanCollide = false
+    local surface = Instance.new("SurfaceGui")
+    surface.Face = Enum.NormalId.Front
+    surface.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+    surface.PixelsPerStud = 45
+    surface.Parent = plaque
+    local label = Instance.new("TextLabel")
+    label.Size = UDim2.fromScale(1, 1)
+    label.BackgroundTransparency = 1
+    label.Text = title
+    label.TextColor3 = Color3.fromRGB(255, 247, 218)
+    label.TextScaled = true
+    label.Font = Enum.Font.GothamBold
+    label.Parent = surface
+    return gate
+end
+
 local function prompt(parent, actionText, objectText)
     local item = Instance.new("ProximityPrompt")
     item.ActionText = actionText
@@ -559,8 +592,48 @@ local function applyMilestone(stage)
             end
         end
     end
-    if stage >= 2 and not folder:FindFirstChild("GardenTree") then
-        tree(folder, Vector3.new(0, 5.5, -65), 1.8, Color3.fromRGB(83, 157, 91))
+    if stage >= 2 and not folder:FindFirstChild("SkyheartTree") then
+        local skyheart = Instance.new("Folder")
+        skyheart.Name = "SkyheartTree"
+        skyheart.Parent = folder
+        tree(skyheart, Vector3.new(0, 5.5, -65), 1.9, Color3.fromRGB(91, 169, 105))
+        local heart = part(
+            skyheart,
+            "SkyheartCore",
+            Vector3.new(3.2, 3.2, 3.2),
+            CFrame.new(0, 21, -65),
+            Color3.fromRGB(255, 221, 139),
+            Enum.Material.Neon,
+            Enum.PartType.Ball
+        )
+        heart.CanCollide = false
+        local light = Instance.new("PointLight")
+        light.Name = "SkyheartGlow"
+        light.Color = Color3.fromRGB(255, 218, 143)
+        light.Brightness = 1.1
+        light.Range = 18
+        light.Parent = heart
+    end
+    if stage >= 3 and folder:FindFirstChild("SkyheartTree") then
+        local heart = folder.SkyheartTree:FindFirstChild("SkyheartCore")
+        if heart and not heart:GetAttribute("Awakened") then
+            heart:SetAttribute("Awakened", true)
+            heart.Size = Vector3.new(5, 5, 5)
+            local light = heart:FindFirstChildOfClass("PointLight")
+            if light then
+                light.Brightness = 2
+                light.Range = 30
+            end
+            addParticleEmitter(
+                heart,
+                "SkyheartMotes",
+                "rbxasset://textures/particles/sparkles_main.dds",
+                3,
+                NumberRange.new(1.2, 2.4),
+                NumberRange.new(0.4, 1.1),
+                NumberSequence.new(0.25, 0)
+            )
+        end
     end
     if stage >= 3 and not folder:FindFirstChild("GardenPond") then
         local pond = part(folder, "GardenPond", Vector3.new(30, 1, 20), CFrame.new(0, 5.8, -78), Color3.fromRGB(91, 190, 220), Enum.Material.Glass)
@@ -618,7 +691,7 @@ local function buildWorld()
     local label = Instance.new("TextLabel")
     label.Size = UDim2.fromScale(1, 1)
     label.BackgroundTransparency = 1
-    label.Text = "THE FLOATING ISLAND GARDEN"
+    label.Text = "THE HEART OF THE SKYGARDEN"
     label.TextColor3 = Color3.fromRGB(255, 247, 218)
     label.TextScaled = true
     label.Font = Enum.Font.GothamBold
@@ -814,6 +887,7 @@ local function buildWorld()
         local angle = math.pi * 2 * index / 8
         bush(discovery, Vector3.new(-195 + math.cos(angle) * 39, 13, -145 + math.sin(angle) * 39), 0.85, Color3.fromRGB(76, 137 + index % 3 * 5, 81))
     end
+    makeEntranceGate(discovery, "DiscoveryEntrance", Vector3.new(-174, 13, -128), "DISCOVERY GROVE")
     makeSign(discovery, "DiscoverySign", Vector3.new(-195, 25, -190), Vector3.new(20, 7, 1), "DISCOVERY GROVE", Enum.NormalId.Back)
     addContextPrompt(
         discovery:FindFirstChild("DiscoverySign"),
@@ -926,7 +1000,8 @@ local function buildWorld()
     for _, position in waterfallBushes do
         bush(waterfall, position, 0.72, Color3.fromRGB(75, 139, 88))
     end
-    makeSign(waterfall, "WaterfallSign", Vector3.new(195, 27, -190), Vector3.new(22, 7, 1), "WATERFALL LOOKOUT", Enum.NormalId.Back)
+    makeEntranceGate(waterfall, "CrystalSpringsEntrance", Vector3.new(174, 17, -128), "CRYSTAL SPRINGS")
+    makeSign(waterfall, "WaterfallSign", Vector3.new(195, 27, -190), Vector3.new(22, 7, 1), "CRYSTAL SPRINGS", Enum.NormalId.Back)
     for index = 1, 6 do
         local angle = math.pi * 2 * index / 6
         if index ~= 1 and index ~= 6 then
@@ -943,7 +1018,8 @@ local function buildWorld()
         Vector3.new(-195, 9.85, 177),
     }, 7)
     buildHut(cottage, Vector3.new(-195, 0, 145), 10)
-    makeSign(cottage, "CottageSign", Vector3.new(-195, 22, 190), Vector3.new(20, 7, 1), "GARDEN COTTAGE")
+    makeEntranceGate(cottage, "CottageEntrance", Vector3.new(-174, 10, 132), "GARDENER'S COTTAGE")
+    makeSign(cottage, "CottageSign", Vector3.new(-195, 22, 190), Vector3.new(20, 7, 1), "GARDENER'S COTTAGE")
     local cottageBench = cottage:FindFirstChild("GardenHut") and cottage.GardenHut:FindFirstChild("WelcomeBench")
     if cottageBench then
         addContextPrompt(
@@ -990,11 +1066,12 @@ local function buildWorld()
     local gatheringLabel = Instance.new("TextLabel")
     gatheringLabel.Size = UDim2.fromScale(1, 1)
     gatheringLabel.BackgroundTransparency = 1
-    gatheringLabel.Text = "GATHER, REST, AND GROW"
+    gatheringLabel.Text = "GATHERING PAVILION"
     gatheringLabel.TextColor3 = Color3.fromRGB(255, 247, 218)
     gatheringLabel.TextScaled = true
     gatheringLabel.Font = Enum.Font.GothamBold
     gatheringLabel.Parent = gatheringGui
+    makeEntranceGate(gathering, "GatheringEntrance", Vector3.new(174, 14, 130), "GATHERING PAVILION")
     addContextPrompt(
         gathering:FindFirstChild("CommunityTable"),
         "View Community Board",
