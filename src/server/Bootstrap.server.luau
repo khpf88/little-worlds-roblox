@@ -1288,8 +1288,51 @@ local function buildWorld()
     outflow.Transparency = 0.24
     outflow.CanCollide = false
 
+    local lowerCascade = {
+        { x = 215.8, width = 1.25, tilt = -2, duration = 1.18 },
+        { x = 218.6, width = 1.8, tilt = 2, duration = 1.34 },
+        { x = 221.5, width = 1.05, tilt = -1, duration = 1.24 },
+        { x = 224.2, width = 1.45, tilt = 3, duration = 1.42 },
+    }
+    for _, stream in lowerCascade do
+        local ribbon = part(
+            waterfall,
+            "CloudfallRibbon",
+            Vector3.new(stream.width, 29, 0.14),
+            CFrame.new(stream.x, 1.2, -88.5) * CFrame.Angles(0, 0, math.rad(stream.tilt)),
+            Color3.fromRGB(194, 239, 250),
+            Enum.Material.Neon
+        )
+        ribbon.Transparency = 0.24
+        ribbon.CanCollide = false
+        ribbon.CastShadow = false
+        animateWaterRibbon(ribbon, 22, stream.duration)
+    end
+
+    local lowerPool = part(
+        waterfall,
+        "CloudfallPool",
+        Vector3.new(28, 0.7, 17),
+        CFrame.new(220, -14.5, -79),
+        Color3.fromRGB(91, 190, 220),
+        Enum.Material.Glass
+    )
+    lowerPool.Transparency = 0.28
+    lowerPool.CanCollide = false
+    local lowerOutflow = part(
+        waterfall,
+        "CloudfallOutflow",
+        Vector3.new(9, 0.35, 13),
+        CFrame.new(220, -14.2, -64),
+        Color3.fromRGB(103, 197, 224),
+        Enum.Material.Glass
+    )
+    lowerOutflow.Transparency = 0.32
+    lowerOutflow.CanCollide = false
+
     animatePoolRipples(waterfall, Vector3.new(220, 42.5, -134))
     animatePoolRipples(waterfall, Vector3.new(220, 17.15, -120))
+    animatePoolRipples(waterfall, Vector3.new(220, -14.05, -79))
     local splashAnchor = part(waterfall, "WaterfallSplashAnchor", Vector3.new(1, 1, 1), CFrame.new(220, 17.4, -127), Color3.new(1, 1, 1), Enum.Material.SmoothPlastic)
     splashAnchor.Transparency = 1
     splashAnchor.CanCollide = false
