@@ -40,9 +40,9 @@ The stage and scale are server-controlled by `PlantGrowth`. Three accepted water
 
 - Welcome board: repeats the initial plant / water / explore guide.
 - Discovery Grove sign: explains the hidden-seed search.
-- Waterfall Lookout: explains the source → cascade → pool → outflow sequence.
+- Crystal Springs lookout: explains the upper spring, first cascade, impact pool, island-rim outflow, lower cloudfall and lower pool.
 - Cottage bench: opens the Garden Nature Journal guidance.
-- Gathering Isle community table: explains the project, destinations and 4 / 10 / 15 contribution milestones.
+- Gathering Pavilion community table: explains the project, destinations and 4 / 10 / 15 contribution milestones.
 
 These are informational ProximityPrompts. They do not create contributions, rewards, inventory or rankings.
 
