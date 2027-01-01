@@ -27,6 +27,14 @@ REQUIRED_FILES = (
     "tests/ProjectProgress.spec.luau",
     "testez.yml",
 )
+EXCLUDED_DIRS = {
+    ".git",
+    "build",
+    "DevPackages",
+    "node_modules",
+    ".rokit",
+    "__pycache__",
+}
 
 
 def main() -> int:
@@ -47,12 +55,16 @@ def main() -> int:
             errors.append(f"default.project.json: {exc}")
 
     for path in ROOT.rglob("*"):
-        if not path.is_file() or ".git" in path.parts:
+        if not path.is_file():
             continue
+        if any(part in EXCLUDED_DIRS for part in path.relative_to(ROOT).parts):
+            continue
+
         try:
             content = path.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
             continue
+
         if content and not content.endswith("\n"):
             errors.append(f"{path.relative_to(ROOT)}: missing final newline")
 
