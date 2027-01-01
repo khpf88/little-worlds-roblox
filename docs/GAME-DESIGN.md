@@ -32,7 +32,7 @@ Island roles are deliberately distinct: Heart of the Skygarden is the contributi
 ## Environment placement
 
 - **Spawn hub:** south side of the Heart of the Skygarden, facing the garden and the island bridges.
-- **Garden:** central area of the Main Garden Island; six predefined flower plots surround the central garden space.
+- **Garden:** central area of the Heart of the Skygarden; six predefined flower plots surround the central garden space.
 - **Garden path and vegetation:** a stone path leads from spawn toward the plots; trees, bushes and flowers frame the island edge.
 - **Discovery Grove:** a small woodland destination for seed discovery.
 - **Crystal Springs:** a waterfall and pool provide a strong visual landmark.
@@ -47,7 +47,7 @@ The landscape uses a restrained, natural garden palette and continuous environme
 - Trees use a shared visual language: vertical wood trunks, visible root flares, and overlapping foliage crowns. Bushes are composed from clustered foliage rather than single isolated spheres. Rocks vary in scale and placement to form small geological groups.
 - Stone paths use consistently oriented, closely spaced paving pieces. The main path begins at spawn, passes the garden, and branches toward all four bridges. Each satellite path continues from its bridge landing toward that island's landmark. A named wooden gateway marks each satellite-island entrance: Discovery Grove, Crystal Springs, Gardener’s Cottage and Gathering Pavilion.
 - Bridges use a continuous timber support, crosswise deck boards, regularly spaced posts, and side rails. Deck elevations are calculated from the island surface elevations so the walking route meets the grass caps.
-- The waterfall has a visible upper spring, a faint water backdrop with seven irregular moving ribbons, an impact pool with splashes and mist, and a short outflow channel. Ripples animate at both the spring and lower pool. The cottage approach includes porch steps, and the gathering plaza is kept close to the surrounding grass elevation.
+- Crystal Springs has a visible upper spring, a faint water backdrop with seven irregular moving ribbons, an impact pool and upper outflow to the island rim, then a second cascade down to a lower cloudfall pool and outflow. Ripples animate at the spring, impact pool and lower pool. The cottage approach includes porch steps, and the gathering plaza is kept close to the surrounding grass elevation.
 - Water surfaces use lightweight tweened ribbons and expanding ripples rather than a fluid simulation. Particle effects are limited to the waterfall impact, mist and brief watering feedback.
 - Island rock strata use Roblox Terrain's Rock material. The Grass-material Part cap remains the exact walkable collision plane so bridge and path elevations stay aligned; tapered undersides, perimeter ledges and outcrops use anchored Parts. Rim outcrops and ledges are decorative and non-colliding; bridge approach sectors remain open. The prototype does not depend on external asset downloads or a new asset framework.
 
