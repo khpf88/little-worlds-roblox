@@ -556,8 +556,8 @@ local function buildHut(parent, center, topY)
 end
 
 local function setAtmosphere()
-    Lighting.ClockTime = 14
-    Lighting.Brightness = 2.2
+    Lighting.ClockTime = 7
+    Lighting.Brightness = 2.1
     Lighting.Ambient = Color3.fromRGB(130, 150, 157)
     Lighting.OutdoorAmbient = Color3.fromRGB(150, 170, 176)
     Lighting.FogColor = Color3.fromRGB(190, 222, 232)
@@ -576,6 +576,55 @@ local function setAtmosphere()
     clouds.Density = 0.38
     clouds.Color = Color3.fromRGB(238, 246, 247)
     clouds.Parent = Workspace.Terrain
+
+    local skyCycle = {
+        { hour = 0, brightness = 1.05, ambient = Color3.fromRGB(49, 65, 94), outdoor = Color3.fromRGB(67, 82, 117), fog = Color3.fromRGB(76, 101, 143), sky = Color3.fromRGB(105, 132, 181), decay = Color3.fromRGB(43, 57, 91), density = 0.3 },
+        { hour = 5, brightness = 1.15, ambient = Color3.fromRGB(94, 91, 112), outdoor = Color3.fromRGB(128, 111, 126), fog = Color3.fromRGB(190, 139, 139), sky = Color3.fromRGB(235, 177, 151), decay = Color3.fromRGB(111, 91, 123), density = 0.27 },
+        { hour = 7, brightness = 1.8, ambient = Color3.fromRGB(137, 128, 123), outdoor = Color3.fromRGB(185, 165, 145), fog = Color3.fromRGB(232, 190, 159), sky = Color3.fromRGB(244, 213, 183), decay = Color3.fromRGB(143, 133, 145), density = 0.23 },
+        { hour = 10, brightness = 2.3, ambient = Color3.fromRGB(130, 150, 157), outdoor = Color3.fromRGB(164, 184, 181), fog = Color3.fromRGB(190, 222, 232), sky = Color3.fromRGB(190, 225, 238), decay = Color3.fromRGB(105, 154, 176), density = 0.2 },
+        { hour = 17, brightness = 2.1, ambient = Color3.fromRGB(151, 140, 135), outdoor = Color3.fromRGB(190, 164, 151), fog = Color3.fromRGB(230, 170, 151), sky = Color3.fromRGB(246, 192, 161), decay = Color3.fromRGB(147, 112, 132), density = 0.23 },
+        { hour = 19, brightness = 1.5, ambient = Color3.fromRGB(100, 91, 112), outdoor = Color3.fromRGB(132, 113, 142), fog = Color3.fromRGB(137, 121, 168), sky = Color3.fromRGB(172, 145, 190), decay = Color3.fromRGB(83, 80, 128), density = 0.27 },
+        { hour = 21, brightness = 1.1, ambient = Color3.fromRGB(58, 72, 104), outdoor = Color3.fromRGB(75, 91, 128), fog = Color3.fromRGB(85, 107, 153), sky = Color3.fromRGB(115, 144, 190), decay = Color3.fromRGB(49, 66, 106), density = 0.3 },
+    }
+
+    local function updateSky()
+        local hour = Lighting.ClockTime
+        local previous = skyCycle[#skyCycle]
+        local following = skyCycle[1]
+        local previousHour = previous.hour
+        local followingHour = following.hour + 24
+        local adjustedHour = if hour < skyCycle[1].hour then hour + 24 else hour
+
+        if hour >= skyCycle[1].hour and hour < skyCycle[#skyCycle].hour then
+            for index = 1, #skyCycle - 1 do
+                if hour >= skyCycle[index].hour and hour < skyCycle[index + 1].hour then
+                    previous = skyCycle[index]
+                    following = skyCycle[index + 1]
+                    previousHour = previous.hour
+                    followingHour = following.hour
+                    break
+                end
+            end
+        end
+
+        local alpha = math.clamp((adjustedHour - previousHour) / (followingHour - previousHour), 0, 1)
+        Lighting.Brightness = previous.brightness + (following.brightness - previous.brightness) * alpha
+        Lighting.Ambient = previous.ambient:Lerp(following.ambient, alpha)
+        Lighting.OutdoorAmbient = previous.outdoor:Lerp(following.outdoor, alpha)
+        Lighting.FogColor = previous.fog:Lerp(following.fog, alpha)
+        atmosphere.Color = previous.sky:Lerp(following.sky, alpha)
+        atmosphere.Decay = previous.decay:Lerp(following.decay, alpha)
+        atmosphere.Density = previous.density + (following.density - previous.density) * alpha
+    end
+
+    updateSky()
+    task.spawn(function()
+        while world.Parent do
+            task.wait(5)
+            Lighting.ClockTime = (Lighting.ClockTime + 0.1) % 24
+            updateSky()
+        end
+    end)
 end
 
 local function publish(player, message)
