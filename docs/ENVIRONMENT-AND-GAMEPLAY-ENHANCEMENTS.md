@@ -2,6 +2,16 @@
 
 This note records the WP-003 immersion and clarity additions. The changes use Roblox-native geometry, TweenService, ParticleEmitters, ProximityPrompts and Creator Store audio; they add no external runtime package or downloaded asset bundle.
 
+## Skygarden identity and visual feedback
+
+The approved direction is **Little Worlds: The Skygarden — A World We Build Together**. The central community project is to restore the Skygarden around the Skyheart Tree. The progress HUD is now a compact upper-left panel, away from the centre of the play view. Its language refers to Skyheart contributions and shared growth.
+
+The existing four satellite-island approaches now have wooden entrance gateways with destination plaques: Discovery Grove, Crystal Springs, Gardener’s Cottage and Gathering Pavilion. Their older informational signs remain as secondary landmarks. The main hub sign identifies the Heart of the Skygarden.
+
+At the second shared milestone, a grouped Skyheart Tree landmark appears with a warm luminous core. At the third milestone, the core brightens and enlarges and emits a restrained sparkle-mote effect while the existing pond milestone remains. These are server-created effects driven by shared contribution milestones.
+
+The six planting plots now offer five curated species: Daisy, Sunflower, Bluebell, Lavender and Starflower. Each species has a distinct petal/flower-cluster treatment and colour; two plots offer Daisy. Species remain predefined and server-selected by plot. There is no harvest, inventory, scarcity or paid unlock loop.
+
 ## Living water
 
 - Waterfall Isle now has an identifiable upper source, falling translucent curtain, four moving highlight ribbons, an impact pool, splash particles, light mist and a downstream outflow channel.
