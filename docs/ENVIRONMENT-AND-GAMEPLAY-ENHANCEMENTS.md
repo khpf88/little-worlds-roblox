@@ -89,6 +89,6 @@ Headless Rojo builds and linting cannot prove engine playback, animation appeara
 - [ ] Creator Store assets load for the experience owner; no permission or moderation errors appear in Output.
 - [ ] Mobile controls remain reachable and do not obscure important play space.
 - [ ] Multiple local clients see the same server-created plant growth, Skyheart stages, birds and water effects.
-- [ ] The twenty-minute day/night cycle transitions smoothly and night remains readable.
+- [ ] The twenty-minute day/night cycle transitions smoothly; the moon and stars are visible at night, and routes remain readable.
 
 Audio IDs are implementation selections, not a claim that playback has already been verified. Replace an asset only through a reviewed change if Roblox reports access or moderation problems.
