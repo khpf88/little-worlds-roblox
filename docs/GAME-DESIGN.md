@@ -110,7 +110,7 @@ Contribution categories are **create**, **discover**, and **help**. The experien
 
 ## Day/night and wildlife
 
-The world runs a gentle twenty-minute day/night cycle. Sunrise and sunset use warm gold and pink lighting; daytime remains clear and bright; night uses a soft blue palette with enough ambient light to keep routes and interactions readable. Lighting and atmosphere transition smoothly without requiring players to stay online for a particular time. Four small stylized birds travel between island waypoints, pause briefly near the Skyheart, and move on when players approach. The flock is server-created and intentionally low-part-count.
+The world runs a gentle twenty-minute day/night cycle. Sunrise and sunset use warm gold and pink lighting; daytime remains clear and bright; night uses a soft blue palette, visible moon and stars, and enough ambient light to keep routes and interactions readable. Lighting and atmosphere transition smoothly without requiring players to stay online for a particular time. Four small stylized birds travel between island waypoints, pause briefly near the Skyheart, and move on when players approach. The flock is server-created and intentionally low-part-count.
 
 ## Persistence and multiplayer boundary
 WP-003 progress is server-authoritative but held in memory within each Roblox server. Multiple players in the same server contribute to the same state. Personal contribution counts and shared project progress do not yet persist across reconnects or synchronize across server instances; those are explicit WP-004 acceptance requirements.
